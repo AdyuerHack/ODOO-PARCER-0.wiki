@@ -1,7 +1,7 @@
 # Sprint 0 — Odoo Smart Data Importer (`par-0`)
 
 > **Proyecto Integrador 2** · Entrega Sprint 0 · Definición del producto
-> **Equipo:** <!-- TODO: nombre del equipo -->
+> **Equipo:** Samuel Echeverri, Sara Vasquez, Adyuer Ojeda, Tomas Gañán, Victor Infante, Samuel Serpa
 > **Repositorio:** <!-- TODO: https://github.com/ORG/smart_data_importer -->
 > **Tablero (GitHub Projects):** <!-- TODO: link -->
 > **Fecha de entrega:** <!-- TODO: dd/mm/aaaa -->
@@ -17,9 +17,6 @@
    - [2.3 User Story Mapping y Backlog](#23-user-story-mapping-y-backlog-del-producto)
 3. [Diseño de la Arquitectura](#3-diseño-de-la-arquitectura)
 4. [Diseño de Interfaces (Mockups)](#4-diseño-de-interfaces-mockups)
-5. [Sustentación](#5-sustentación)
-6. [Checklist de la entrega](#6-checklist-de-la-entrega)
-
 ---
 
 # 1. Repositorios, Wiki, Acuerdos y Ceremonias
@@ -35,15 +32,6 @@
 | Prototipo (Figma) | <!-- TODO --> | Mockup interactivo |
 | Story Mapping (Miro/Canva) | <!-- TODO --> | Mapa de historias de usuario |
 
-### Estructura de ramas (Git Flow simplificado)
-
-| Rama | Propósito |
-|---|---|
-| `main` | Código estable y desplegable. Protegida, solo vía Pull Request. |
-| `develop` | Integración continua de features del sprint. |
-| `feature/<issue>-<slug>` | Una rama por historia de usuario. |
-| `fix/<issue>-<slug>` | Corrección de defectos. |
-| `docs/<slug>` | Cambios de documentación y wiki. |
 
 ### Convención de commits (Conventional Commits)
 
@@ -71,7 +59,7 @@ Una historia entra al sprint cuando: tiene descripción en formato "Como… quie
 
 ## 1.2 Acuerdos con el cliente / Product Owner
 
-**Cliente / Product Owner:** <!-- TODO: nombre, empresa, cargo, correo -->
+**Cliente / Product Owner:**  JESUS from odoo
 
 ### Acta de acuerdos
 
@@ -91,7 +79,7 @@ Una historia entra al sprint cuando: tiene descripción en formato "Como… quie
 
 | Ceremonia | Fecha | Duración | Participantes | Evidencia |
 |---|---|---|---|---|
-| Kickoff / Reunión con el cliente | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO: link --> |
+| Kickoff / Reunión con el cliente | 1/08/2026 | 30-min | Equipo completo | <!-- TODO: link --> |
 | Sprint 0 Planning | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO: link --> |
 | Daily Scrum (registro consolidado) | <!-- TODO --> | 15 min | Equipo | <!-- TODO: link --> |
 | Taller de elicitación de requisitos | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO: link --> |
@@ -141,14 +129,14 @@ Nada de esto es una caja negra: la interfaz muestra el dato original frente al d
 
 <!-- TODO: completar la tabla. Las fotos se suben a la carpeta de evidencias del repo y se enlazan aquí. -->
 
-| Foto | Nombre completo | Correo institucional | Rol | Responsabilidades |
-|---|---|---|---|---|
-| <img src="URL" width="70"/> | Samuel Echeverri | <!-- TODO --> | Scrum Master | Facilita las ceremonias, remueve impedimentos, custodia las evidencias y es el interlocutor con el cliente |
-| <img src="URL" width="70"/> | Victor Infante | <!-- TODO --> | Arquitectura | Diseño de la arquitectura, decisiones técnicas, modelado del dominio y definición de componentes |
-| <img src="URL" width="70"/> | Adyuer de Jesús Ojeda | <!-- TODO --> | Desarrollo Backend | Pipeline ETL, modelos de Odoo, motor de mapeo, colas y persistencia |
-| <img src="URL" width="70"/> | Sara Vásquez | <!-- TODO --> | Desarrollo Frontend | Componentes OWL: dashboard human-in-the-loop y Control Tower |
-| <img src="URL" width="70"/> | Tomás Gañán | <!-- TODO --> | UX / Diseño de interfaces | Investigación con usuarios, prototipo interactivo, guía de estilo y pruebas de usabilidad |
-| <img src="URL" width="70"/> | Samuel Serpa | <!-- TODO --> | Testing / QA | Estrategia de pruebas, casos de prueba, datasets de validación y control de calidad |
+| Nombre completo |  Rol | Responsabilidades |
+|---|---|---|
+| Samuel Echeverri | Scrum Master | Facilita las ceremonias, remueve impedimentos, custodia las evidencias y es el interlocutor con el cliente |
+| Victor Infante | Arquitectura | Diseño de la arquitectura, decisiones técnicas, modelado del dominio y definición de componentes |
+| Adyuer de Jesús Ojeda | Desarrollo Backend | Pipeline ETL, modelos de Odoo, motor de mapeo, colas y persistencia |
+| Sara Vásquez | Desarrollo Frontend | Componentes OWL: dashboard human-in-the-loop y Control Tower |
+| Tomás Gañán  | UX / Diseño de interfaces | Investigación con usuarios, prototipo interactivo, guía de estilo y pruebas de usabilidad |
+| Samuel Serpa  | Testing / QA | Estrategia de pruebas, casos de prueba, datasets de validación y control de calidad |
 
 **Cliente / Product Owner externo:** <!-- TODO: nombre, empresa, cargo, correo -->
 
