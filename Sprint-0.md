@@ -38,12 +38,19 @@
 ### Commits Convention (Conventional Commits)
 
 ```text
-<type>(<scope>): <short commit description >
+<type>(<scope>): <short commit title >
+
+<short description or bullet points if more than a change>
 
 types: feat | fix | docs | refactor | test | chore
 examples: 
 
-feat(Api): add endpoint for data submission
+feat(importer): add multi-format table support
+
+The system now accepts CSV, Excel, and JSON input formats.
+This change was necessary to support legacy data sources
+from various customer ERP systems.
+
 
 fix(parser): handle empty CSV files
 
@@ -52,54 +59,53 @@ docs(readme): update installation instructions
 
 ### Definition of Done (DoD)
 
-Una historia se considera terminada cuando:
+A story is considered finished when:
 
-1. El código está en `develop` mediante Pull Request aprobado por al menos 1 revisor.
-2. Cumple todos los criterios de aceptación de la historia.
-3. Tiene pruebas unitarias que pasan en CI (GitHub Actions).
-4. No introduce advertencias del linter (`pylint-odoo` / `ruff`).
-5. La documentación asociada está actualizada en la wiki.
-6. Fue demostrada y aceptada en la Sprint Review.
+1. The code is in development via a pull request approved by at least one reviewer.
+2. It meets all story acceptance criteria.
+3. It has unit tests that pass in CI (GitHub Actions).
+4. It does not introduce any linter warnings (`pylint-odoo` / `ruff`).
+5. The associated documentation is up-to-date on the wiki.
+6. It was demonstrated and accepted in the Sprint Review.
 
 ### Definition of Ready (DoR)
 
-Una historia entra al sprint cuando: tiene descripción en formato "Como… quiero… para…", criterios de aceptación, estimación en puntos, responsable asignado y dependencias identificadas.
+A story enters the sprint when it has a description in the format "As... I want... for...", acceptance criteria, point estimate, assigned responsible party, and identified dependencies.
 
-## 1.2 Acuerdos con el cliente / Product Owner
+## 1.2 Agreements with the Client / Product Owner
 
-**Cliente / Product Owner:**  JESUS from odoo
+**Product Owner:** Jesús Alberto Pérez de la Hoz from Odoo
 
-### Acta de acuerdos
+### Decision Log
 
-| # | Acuerdo | Responsable | Estado |
-|---|---|---|---|
-| A1 | El alcance del MVP se limita a la importación de **contactos** (`res.partner`). Otros modelos quedan fuera del Sprint 0–4. | Equipo + PO | Aceptado |
-| A2 | El cliente entrega al menos **3 archivos reales anonimizados** (Excel/CSV) como base de pruebas. | PO | <!-- TODO --> |
-| A3 | Reuniones de seguimiento con el PO cada <!-- TODO: p. ej. 2 semanas --> los <!-- TODO: día y hora -->. | Equipo | Aceptado |
-| A4 | El sistema **nunca** escribe en producción sin confirmación humana explícita (human-in-the-loop). | Equipo | Aceptado |
-| A5 | Los datos de clientes usados en pruebas serán anonimizados; no se envían datos personales reales al proveedor LLM. | Equipo | Aceptado |
-| A6 | Canal de comunicación oficial: <!-- TODO: Teams / Slack / correo -->. Tiempo de respuesta esperado: 24 h hábiles. | Ambos | Aceptado |
-| A7 | La aceptación de cada entregable se registra por escrito en esta wiki con fecha y firma digital del PO. | PO | Aceptado |
+| # | Agreement | Owner | Status |
+|---|-----------|-------|--------|
+| A1 | The MVP scope is limited to the import of **contacts** (`res.partner`). Other models are out of scope for Sprints 0–4. | Team + PO | Accepted |
+| A2 | The customer provides at least **3 real anonymized files** (Excel/CSV) as test data. | PO | <!-- TODO --> |
+| A3 | Follow-up meetings with the PO every <!-- TODO: e.g., 2 weeks --> on <!-- TODO: day and time -->. | Team | Accepted |
+| A4 | The system **never** writes to production without explicit human confirmation (human-in-the-loop). | Team | Accepted |
+| A5 | Customer data used in testing will be anonymized; no real personal data is sent to the LLM provider. | Team | Accepted |
+| A6 | Official communication channel: <!-- TODO: Teams / Slack / email -->. Expected response time: 24 business hours. | Both | Accepted |
+| A7 | Acceptance of each deliverable is recorded in writing in this wiki with date and the PO's digital signature. | PO | Accepted |
+> **Evidence:** <!-- TODO: link al acta firmada / grabación de la reunión de acuerdos -->
 
-> **Evidencia:** <!-- TODO: link al acta firmada / grabación de la reunión de acuerdos -->
+## 1.3 Ceremony Evidence
 
-## 1.3 Evidencias de las ceremonias
-
-| Ceremonia | Fecha | Duración | Participantes | Evidencia |
+| Ceremony | Date | Duration | Participants | Evidence |
 |---|---|---|---|---|
-| Kickoff / Reunión con el cliente | 1/08/2026 | 30-min | Equipo completo | [Video](https://eafit-my.sharepoint.com/:v:/g/personal/ajojedab_eafit_edu_co/IQBNponrC67USovB15Cff8jwARw81q0H4VPyY9bVRxQ5U4s) |
+| Kickoff / Client Meeting | Aug 1, 2026 | 30 min | Full Team | [Video](https://eafit-my.sharepoint.com/:v:/g/personal/ajojedab_eafit_edu_co/IQBNponrC67USovB15Cff8jwARw81q0H4VPyY9bVRxQ5U4s) |
 | Sprint 0 Planning | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO: link --> |
-| Daily Scrum (registro consolidado) | <!-- TODO --> | 15 min | Equipo | <!-- TODO: link --> |
-| Sesión de Story Mapping | <!-- TODO --> | <!-- TODO --> | Equipo | <!-- TODO: link --> |
-| Sprint 0 Review (con el cliente) | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO: link --> |
-| Sprint 0 Retrospective | <!-- TODO --> | <!-- TODO --> | Equipo | <!-- TODO: link --> |
+| Story Mapping Session | <!-- TODO --> | <!-- TODO --> | Team | <!-- TODO: link --> |
+| Sprint 0 Review (with client) | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO: link --> |
+| Sprint 0 Retrospective | <!-- TODO --> | <!-- TODO --> | Team | <!-- TODO: link --> |
 
-### Retrospectiva del Sprint 0
+---
 
-| Qué funcionó bien | Qué mejorar | Acciones para el Sprint 1 |
+### Sprint 0 Retrospective
+
+| What went well | What to improve | Actions for Sprint 1 |
 |---|---|---|
 | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
-
 ---
 
 # 2. product definition
