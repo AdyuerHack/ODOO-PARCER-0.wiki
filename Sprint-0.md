@@ -85,7 +85,7 @@ A story enters the sprint when it has a description in the format "As... I want.
 | A3 | Follow-up meetings with the PO every week on Saturdays at 1pm utc-5 | Team + PO | Accepted |
 | A4 | The system **never** writes to production without explicit human confirmation (human-in-the-loop). | Team | Accepted |
 | A5 | Customer data used in testing will be anonymized; no real personal data is sent to the LLM provider. | Team | Accepted |
-| A6 | The Official communication channel is Teams and the Expected response time is 24 business hours. | Both | Accepted |
+| A6 | The Official communication channel is Teams and the Expected response time is 24 business hours. | Team + PO | Accepted |
 | A7 | Acceptance of each deliverable is recorded in writing in this wiki with date and the PO's digital signature. | PO | Accepted |
 > **Evidence:** <!-- TODO: link al acta firmada / grabación de la reunión de acuerdos -->
 
@@ -112,9 +112,9 @@ A story enters the sprint when it has a description in the format "As... I want.
 
 ## 2.1 Project Overview
 
-### Descripción del problema
+### Problem Statement
 
-La **homologación de datos de clientes** es hoy un trabajo manual. Cuando una empresa migra a Odoo o recibe bases de datos de terceros (distribuidores, ferias, cámaras de comercio, sistemas heredados), cada archivo llega con encabezados distintos: `NIT`, `Nit Cliente`, `Identificación`, `Doc.` o `RUT` significan lo mismo, pero Odoo espera el campo `vat`. Un analista debe abrir el archivo, interpretar columna por columna, renombrarlas a mano y ejecutar el importador nativo, que falla ante la primera inconsistencia y obliga a repetir el ciclo.
+**Customer data homologation** is currently a manual task. When a company migrates to Odoo or receives third-party databases (from distributors, trade fairs, chambers of commerce, or legacy systems), each file arrives with different column headers: `NIT`, `Nit Client`, `Identification`, `Doc.`, or `RUT` all refer to the same concept, but Odoo expects the `vat` field. An analyst must open the file, interpret each column, manually rename them, and run the native importer—which fails at the first inconsistency, forcing the cycle to be repeated.
 
 El problema tiene tres consecuencias medibles:
 
