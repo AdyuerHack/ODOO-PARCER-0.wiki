@@ -14,7 +14,7 @@
 2. [product definition](#2-product-definition)
    - [2.1 Project Overview](#21-Project-Overview)
    - [2.2 Needs assessment](#22-Needs-assessment)
-   - [2.3 User Story Mapping and Backlog](#23-User-Story-Mapping-and-product-Backlog)
+   - [2.3 User Story Mapping and Backlog](#23-User-Story-Mapping-and-Backlog)
 3. [Architectural Design](#3-Architectural-Design)
 4. [Interface Design (Mockups)](#4-Interface-Design-mockups)
 ---
@@ -195,127 +195,140 @@ graph LR
     S -->|Error report| A
 ```
 
-### Descripción del proceso de interacción
+### Interaction Process Description
 
-#### Analista de datos — flujo principal
+#### Data Analyst — Main Flow
 
 ```mermaid
 flowchart TD
-    I([Inicio]) --> U[Sube archivo Excel/CSV]
-    U --> P[Sistema detecta encabezados y crea import.session]
-    P --> M{Motor de mapeo en cascada}
-    M -->|Coincidencia exacta| H[Nivel 1: Hash determinista]
-    M -->|Coincidencia aproximada| FZ[Nivel 2: Fuzzy / Levenshtein]
-    M -->|Sin coincidencia| LL[Nivel 3: Agente LLM]
-    H --> R[Propuesta de mapeo con confianza]
+    I([Start]) --> U[Uploads Excel/CSV file]
+    U --> P[System detects headers and creates import.session]
+    P --> M{Cascading mapping engine}
+    M -->|Exact match| H[Level 1: Deterministic hash]
+    M -->|Approximate match| FZ[Level 2: Fuzzy / Levenshtein]
+    M -->|No match| LL[Level 3: LLM Agent]
+    H --> R[Mapping proposal with confidence score]
     FZ --> R
     LL --> R
-    R --> V[/Dashboard Human-in-the-loop:<br/>original vs. mapeado/]
-    V --> D{¿El mapeo es correcto?}
-    D -->|No| E[Corrige la asignación manualmente]
+    R --> V[/Human-in-the-loop Dashboard:<br/>original vs. mapped/]
+    V --> D{Is the mapping correct?}
+    D -->|No| E[Corrects the mapping manually]
     E --> V
-    D -->|Sí| G[Confirma y ejecuta la carga]
-    G --> CH[Fragmentación en chunks y encolado]
-    CH --> MO[Control Tower: progreso, ETA, tasa]
-    MO --> RES{¿Hubo filas fallidas?}
-    RES -->|Sí| FIX[Descarga reporte de errores y corrige]
+    D -->|Yes| G[Confirms and executes the load]
+    G --> CH[Chunking and enqueuing]
+    CH --> MO[Control Tower: progress, ETA, rate]
+    MO --> RES{Any failed rows?}
+    RES -->|Yes| FIX[Downloads error report and fixes]
     FIX --> U
-    RES -->|No| OK([Datos cargados en Odoo])
+    RES -->|No| OK([Data loaded into Odoo])
+
+    classDef user fill:#e1f5fe,stroke:#01579b,color:#000;
+    classDef process fill:#fff3e0,stroke:#e65100,color:#000;
+    classDef decision fill:#f3e5f5,stroke:#6a1b9a,color:#000;
+    classDef system fill:#e8f5e9,stroke:#2e7d32,color:#000;
+    classDef endpoint fill:#ffebee,stroke:#c62828,color:#000;
+    
+    class I,OK endpoint;
+    class U,P,G,CH,MO process;
+    class M,D,RES decision;
+    class H,FZ,LL,R,V,E,FIX system;
 ```
 
-#### Otros usuarios
+---
 
-| Usuario | Interacción |
+#### Other Users
+
+| User | Interaction |
 |---|---|
-| **Consultor Odoo** | Ejecuta el flujo principal y además guarda el mapeo validado como `import.template` reutilizable; en la siguiente carga del mismo origen el sistema aplica la plantilla y el mapeo es inmediato. |
-| **Administrador TI** | Entra a *Ajustes → Smart Importer*: registra la API key del LLM, define el tamaño de chunk y los reintentos, asigna grupos de seguridad y revisa el histórico de sesiones. No sube archivos. |
-| **Gerente comercial** | No opera el módulo. Consume el resultado en la vista estándar de Contactos de Odoo y recibe el reporte de calidad de la carga. |
+| **Odoo Consultant** | Executes the main flow and additionally saves the validated mapping as a reusable `import.template`; on the next load from the same source, the system applies the template and the mapping is immediate. |
+| **IT Administrator** | Goes to *Settings → Smart Importer*: registers the LLM API key, defines chunk size and retry settings, assigns security groups, and reviews the session history. Does not upload files. |
+| **Commercial Manager** | Does not operate the module. Consumes the result in Odoo's standard Contacts view and receives the load quality report. |
 
-### Glosario de términos
+### Glossary of Terms
 
-| Término | Definición |
+| Term | Definition |
 |---|---|
-| **Homologación de datos** | Proceso de hacer corresponder los campos de una fuente externa con los campos del sistema destino. |
-| **Mapeo (mapping)** | Asociación explícita entre una columna del archivo de origen y un campo técnico de Odoo. |
-| **`res.partner`** | Modelo de Odoo que almacena contactos: clientes, proveedores y personas de contacto. |
-| **`vat`** | Campo de Odoo para el número de identificación fiscal (NIT/RUT/CIF según el país). |
-| **ETL** | *Extract, Transform, Load*: extraer datos del origen, transformarlos y cargarlos en el destino. |
-| **Distancia de Levenshtein** | Número mínimo de ediciones de un carácter (inserción, borrado, sustitución) para convertir una cadena en otra. Base del *fuzzy matching*. |
-| **Fuzzy Matching** | Emparejamiento aproximado de textos que tolera erratas, tildes y variaciones de formato. |
-| **LLM** | *Large Language Model*. Modelo de lenguaje usado aquí para inferir el significado semántico de una columna. |
-| **Human-in-the-loop (HITL)** | Patrón en el que la IA propone y una persona valida antes de que la decisión tenga efecto. |
-| **Chunk** | Bloque de N registros en el que se fragmenta un archivo grande para procesarlo en paralelo. |
-| **Job / Worker** | Tarea en segundo plano y el proceso que la ejecuta, fuera del hilo HTTP. |
-| **`queue_job`** | Módulo OCA que provee el motor de colas de trabajos asíncronos en Odoo. |
-| **Odoo Bus** | Canal de notificaciones en tiempo real de Odoo, sobre WebSockets. |
-| **OWL** | *Odoo Web Library*, el framework de componentes JavaScript del frontend de Odoo. |
-| **Savepoint** | Punto de restauración parcial dentro de una transacción de PostgreSQL; permite descartar un registro fallido sin perder el lote. |
-| **Payload** | Estructura de datos ya limpia y normalizada, lista para ser escrita en Odoo. |
-| **Deduplicación** | Detección y unificación de registros que representan a la misma entidad real. |
-| **ETA** | *Estimated Time of Arrival*: tiempo estimado restante para terminar la carga. |
-| **Confianza (score)** | Valor 0–1 que indica qué tan seguro está el motor de una asignación propuesta. |
-| **Plantilla de importación** | Mapeo validado y guardado, reutilizable en cargas futuras del mismo origen. |
-| **MVP** | *Minimum Viable Product*: versión mínima que entrega valor y permite validar la hipótesis. |
-
+| **Data Homologation** | Process of matching fields from an external source to the target system's fields. |
+| **Mapping** | Explicit association between a column in the source file and a technical field in Odoo. |
+| **`res.partner`** | Odoo model that stores contacts: customers, suppliers, and contact persons. |
+| **`vat`** | Odoo field for the tax identification number (NIT/RUT/CIF depending on the country). |
+| **ETL** | *Extract, Transform, Load*: extract data from the source, transform it, and load it into the target. |
+| **Levenshtein Distance** | Minimum number of single-character edits (insertions, deletions, substitutions) required to transform one string into another. Basis for fuzzy matching. |
+| **Fuzzy Matching** | Approximate text matching that tolerates typos, diacritics, and formatting variations. |
+| **LLM** | *Large Language Model*. Language model used here to infer the semantic meaning of a column. |
+| **Human-in-the-loop (HITL)** | Pattern where the AI proposes and a human validates before the decision takes effect. |
+| **Chunk** | Block of N records into which a large file is split for parallel processing. |
+| **Job / Worker** | Background task and the process that executes it, outside the HTTP thread. |
+| **`queue_job`** | OCA module that provides the asynchronous job queue engine in Odoo. |
+| **Odoo Bus** | Odoo's real-time notification channel, over WebSockets. |
+| **OWL** | *Odoo Web Library*, the JavaScript component framework for Odoo's frontend. |
+| **Savepoint** | Partial restore point within a PostgreSQL transaction; allows discarding a failed record without losing the entire batch. |
+| **Payload** | Clean, normalized data structure ready to be written into Odoo. |
+| **Deduplication** | Detection and unification of records representing the same real-world entity. |
+| **ETA** | *Estimated Time of Arrival*: estimated remaining time to complete the load. |
+| **Confidence Score** | Value from 0 to 1 indicating how confident the engine is about a proposed mapping. |
+| **Import Template** | Validated and saved mapping, reusable for future loads from the same source. |
+| **MVP** | *Minimum Viable Product*: the minimal version that delivers value and allows validating the hypothesis. |
+---
 ## 2.2 Needs assessment
 
-### Requisitos funcionales
+### Functional Requirements
 
-#### Proceso de elicitación
+#### Elicitation Process
 
-| Técnica | Fecha | Participantes | Duración | Evidencia |
+| Technique | Date | Participants | Duration | Evidence |
 |---|---|---|---|---|
-| **Entrevista semiestructurada** con el analista que hoy hace la homologación | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO: grabación + transcripción --> |
-| **Observación directa** del proceso manual actual (*job shadowing*) | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO: notas + video --> |
-| **Análisis de documentos**: 3 archivos reales de clientes y el log de errores del importador nativo | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO: archivos anonimizados --> |
-| **Taller de Story Mapping** con el PO | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO: tablero Miro + fotos --> |
-| **Benchmarking** de soluciones existentes en el mercado | <!-- TODO --> | Equipo | <!-- TODO --> | Ver [análisis de la competencia](#análisis-de-la-competencia) |
+| **Semi-structured interview** with the analyst who currently performs homologation | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO: recording + transcript --> |
+| **Direct observation** of the current manual process (*job shadowing*) | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO: notes + video --> |
+| **Document analysis**: 3 real client files and the native importer error log | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO: anonymized files --> |
+| **Story Mapping Workshop** with the PO | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO: Miro board + photos --> |
+| **Benchmarking** of existing solutions in the market | <!-- TODO --> | Team | <!-- TODO --> | See [competitor analysis](#competitor-analysis) |
 
-> Guion de la entrevista, transcripciones y actas: <!-- TODO: link a la carpeta de evidencias -->
+> Interview script, transcripts, and meeting minutes: <!-- TODO: link to evidence folder -->
 
-#### Catálogo de requisitos funcionales
+#### Functional Requirements Catalog
 
-| ID | Requisito | Prioridad (MoSCoW) | Épica |
+| ID | Requirement | Priority (MoSCoW) | Epic |
 |---|---|---|---|
-| RF-01 | El sistema debe permitir cargar archivos `.xlsx`, `.xls` y `.csv` desde la interfaz de Odoo. | Must | Ingesta |
-| RF-02 | El sistema debe detectar automáticamente la fila de encabezados, el delimitador y la codificación del archivo. | Must | Ingesta |
-| RF-03 | El sistema debe previsualizar las primeras N filas antes de procesar. | Should | Ingesta |
-| RF-04 | El sistema debe mapear las columnas mediante diccionario determinista de sinónimos. | Must | Motor de mapeo |
-| RF-05 | El sistema debe aplicar *fuzzy matching* (Levenshtein) a los encabezados que no tuvieron coincidencia exacta. | Must | Motor de mapeo |
-| RF-06 | El sistema debe consultar un agente LLM para las columnas ambiguas, enviando el nombre de la columna y una muestra de valores, restringido a los campos de Odoo aún no asignados. | Must | Motor de mapeo |
-| RF-07 | El sistema debe mostrar, por cada columna, el nivel que resolvió el mapeo y su nivel de confianza. | Must | Transparencia |
-| RF-08 | El usuario debe poder corregir manualmente cualquier asignación antes de confirmar. | Must | Human-in-the-loop |
-| RF-09 | El usuario debe poder marcar una columna como "ignorar". | Must | Human-in-the-loop |
-| RF-10 | El sistema debe mostrar lado a lado el dato original y el dato transformado. | Must | Human-in-the-loop |
-| RF-11 | El sistema debe normalizar y validar formatos: correo, teléfono, NIT/documento, país y mayúsculas/minúsculas. | Must | Limpieza |
-| RF-12 | El sistema debe detectar registros duplicados dentro del archivo y contra los datos ya existentes en Odoo. | Must | Limpieza |
-| RF-13 | El usuario debe poder elegir la política ante duplicados: omitir, actualizar o crear de todos modos. | Should | Limpieza |
-| RF-14 | El sistema debe fragmentar archivos grandes en *chunks* y procesarlos como *jobs* asíncronos. | Must | Escalabilidad |
-| RF-15 | El sistema debe publicar el progreso en tiempo real vía Odoo Bus, sin *polling*. | Must | Monitoreo |
-| RF-16 | El *Control Tower* debe mostrar sesiones activas, encoladas y finalizadas, con barra de progreso, tasa de registros/segundo y ETA. | Must | Monitoreo |
-| RF-17 | El usuario debe poder pausar, reanudar o cancelar una carga en curso. | Should | Monitoreo |
-| RF-18 | El sistema debe aislar los errores por registro: las filas válidas de un chunk se guardan aunque otras fallen. | Must | Robustez |
-| RF-19 | El sistema debe reintentar automáticamente los jobs que fallen por causas transitorias (red, bloqueo de BD, límite del LLM). | Should | Robustez |
-| RF-20 | El sistema debe generar un reporte descargable de filas fallidas con el motivo del error. | Must | Robustez |
-| RF-21 | El usuario debe poder guardar un mapeo validado como plantilla reutilizable. | Should | Plantillas |
-| RF-22 | El sistema debe aplicar automáticamente una plantilla existente cuando reconozca la misma estructura de encabezados. | Should | Plantillas |
-| RF-23 | El sistema debe registrar la trazabilidad de cada sesión: quién, cuándo, qué archivo, qué mapeo y qué resultado. | Must | Auditoría |
-| RF-24 | El administrador debe poder configurar el proveedor LLM, la API key y el tamaño de chunk. | Must | Configuración |
-| RF-25 | El sistema debe restringir el acceso mediante grupos de seguridad de Odoo y reglas `ir.model.access`. | Must | Seguridad |
-| RF-26 | El sistema debe permitir simular la carga (*dry run*) sin escribir en la base de datos. | Could | Human-in-the-loop |
+| FR-01 | The system must allow uploading `.xlsx`, `.xls`, and `.csv` files from the Odoo interface. | Must | Ingestion |
+| FR-02 | The system must automatically detect the header row, delimiter, and file encoding. | Must | Ingestion |
+| FR-03 | The system must preview the first N rows before processing. | Should | Ingestion |
+| FR-04 | The system must map columns using a deterministic synonym dictionary. | Must | Mapping Engine |
+| FR-05 | The system must apply fuzzy matching (Levenshtein) to headers that did not have an exact match. | Must | Mapping Engine |
+| FR-06 | The system must query an LLM agent for ambiguous columns, sending the column name and a sample of values, restricted to Odoo fields not yet assigned. | Must | Mapping Engine |
+| FR-07 | The system must display, for each column, the level that resolved the mapping and its confidence score. | Must | Transparency |
+| FR-08 | The user must be able to manually correct any assignment before confirming. | Must | Human-in-the-loop |
+| FR-09 | The user must be able to mark a column as "ignore". | Must | Human-in-the-loop |
+| FR-10 | The system must display side-by-side the original data and the transformed data. | Must | Human-in-the-loop |
+| FR-11 | The system must normalize and validate formats: email, phone, tax ID/document, country, and case formatting. | Must | Cleansing |
+| FR-12 | The system must detect duplicate records within the file and against existing data in Odoo. | Must | Cleansing |
+| FR-13 | The user must be able to choose the duplicate policy: skip, update, or create anyway. | Should | Cleansing |
+| FR-14 | The system must split large files into chunks and process them as asynchronous jobs. | Must | Scalability |
+| FR-15 | The system must publish real-time progress via Odoo Bus, without polling. | Must | Monitoring |
+| FR-16 | The Control Tower must display active, queued, and completed sessions, with progress bar, records/second rate, and ETA. | Must | Monitoring |
+| FR-17 | The user must be able to pause, resume, or cancel an ongoing load. | Should | Monitoring |
+| FR-18 | The system must isolate errors per record: valid rows in a chunk are saved even if others fail. | Must | Robustness |
+| FR-19 | The system must automatically retry jobs that fail due to transient causes (network, DB lock, LLM rate limit). | Should | Robustness |
+| FR-20 | The system must generate a downloadable report of failed rows with the error reason. | Must | Robustness |
+| FR-21 | The user must be able to save a validated mapping as a reusable template. | Should | Templates |
+| FR-22 | The system must automatically apply an existing template when it recognizes the same header structure. | Should | Templates |
+| FR-23 | The system must log traceability for each session: who, when, which file, which mapping, and which result. | Must | Audit |
+| FR-24 | The administrator must be able to configure the LLM provider, API key, and chunk size. | Must | Configuration |
+| FR-25 | The system must restrict access using Odoo security groups and `ir.model.access` rules. | Must | Security |
+| FR-26 | The system must allow simulating the load (dry run) without writing to the database. | Could | Human-in-the-loop |
 
-### Análisis de la competencia
+### Competitor Analysis
 
-| Solución | Empresa | Costo aproximado | Descripción | Nuestro factor diferencial |
+| Solution | Company | Approximate Cost | Description | Our Differentiator |
 |---|---|---|---|---|
-| **Importador nativo de Odoo** (`base_import`) | Odoo S.A. | Incluido en la licencia de Odoo | Permite subir CSV/Excel y mapear columnas manualmente contra campos de Odoo. Recuerda mapeos previos por nombre exacto de columna. | No infiere nada: el usuario asigna cada columna a mano. No limpia ni normaliza datos, no deduplica y es síncrono (bloquea la interfaz y falla en volúmenes altos). Nosotros automatizamos el mapeo con IA en cascada, limpiamos los datos y procesamos en colas. |
-| **Flatfile** | Flatfile, Inc. | SaaS por suscripción, con plan de entrada y precios por volumen <!-- TODO: verificar cifra actual en flatfile.com/pricing --> | Plataforma de onboarding de datos que se embebe en aplicaciones; ofrece mapeo asistido, validación y limpieza. | Es un producto externo y genérico que hay que integrar y pagar aparte; los datos salen del ERP hacia un tercero. Nuestra solución vive **dentro** de Odoo, conoce el esquema real de `res.partner` y no exige salir del ERP ni pagar una suscripción adicional. |
-| **OneSchema** | OneSchema, Inc. | SaaS por suscripción <!-- TODO: verificar cifra actual --> | Importador de CSV embebible con validaciones configurables y mapeo automático de columnas. | Igual que el anterior: orientado a desarrolladores de producto, requiere integración vía API y no es consciente del modelo de datos de Odoo. Nosotros ofrecemos human-in-the-loop nativo, plantillas por cliente y monitoreo de colas en la misma UI de Odoo. |
-| **Talend Data Preparation / Alteryx Designer** | Qlik (Talend) / Alteryx, Inc. | Licencia empresarial de alto costo <!-- TODO: verificar --> | Suites ETL profesionales con capacidades muy amplias de perfilado, limpieza y transformación de datos. | Potentes pero pesadas: exigen perfil especialista, licencia costosa e infraestructura propia, y siguen requiriendo construir el flujo hacia Odoo. Nuestra propuesta es de un solo clic para un usuario funcional, acotada a un caso de uso concreto. |
+| **Odoo Native Importer** (`base_import`) | Odoo S.A. | Included in Odoo license | Allows uploading CSV/Excel and manually mapping columns against Odoo fields. Remembers previous mappings by exact column name. | Does not infer anything: the user assigns each column manually. Does not cleanse or normalize data, does not deduplicate, and is synchronous (blocks the interface and fails on high volumes). We automate mapping with cascading AI, cleanse data, and process via queues. |
+| **Flatfile** | Flatfile, Inc. | SaaS subscription, with entry plan and volume-based pricing <!-- TODO: verify current figures at flatfile.com/pricing --> | Data onboarding platform that embeds into applications; offers assisted mapping, validation, and cleansing. | It is an external, generic product that must be integrated and paid for separately; data leaves the ERP to a third party. Our solution lives **inside** Odoo, knows the actual `res.partner` schema, and does not require leaving the ERP or paying an additional subscription. |
+| **OneSchema** | OneSchema, Inc. | SaaS subscription <!-- TODO: verify current figures --> | Embeddable CSV importer with configurable validations and automatic column mapping. | Same as above: product-developer oriented, requires API integration, and is not aware of Odoo's data model. We offer native human-in-the-loop, client-specific templates, and queue monitoring in Odoo's own UI. |
+| **Talend Data Preparation / Alteryx Designer** | Qlik (Talend) / Alteryx, Inc. | High-cost enterprise license <!-- TODO: verify --> | Professional ETL suites with extensive profiling, cleansing, and data transformation capabilities. | Powerful but heavy: require specialist profiles, costly licenses, and their own infrastructure, and still require building the flow to Odoo. Our proposal is one-click for a functional user, scoped to a concrete use case. |
 
-> **Antes de sustentar:** verificar los precios en las páginas oficiales y citar la fuente con fecha de consulta. Los precios de SaaS cambian con frecuencia.
+> **Before presenting:** verify prices on official websites and cite the source with the consultation date. SaaS prices change frequently.
 
-**Síntesis de la ventaja competitiva:** somos el único de los cuatro que combina *(a)* residencia nativa dentro de Odoo, *(b)* mapeo automático en cascada determinista → fuzzy → LLM con explicación visible, *(c)* validación humana obligatoria antes de escribir y *(d)* procesamiento asíncrono con monitoreo en tiempo real, sin costo de suscripción adicional.
+**Competitive Advantage Summary:** we are the only one of the four that combines *(a)* native residency within Odoo, *(b)* automatic cascading mapping deterministic → fuzzy → LLM with visible explanation, *(c)* mandatory human validation before writing, and *(d)* asynchronous processing with real-time monitoring, at no additional subscription cost.
 
 ## 2.3 User Story Mapping and Backlog
 
@@ -323,10 +336,12 @@ flowchart TD
 
 **Tablero:** <!-- TODO: link a Miro/Canva (con permiso de lectura público) -->
 
+**Board:** <!-- TODO: link to Miro/Canva (with public read permissions) -->
+
 ```mermaid
 graph LR
-    subgraph Actividades[" Columna vertebral (actividades del usuario)"]
-        A1[1. Preparar<br/>la carga] --> A2[2. Revisar<br/>el mapeo] --> A3[3. Limpiar y<br/>validar datos] --> A4[4. Ejecutar<br/>la carga] --> A5[5. Auditar y<br/>reutilizar]
+    subgraph Activities[" Backbone (user activities)"]
+        A1[1. Prepare<br/>the load] --> A2[2. Review<br/>the mapping] --> A3[3. Cleanse and<br/>validate data] --> A4[4. Execute<br/>the load] --> A5[5. Audit and<br/>reuse]
     end
 ```
 
