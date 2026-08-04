@@ -23,25 +23,31 @@
 
 # 1. Repositories, Wiki, Agreements and Ceremonies
 
-## 1.1 Repositorios
+## 1.1 Repositories
 
-| Recurso | URL | Descripción |
+| Resource | URL | Description |
 |---|---|---|
-| Repositorio de código | <!-- TODO --> | Módulo Odoo 19 `smart_data_importer` |
-| Wiki | <!-- TODO --> | Documentación del proyecto (esta wiki) |
-| Tablero de gestión | <!-- TODO --> | GitHub Projects: backlog, sprints y tareas |
-| Carpeta de evidencias | <!-- TODO --> | Actas, grabaciones y fotos de ceremonias |
-| Prototipo (Figma) | <!-- TODO --> | Mockup interactivo |
-| Story Mapping (Miro/Canva) | <!-- TODO --> | Mapa de historias de usuario |
+| Repository | <!-- TODO --> | Module Odoo 19 `Multi_format_data_importer` |
+| Wiki | <!-- TODO --> | Project Docs (this wiki) |
+| project Board | <!-- TODO --> | GitHub Projects: backlog, sprints and tasks |
+| Evidence folder | <!-- TODO --> | Minutes, recordings and photos of ceremonies |
+| Mockup (Figma) | <!-- TODO --> | Interactive Mockup  |
+| Story Mapping (Miro/Canva) | <!-- TODO --> | User story map |
 
 
-### Convención de commits (Conventional Commits)
+### Commits Convention (Conventional Commits)
 
 ```text
-<tipo>(<alcance>): <descripción corta en imperativo>
+<type>(<scope>): <short commit description >
 
-tipos: feat | fix | docs | refactor | test | chore
-ejemplo: feat(mapper): agregar fuzzy matching con Levenshtein
+types: feat | fix | docs | refactor | test | chore
+examples: 
+
+feat(Api): add endpoint for data submission
+
+fix(parser): handle empty CSV files
+
+docs(readme): update installation instructions
 ```
 
 ### Definition of Done (DoD)
