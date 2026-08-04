@@ -118,29 +118,28 @@ A story enters the sprint when it has a description in the format "As... I want.
 
 El problema tiene tres consecuencias medibles:
 
-| Síntoma | Impacto |
+| Symptom | Impact |
 |---|---|
-| Tiempo de homologación manual por archivo | <!-- TODO: medir con el cliente, p. ej. 3–8 h --> |
-| Tasa de registros rechazados por el importador nativo | <!-- TODO: medir --> |
-| Duplicados generados por falta de normalización | <!-- TODO: medir --> |
+| Manual mapping time per file | <!-- TODO: medir con el cliente, p. ej. 3–8 h --> |
+| Record rejection rate by the native importer | <!-- TODO: medir --> |
+| Duplicates generated due to lack of standardization | <!-- TODO: medir --> |
 
-> **Obligatorio para la sustentación:** reemplazar los TODO anteriores con cifras reales tomadas del cliente y complementarlas con estadísticas de industria sobre costo de la mala calidad de datos. Cite la fuente.
 
-### Solución de software propuesta
 
-**Odoo Smart Data Importer** es un módulo nativo de Odoo 19 que convierte un archivo crudo (Excel/CSV) en registros limpios de Odoo mediante un pipeline ETL asistido por IA, con el humano siempre en el ciclo de decisión.
+### Proposed Software Solution
 
-El motor de mapeo trabaja en cascada de tres niveles, de más barato y determinista a más costoso e inteligente:
+**Odoo Smart Data Importer** is a native Odoo 19 module that transforms a raw file (Excel/CSV) into clean Odoo records through an AI-assisted ETL pipeline, with a human always in the decision-making loop.
 
-1. **Mapeo Hash (determinista):** diccionario de sinónimos conocidos, resolución en tiempo constante. `"NIT" → vat`.
-2. **Fuzzy Matching:** distancia de Levenshtein sobre los encabezados para absorber errores de sintaxis, tildes y mayúsculas. `"direcion" → street`.
-3. **Agente LLM (análisis semántico):** solo para las columnas que sobrevivieron a los dos filtros anteriores. Se le envía el nombre de la columna y una muestra de valores reales, junto con los campos de Odoo **aún no asignados**, para que infiera la correspondencia y devuelva una justificación.
+The mapping engine works in a three-level cascade, from the cheapest and most deterministic approach to the most expensive and intelligent:
 
-Nada de esto es una caja negra: la interfaz muestra el dato original frente al dato mapeado, el nivel que tomó la decisión y su nivel de confianza, y permite corregir antes de persistir. Para volúmenes grandes, el procesamiento se fragmenta en *chunks* encolados y el usuario sigue el avance en un panel de monitoreo en tiempo real.
+1. **Hash Mapping (Deterministic):** a dictionary of known synonyms with constant-time resolution. `"NIT" → vat`.
+2. **Fuzzy Matching:** Levenshtein distance applied to column headers to handle spelling mistakes, accents, and capitalization differences. `"direcion" → street`.
+3. **LLM Agent (Semantic Analysis):** only for the columns that remain unresolved after the previous two stages. The column name and a sample of real values are sent to the agent, together with the Odoo fields **that have not yet been assigned**, so it can infer the correct mapping and provide a justification.
+
+None of this is a black box: the interface displays the original data alongside the mapped data, the level that made the decision, and its confidence score, allowing users to make corrections before persisting the data. For large volumes, processing is divided into queued chunks, and users can monitor the progress through a real-time monitoring dashboard.
 
 ### Personas y roles del proyecto
 
-<!-- TODO: completar la tabla. Las fotos se suben a la carpeta de evidencias del repo y se enlazan aquí. -->
 
 | Nombre completo |  Rol | Responsabilidades |
 |---|---|---|
