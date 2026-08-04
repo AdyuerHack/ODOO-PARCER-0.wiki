@@ -116,83 +116,83 @@ A story enters the sprint when it has a description in the format "As... I want.
 
 **Customer data homologation** is currently a manual task. When a company migrates to Odoo or receives third-party databases (from distributors, trade fairs, chambers of commerce, or legacy systems), each file arrives with different column headers: `NIT`, `Nit Client`, `Identification`, `Doc.`, or `RUT` all refer to the same concept, but Odoo expects the `vat` field. An analyst must open the file, interpret each column, manually rename them, and run the native importer—which fails at the first inconsistency, forcing the cycle to be repeated.
 
-El problema tiene tres consecuencias medibles:
+The three consecuences of the problem
 
 | Symptom | Impact |
 |---|---|
-| Manual mapping time per file | <!-- TODO: medir con el cliente, p. ej. 3–8 h --> |
+| Manual mapping time per file | from 2 to 5 h based on file size |
 | Record rejection rate by the native importer | <!-- TODO: medir --> |
 | Duplicates generated due to lack of standardization | <!-- TODO: medir --> |
 
 
-
 ### Proposed Software Solution
 
-**Odoo Smart Data Importer** is a native Odoo 19 module that transforms a raw file (Excel/CSV) into clean Odoo records through an AI-assisted ETL pipeline, with a human always in the decision-making loop.
+**Odoo Multi-Format Data Importer** is a native Odoo19 module that transforms a raw file (Excel/CSV) into clean Odoo records through an AI-assisted ETL pipeline.
 
-The mapping engine works in a three-level cascade, from the cheapest and most deterministic approach to the most expensive and intelligent:
+The mapping engine works in a three-level cascade, from the reliable and low-cost rule-based approach to the high-level AI:
 
 1. **Hash Mapping (Deterministic):** a dictionary of known synonyms with constant-time resolution. `"NIT" → vat`.
-2. **Fuzzy Matching:** Levenshtein distance applied to column headers to handle spelling mistakes, accents, and capitalization differences. `"direcion" → street`.
-3. **LLM Agent (Semantic Analysis):** only for the columns that remain unresolved after the previous two stages. The column name and a sample of real values are sent to the agent, together with the Odoo fields **that have not yet been assigned**, so it can infer the correct mapping and provide a justification.
+2. **Fuzzy Matching:** Levenshtein distance applied to column headers to handle spelling mistakes, accents, and capitalization differences. `"STREET" → street`.
+3. **LLM Agent (Semantic Analysis):** only for the columns that remain unresolved after the previous two stages. The column name and a file of real values are sent to the agent, together with the Odoo fields, so it can infer the correct mapping and provide a justification.
 
-None of this is a black box: the interface displays the original data alongside the mapped data, the level that made the decision, and its confidence score, allowing users to make corrections before persisting the data. For large volumes, processing is divided into queued chunks, and users can monitor the progress through a real-time monitoring dashboard.
+None of this is a black box: the interface displays the original data alongside the mapped data, the level that made the decision, and its confidence score as a percentage and an associated color from green to red, allowing users to make corrections before persisting the data. For large volumes, processing is divided into queued chunks, and users can monitor the progress through a real-time monitoring dashboard.
 
-### Personas y roles del proyecto
+### Team and roles
 
 
-| Nombre completo |  Rol | Responsabilidades |
-|---|---|---|
-| Samuel Echeverri | Scrum Master | Facilita las ceremonias, remueve impedimentos, custodia las evidencias y es el interlocutor con el cliente |
-| Victor Infante | Arquitectura | Diseño de la arquitectura, decisiones técnicas, modelado del dominio y definición de componentes |
-| Adyuer de Jesús Ojeda | Desarrollo Backend | Pipeline ETL, modelos de Odoo, motor de mapeo, colas y persistencia |
-| Sara Vásquez | Desarrollo Frontend | Componentes OWL: dashboard human-in-the-loop y Control Tower |
-| Tomás Gañán  | UX / Diseño de interfaces | Investigación con usuarios, prototipo interactivo, guía de estilo y pruebas de usabilidad |
-| Samuel Serpa  | Testing / QA | Estrategia de pruebas, casos de prueba, datasets de validación y control de calidad |
+| Name | Role | Responsibilities |
+|------|------|------------------|
+| Samuel Echeverri | Scrum Master | Facilitates ceremonies, removes impediments, safeguards evidence, and serves as the primary liaison with the client |
+| Victor Infante | Architect | Designs the system architecture, makes technical decisions, models the domain, and defines component boundaries |
+| Samuel Serpa | QA / Testing Engineer | Defines the testing strategy, writes test cases, manages validation datasets, and oversees quality control |
+| Adyuer de Jesús Ojeda | Backend Developer | Builds the ETL pipeline, Odoo models, mapping engine, queues, and persistence layer |
+| Sara Vásquez | Frontend Developer | Develops OWL components for the human-in-the-loop dashboard and Control Tower |
+| Tomás Gañán | UX / UI Designer | Conducts user research, creates interactive prototypes, maintains the style guide, and runs usability tests |
 
-**Cliente / Product Owner externo:** <!-- TODO: nombre, empresa, cargo, correo -->
 
-### Público objetivo y contexto
+**Product Owner:** Jesús Alberto Pérez de la Hoz from Odoo
 
-#### Tipos de usuario
+## Target Audience and Context
 
-| Usuario | Perfil | Necesidad principal | Frecuencia de uso |
-|---|---|---|---|
-| **Analista de datos / Auxiliar administrativo** | Usuario funcional, domina Excel, no programa. Es quien hoy hace la homologación a mano. | Cargar un archivo y validar el mapeo sin depender de TI. | Diaria / semanal |
-| **Consultor de implementación Odoo** | Perfil técnico-funcional, migra clientes hacia Odoo. | Reutilizar plantillas de mapeo entre clientes y cargar volúmenes altos. | Por proyecto |
-| **Administrador de Odoo / TI** | Perfil técnico. | Configurar credenciales del LLM, permisos, colas y monitorear cargas. | Ocasional |
-| **Gerente comercial / Dueño del dato** | No opera el sistema, consume el resultado. | Confiar en que la base de clientes quedó limpia y sin duplicados. | Consulta |
+#### User Types
 
-#### Sistemas que interactúan
+| User | Profile | Primary Need | Usage Frequency |
+|------|---------|--------------|-----------------|
+| **Data Analyst / Administrative Assistant** | Functional user, proficient in Excel, does not code. Currently performs homologation manually. | Upload a file and validate the mapping without depending on IT. | Daily / Weekly |
+| **Odoo Implementation Consultant** | Technical-functional profile, migrates clients to Odoo. | Reuse mapping templates across clients and handle high-volume imports. | Per project |
+| **Odoo Administrator / IT** | Technical profile. | Configure LLM credentials, permissions, queues, and monitor uploads. | Occasional |
+| **Commercial Manager / Data Owner** | Does not operate the system, consumes the results. | Trust that the customer database is clean and free of duplicates. | Query / Review |
+----
+#### Interacting Systems
 
-| Sistema | Tipo | Rol en la solución |
-|---|---|---|
-| Odoo 19 (ORM + `res.partner`) | Software | Sistema anfitrión y destino de los datos |
-| PostgreSQL | Software | Persistencia, `savepoints` por lote |
-| `queue_job` (OCA) | Software | Motor de colas para procesamiento asíncrono |
-| Odoo Bus / WebSockets | Software | Notificación de progreso en tiempo real |
-| Proveedor LLM (API) | Servicio externo | Inferencia semántica de columnas ambiguas |
-| Archivos Excel / CSV | Fuente de datos | Entrada del pipeline |
-| Navegador del usuario | Hardware/Software | Cliente de la interfaz OWL |
-| Servidor de aplicación (workers) | Hardware | Ejecuta los jobs de procesamiento |
+| System | Type | Role in the Solution |
+|--------|------|----------------------|
+| Odoo 19 (ORM + `res.partner`) | Software | Host system and data destination |
+| PostgreSQL | Software | Persistence layer, batch-level `savepoints` |
+| `queue_job` (OCA) | Software | Queue engine for asynchronous processing |
+| Odoo Bus / WebSockets | Software | Real-time progress notifications |
+| LLM Provider (API) | External Service | Semantic inference for ambiguous column headers |
+| Excel / CSV Files | Data Source | Pipeline input |
+| User Browser | Hardware / Software | OWL interface client |
+| Application Server (Workers) | Hardware | Executes processing jobs |
 
-#### Diagrama de contexto
+#### Context diagram
 
 ```mermaid
 graph LR
-    A[" Analista de datos"] -->|Sube archivo y valida mapeo| S
-    B[" Consultor Odoo"] -->|Gestiona plantillas| S
-    C[" Administrador TI"] -->|Configura y monitorea| S
-    S["Odoo Smart Data Importer<br/>(módulo Odoo 19)"]
-    S -->|Crea/actualiza registros| D[("Odoo ERP<br/>res.partner / PostgreSQL")]
-    S -->|Encola chunks| Q["queue_job Workers"]
+    A[" Data Analyst"] -->|Uploads file and validates mapping| S
+    B[" Odoo Consultant"] -->|Manages templates| S
+    C[" IT Administrator"] -->|Configures and monitors| S
+    S["Odoo Smart Data Importer<br/>(Odoo 19 module)"]
+    S -->|Creates/updates records| D[("Odoo ERP<br/>res.partner / PostgreSQL")]
+    S -->|Enqueues chunks| Q["queue_job Workers"]
     Q --> S
-    S -->|Columnas ambiguas + muestra| L[" API LLM externa"]
-    L -->|Campo sugerido + confianza| S
-    S -->|Progreso en tiempo real| W(["Odoo Bus / WebSockets"])
+    S -->|Ambiguous columns + sample| L[" External LLM API"]
+    L -->|Suggested field + confidence| S
+    S -->|Real-time progress| W(["Odoo Bus / WebSockets"])
     W --> A
     F[" Excel / CSV"] --> A
-    S -->|Reporte de errores| A
+    S -->|Error report| A
 ```
 
 ### Descripción del proceso de interacción
