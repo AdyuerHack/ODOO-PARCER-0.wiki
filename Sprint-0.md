@@ -80,12 +80,12 @@ A story enters the sprint when it has a description in the format "As... I want.
 
 | # | Agreement | Owner | Status |
 |---|-----------|-------|--------|
-| A1 | The MVP scope is limited to the import of **contacts** (`res.partner`). Other models are out of scope for Sprints 0–4. | Team + PO | Accepted |
-| A2 | The customer provides at least **3 real anonymized files** (Excel/CSV) as test data. | PO | <!-- TODO --> |
-| A3 | Follow-up meetings with the PO every <!-- TODO: e.g., 2 weeks --> on <!-- TODO: day and time -->. | Team | Accepted |
+| A1 | The MVP scope is limited to the import of **accounting** (`res.partner`). Other models are out of scope for Sprints 0–4. | Team + PO | Accepted |
+| A2 | The customer provides at least **3 real anonymized files** (Excel/CSV) as guide data. | PO | Accepted |
+| A3 | Follow-up meetings with the PO every week on Saturdays at 1pm utc-5 | Team + PO | Accepted |
 | A4 | The system **never** writes to production without explicit human confirmation (human-in-the-loop). | Team | Accepted |
 | A5 | Customer data used in testing will be anonymized; no real personal data is sent to the LLM provider. | Team | Accepted |
-| A6 | Official communication channel: <!-- TODO: Teams / Slack / email -->. Expected response time: 24 business hours. | Both | Accepted |
+| A6 | The Official communication channel is Teams and the Expected response time is 24 business hours. | Both | Accepted |
 | A7 | Acceptance of each deliverable is recorded in writing in this wiki with date and the PO's digital signature. | PO | Accepted |
 > **Evidence:** <!-- TODO: link al acta firmada / grabación de la reunión de acuerdos -->
 
@@ -93,8 +93,8 @@ A story enters the sprint when it has a description in the format "As... I want.
 
 | Ceremony | Date | Duration | Participants | Evidence |
 |---|---|---|---|---|
-| Kickoff / Client Meeting | Aug 1, 2026 | 30 min | Full Team | [Video](https://eafit-my.sharepoint.com/:v:/g/personal/ajojedab_eafit_edu_co/IQBNponrC67USovB15Cff8jwARw81q0H4VPyY9bVRxQ5U4s) |
-| Sprint 0 Planning | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO: link --> |
+| Client Meeting | Aug 1, 2026 | 30 min | Full Team | [Video](https://eafit-my.sharepoint.com/:v:/g/personal/ajojedab_eafit_edu_co/IQBNponrC67USovB15Cff8jwARw81q0H4VPyY9bVRxQ5U4s) |
+| Sprint 0 Planning | Aug 4, 2026 | 1 hour | Full Team | <!-- TODO: link --> |
 | Story Mapping Session | <!-- TODO --> | <!-- TODO --> | Team | <!-- TODO: link --> |
 | Sprint 0 Review (with client) | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO: link --> |
 | Sprint 0 Retrospective | <!-- TODO --> | <!-- TODO --> | Team | <!-- TODO: link --> |
