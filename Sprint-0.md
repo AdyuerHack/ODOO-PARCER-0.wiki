@@ -103,9 +103,9 @@ A story enters the sprint when it has a description in the format "As... I want.
 
 ### Sprint 0 Retrospective
 
-| What went well | What to improve | Actions for Sprint 1 |
-|---|---|---|
-| <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
+| team member | role | What went well | What to improve | Actions for Sprint 1 |
+|---|---|---|---|---|
+| <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
 ---
 
 # 2. product definition
