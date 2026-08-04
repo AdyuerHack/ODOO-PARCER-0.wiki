@@ -79,10 +79,9 @@ Una historia entra al sprint cuando: tiene descripción en formato "Como… quie
 
 | Ceremonia | Fecha | Duración | Participantes | Evidencia |
 |---|---|---|---|---|
-| Kickoff / Reunión con el cliente | 1/08/2026 | 30-min | Equipo completo | <!-- TODO: link --> |
+| Kickoff / Reunión con el cliente | 1/08/2026 | 30-min | Equipo completo | [Video](https://eafit-my.sharepoint.com/:v:/g/personal/ajojedab_eafit_edu_co/IQBNponrC67USovB15Cff8jwARw81q0H4VPyY9bVRxQ5U4s) |
 | Sprint 0 Planning | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO: link --> |
 | Daily Scrum (registro consolidado) | <!-- TODO --> | 15 min | Equipo | <!-- TODO: link --> |
-| Taller de elicitación de requisitos | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO: link --> |
 | Sesión de Story Mapping | <!-- TODO --> | <!-- TODO --> | Equipo | <!-- TODO: link --> |
 | Sprint 0 Review (con el cliente) | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO: link --> |
 | Sprint 0 Retrospective | <!-- TODO --> | <!-- TODO --> | Equipo | <!-- TODO: link --> |
