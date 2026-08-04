@@ -1,14 +1,14 @@
-# Sprint 0 — Odoo Smart Data Importer (`par-0`)
+# Odoo Multi-Format Data Importer
 
-> **Proyecto Integrador 2** · Entrega Sprint 0 · Definición del producto
-> **Equipo:** Samuel Echeverri, Sara Vasquez, Adyuer Ojeda, Tomas Gañán, Victor Infante, Samuel Serpa
-> **Repositorio:** <!-- TODO: https://github.com/ORG/smart_data_importer -->
-> **Tablero (GitHub Projects):** <!-- TODO: link -->
-> **Fecha de entrega:** <!-- TODO: dd/mm/aaaa -->
+> **integrative project 2** · deliverable Sprint 0 ·
+> **Team:** Samuel Echeverri, Sara Vasquez, Adyuer Ojeda, Tomas Gañán, Victor Infante, Samuel Serpa
+> **Repository:** [Repo](https://github.com/AdyuerHack/odoo-parser-0)
+> **Project Board (GitHub Projects):** <!-- TODO: link -->
+> **deadline:** 5/08/2026
 
 ---
 
-## Índice
+## index
 
 1. [Repositorios, Wiki, Acuerdos y Ceremonias](#1-repositorios-wiki-acuerdos-y-ceremonias)
 2. [Definición del Producto](#2-definición-del-producto)
