@@ -345,327 +345,324 @@ graph LR
     end
 ```
 
-| Actividad | Release 1 — MVP | Release 2 | Release 3 |
+| Activity | Release 1 — MVP | Release 2 | Release 3 |
 |---|---|---|---|
-| **1. Preparar la carga** | Subir XLSX/CSV · Detectar encabezados · Previsualizar | Validar tamaño y formato · Multi-hoja | Conexión directa a fuentes externas |
-| **2. Revisar el mapeo** | Mapeo hash · Fuzzy · LLM · Ver confianza y origen · Editar/ignorar columna | Sugerencias múltiples por columna | Aprendizaje a partir de correcciones previas |
-| **3. Limpiar y validar** | Normalizar correo/teléfono/documento · Detectar duplicados en archivo | Deduplicar contra Odoo · Política de duplicados | Reglas de limpieza personalizables por usuario |
-| **4. Ejecutar la carga** | Chunking + colas · Progreso en tiempo real · Aislamiento de errores · Reporte de fallos | Pausar/reanudar/cancelar · Reintentos automáticos | Rollback completo de sesión |
-| **5. Auditar y reutilizar** | Historial de sesiones | Guardar y aplicar plantillas | Métricas de calidad de datos e informes |
+| **1. Prepare the load** | Upload XLSX/CSV · Detect headers · Preview | Validate size and format · Multi-sheet | Direct connection to external sources |
+| **2. Review the mapping** | Hash mapping · Fuzzy · LLM · View confidence and origin · Edit/ignore column | Multiple suggestions per column | Learning from previous corrections |
+| **3. Cleanse and validate** | Normalize email/phone/document · Detect duplicates within file | Deduplicate against Odoo · Duplicate policy | User-customizable cleansing rules |
+| **4. Execute the load** | Chunking + queues · Real-time progress · Error isolation · Failure report | Pause/resume/cancel · Automatic retries | Full session rollback |
+| **5. Audit and reuse** | Session history | Save and apply templates | Data quality metrics and reports |
 
-### Backlog del Producto
+### Product Backlog
 
-**Link al backlog en la herramienta de gestión:** <!-- TODO: link a GitHub Projects -->
+**Link to backlog in the management tool:** <!-- TODO: link to GitHub Projects -->
 
-**Escala de estimación:** puntos de historia, secuencia de Fibonacci (1, 2, 3, 5, 8, 13).
+**Estimation scale:** story points, Fibonacci sequence (1, 2, 3, 5, 8, 13).
 
-| ID | Épica | Historia de usuario | Prioridad | Estimación |
+
+| ID | Epic | User Story | Priority | Estimate |
 |---|---|---|---|---|
-| HU-01 | E1. Ingesta | Como analista, quiero subir un archivo Excel o CSV desde Odoo para iniciar una importación sin salir del ERP. | Must | 3 |
-| HU-02 | E1. Ingesta | Como analista, quiero que el sistema detecte automáticamente los encabezados, el delimitador y la codificación para no configurarlos a mano. | Must | 5 |
-| HU-03 | E1. Ingesta | Como analista, quiero previsualizar las primeras filas del archivo para confirmar que subí el archivo correcto. | Should | 2 |
-| HU-04 | E2. Motor de mapeo | Como analista, quiero que las columnas obvias se mapeen solas mediante un diccionario de sinónimos para ahorrar trabajo repetitivo. | Must | 5 |
-| HU-05 | E2. Motor de mapeo | Como analista, quiero que el sistema tolere erratas y tildes en los encabezados mediante coincidencia aproximada para no fallar por un typo. | Must | 5 |
-| HU-06 | E2. Motor de mapeo | Como analista, quiero que un agente de IA proponga el campo correcto para las columnas ambiguas, analizando una muestra de datos reales. | Must | 13 |
-| HU-07 | E2. Motor de mapeo | Como administrador, quiero configurar el proveedor y la API key del LLM para controlar el costo y la privacidad. | Must | 3 |
-| HU-08 | E3. Human-in-the-loop | Como analista, quiero ver el dato original junto al dato mapeado para verificar la transformación antes de aceptarla. | Must | 8 |
-| HU-09 | E3. Human-in-the-loop | Como analista, quiero corregir manualmente cualquier asignación propuesta para conservar el control de la decisión. | Must | 5 |
-| HU-10 | E3. Human-in-the-loop | Como analista, quiero ver el nivel de confianza y qué motor decidió cada mapeo para saber dónde poner mi atención. | Must | 3 |
-| HU-11 | E3. Human-in-the-loop | Como analista, quiero marcar columnas como "ignorar" para descartar información que no me interesa cargar. | Must | 2 |
-| HU-12 | E3. Human-in-the-loop | Como analista, quiero ejecutar una simulación sin escribir en la base de datos para comprobar el resultado sin riesgo. | Could | 5 |
-| HU-13 | E4. Limpieza | Como analista, quiero que correos, teléfonos y documentos se normalicen automáticamente para cumplir el estándar de la empresa. | Must | 8 |
-| HU-14 | E4. Limpieza | Como analista, quiero que el sistema detecte duplicados dentro del archivo para no crear registros repetidos. | Must | 5 |
-| HU-15 | E4. Limpieza | Como analista, quiero que el sistema detecte coincidencias con contactos ya existentes en Odoo para decidir si actualizo o creo. | Must | 8 |
-| HU-16 | E4. Limpieza | Como analista, quiero elegir la política ante duplicados (omitir, actualizar, crear) para adaptarme a cada caso. | Should | 3 |
-| HU-17 | E5. Escalabilidad | Como analista, quiero que los archivos grandes se procesen en segundo plano para seguir usando Odoo mientras tanto. | Must | 13 |
-| HU-18 | E5. Escalabilidad | Como sistema, quiero fragmentar el archivo en chunks y encolarlos para paralelizar el procesamiento. | Must | 8 |
-| HU-19 | E6. Monitoreo | Como analista, quiero ver el progreso de mi carga en tiempo real, sin refrescar la página, para saber cuánto falta. | Must | 8 |
-| HU-20 | E6. Monitoreo | Como analista, quiero ver la tasa de procesamiento y el tiempo estimado de finalización para planear mi trabajo. | Should | 5 |
-| HU-21 | E6. Monitoreo | Como administrador, quiero pausar, reanudar o cancelar una carga en curso para liberar recursos del servidor. | Should | 8 |
-| HU-22 | E7. Robustez | Como analista, quiero que las filas válidas se guarden aunque otras fallen para no perder todo el trabajo por un error. | Must | 8 |
-| HU-23 | E7. Robustez | Como analista, quiero descargar un reporte de las filas fallidas con el motivo del error para corregirlas y reintentar. | Must | 5 |
-| HU-24 | E7. Robustez | Como sistema, quiero reintentar automáticamente los jobs que fallan por causas transitorias para no obligar al usuario a repetir la carga. | Should | 5 |
-| HU-25 | E8. Plantillas | Como consultor, quiero guardar un mapeo validado como plantilla para reutilizarlo en cargas futuras del mismo origen. | Should | 5 |
-| HU-26 | E8. Plantillas | Como consultor, quiero que el sistema reconozca la estructura de un archivo y aplique la plantilla adecuada automáticamente. | Should | 8 |
-| HU-27 | E9. Auditoría y seguridad | Como administrador, quiero consultar el historial de sesiones de importación para auditar quién cargó qué y cuándo. | Must | 5 |
-| HU-28 | E9. Auditoría y seguridad | Como administrador, quiero restringir el acceso al módulo por grupos de seguridad para proteger los datos de clientes. | Must | 3 |
+| US-01 | E1. Ingestion | As an analyst, I want to upload an Excel or CSV file from Odoo to start an import without leaving the ERP. | Must | 3 |
+| US-02 | E1. Ingestion | As an analyst, I want the system to automatically detect headers, delimiter, and encoding so I don't have to configure them manually. | Must | 5 |
+| US-03 | E1. Ingestion | As an analyst, I want to preview the first rows of the file to confirm I uploaded the correct one. | Should | 2 |
+| US-04 | E2. Mapping Engine | As an analyst, I want obvious columns to map automatically using a synonym dictionary to save repetitive work. | Must | 5 |
+| US-05 | E2. Mapping Engine | As an analyst, I want the system to tolerate typos and diacritics in headers using approximate matching so it doesn't fail due to a typo. | Must | 5 |
+| US-06 | E2. Mapping Engine | As an analyst, I want an AI agent to propose the correct field for ambiguous columns, analyzing a sample of real data. | Must | 13 |
+| US-07 | E2. Mapping Engine | As an administrator, I want to configure the LLM provider and API key to control cost and privacy. | Must | 3 |
+| US-08 | E3. Human-in-the-loop | As an analyst, I want to see the original data side-by-side with the mapped data to verify the transformation before accepting it. | Must | 8 |
+| US-09 | E3. Human-in-the-loop | As an analyst, I want to manually correct any proposed assignment to keep control of the decision. | Must | 5 |
+| US-10 | E3. Human-in-the-loop | As an analyst, I want to see the confidence level and which engine decided each mapping to know where to focus my attention. | Must | 3 |
+| US-11 | E3. Human-in-the-loop | As an analyst, I want to mark columns as "ignore" to discard information I don't want to load. | Must | 2 |
+| US-12 | E3. Human-in-the-loop | As an analyst, I want to run a simulation without writing to the database to test the result without risk. | Could | 5 |
+| US-13 | E4. Cleansing | As an analyst, I want emails, phones, and documents to be normalized automatically to meet the company standard. | Must | 8 |
+| US-14 | E4. Cleansing | As an analyst, I want the system to detect duplicates within the file to avoid creating duplicate records. | Must | 5 |
+| US-15 | E4. Cleansing | As an analyst, I want the system to detect matches with existing contacts in Odoo to decide whether to update or create. | Must | 8 |
+| US-16 | E4. Cleansing | As an analyst, I want to choose the duplicate policy (skip, update, create) to adapt to each case. | Should | 3 |
+| US-17 | E5. Scalability | As an analyst, I want large files to be processed in the background so I can continue using Odoo while they run. | Must | 13 |
+| US-18 | E5. Scalability | As a system, I want to split the file into chunks and enqueue them to parallelize processing. | Must | 8 |
+| US-19 | E6. Monitoring | As an analyst, I want to see the progress of my load in real-time, without refreshing the page, to know how much time is left. | Must | 8 |
+| US-20 | E6. Monitoring | As an analyst, I want to see the processing rate and estimated completion time to plan my work. | Should | 5 |
+| US-21 | E6. Monitoring | As an administrator, I want to pause, resume, or cancel an ongoing load to free server resources. | Should | 8 |
+| US-22 | E7. Robustness | As an analyst, I want valid rows to be saved even if others fail so I don't lose all work due to a single error. | Must | 8 |
+| US-23 | E7. Robustness | As an analyst, I want to download a report of failed rows with the error reason to fix and retry them. | Must | 5 |
+| US-24 | E7. Robustness | As a system, I want to automatically retry jobs that fail due to transient causes so the user doesn't have to repeat the load. | Should | 5 |
+| US-25 | E8. Templates | As a consultant, I want to save a validated mapping as a template to reuse it in future loads from the same source. | Should | 5 |
+| US-26 | E8. Templates | As a consultant, I want the system to recognize a file's structure and apply the appropriate template automatically. | Should | 8 |
+| US-27 | E9. Audit & Security | As an administrator, I want to consult the import session history to audit who loaded what and when. | Must | 5 |
+| US-28 | E9. Audit & Security | As an administrator, I want to restrict module access by security groups to protect customer data. | Must | 3 |
 
-**Resumen:** 28 historias de usuario agrupadas en 9 épicas.
+**Summary:** 28 user stories grouped into 9 epics.
 
 ### Sprint 1 Planning
 
-**Objetivo del Sprint 1:** *"Un usuario puede subir un archivo, ver los encabezados detectados y obtener un pre-mapeo determinista y aproximado sobre `res.partner`, dentro de Odoo."*
+**Sprint 1 Goal:** *"A user can upload a file, view the detected headers, and obtain a deterministic and approximate pre-mapping on `res.partner`, within Odoo."*
 
-**Capacidad del equipo:** <!-- TODO: 6 personas × N h/semana × 2 semanas --> · **Compromiso:** 21 puntos.
+**Team Capacity:** <!-- TODO: 6 people × N h/week × 2 weeks --> · **Commitment:** 21 points.
 
-| # | Historia | Estimación | Responsable |
+| # | Story | Estimate | Assignee |
 |---|---|---|---|
-| HU-01 | Subir archivo Excel/CSV desde Odoo | 3 | Adyuer Ojeda |
-| HU-02 | Detección automática de encabezados, delimitador y codificación | 5 | Adyuer Ojeda |
-| HU-03 | Previsualización de las primeras filas | 2 | Sara Vásquez |
-| HU-04 | Mapeo determinista por diccionario de sinónimos | 5 | Victor Infante |
-| HU-05 | Fuzzy matching con distancia de Levenshtein | 5 | Victor Infante |
-| HU-28 | Grupos de seguridad y `ir.model.access` | 3 | Samuel Echeverri |
+| US-01 | Upload Excel/CSV file from Odoo | 3 | Adyuer Ojeda |
+| US-02 | Automatic detection of headers, delimiter, and encoding | 5 | Adyuer Ojeda |
+| US-03 | Preview of the first rows | 2 | Sara Vásquez |
+| US-04 | Deterministic mapping using synonym dictionary | 5 | Victor Infante |
+| US-05 | Fuzzy matching with Levenshtein distance | 5 | Victor Infante |
+| US-28 | Security groups and `ir.model.access` | 3 | Samuel Echeverri |
 | | **Total** | **23** | |
+---
+
+#### US-01 — Upload Excel/CSV file from Odoo
+
+> **As** a data analyst, **I want** to upload an `.xlsx`, `.xls`, or `.csv` file from an Odoo view, **so that** I can start an import without leaving the ERP.
+
+**Tasks**
+
+- [ ] Create the module skeleton `smart_data_importer` (`__manifest__.py`, `__init__.py`).
+- [ ] Define the `import.session` model with fields: `file`, `filename`, `state`, `user_id`, `create_date`.
+- [ ] Create the form view and the *Smart Importer* menu action.
+- [ ] Validate file extension and maximum file size.
+- [ ] Store the binary and register the `ir.attachment`.
+- [ ] Unit tests for the model (QA support: Samuel Serpa).
+
+**Acceptance Criteria**
+
+- **Given** I am authenticated with import permissions, **when** I enter the *Smart Importer* menu and select an `.xlsx` file, **then** the system creates an `import.session` in `draft` state and displays the file name.
+- **Given** I upload a file with an unsupported extension (e.g., `.pdf`), **when** I save, **then** the system shows a clear error message and does not create the session.
+- **Given** I upload a file that exceeds the configured maximum size, **when** I save, **then** the system rejects it indicating the limit.
+
+**Estimate:** 3 points · **Assignee:** Adyuer Ojeda
 
 ---
 
-#### HU-01 — Subir archivo Excel/CSV desde Odoo
+#### US-02 — Automatic detection of headers, delimiter, and encoding
 
-> **Como** analista de datos, **quiero** subir un archivo `.xlsx`, `.xls` o `.csv` desde una vista de Odoo, **para** iniciar una importación sin salir del ERP.
+> **As** a data analyst, **I want** the system to detect only the header row, the separator, and the encoding, **so that** I don't have to configure them manually.
 
-**Tareas**
+**Tasks**
 
-- [ ] Crear el esqueleto del módulo `smart_data_importer` (`__manifest__.py`, `__init__.py`).
-- [ ] Definir el modelo `import.session` con los campos `file`, `filename`, `state`, `user_id`, `create_date`.
-- [ ] Crear la vista formulario y la acción de menú *Importador Inteligente*.
-- [ ] Validar la extensión y el tamaño máximo del archivo.
-- [ ] Almacenar el binario y registrar el `ir.attachment`.
-- [ ] Pruebas unitarias del modelo (apoyo de QA: Samuel Serpa).
+- [ ] Implement the file reader with `pandas` (`read_excel` / `read_csv`).
+- [ ] Detect encoding with `chardet` and delimiter with `csv.Sniffer`.
+- [ ] Heuristic to locate the header row (first row with majority of non-empty, unique text cells).
+- [ ] Normalize column names (trim, lowercase, remove diacritics) while preserving the original.
+- [ ] Persist the list of detected columns in the session.
+- [ ] Tests with at least 3 real anonymized client files.
 
-**Criterios de aceptación**
+**Acceptance Criteria**
 
-- **Dado** que estoy autenticado con permiso de importación, **cuando** entro al menú *Importador Inteligente* y selecciono un archivo `.xlsx`, **entonces** el sistema crea una `import.session` en estado `borrador` y muestra el nombre del archivo.
-- **Dado** que subo un archivo con extensión no soportada (p. ej. `.pdf`), **cuando** guardo, **entonces** el sistema muestra un mensaje de error claro y no crea la sesión.
-- **Dado** que subo un archivo que supera el tamaño máximo configurado, **cuando** guardo, **entonces** el sistema lo rechaza indicando el límite.
+- **Given** a CSV separated by semicolon and encoded in `latin-1`, **when** I upload it, **then** the system reads it without corrupt characters and correctly lists its columns.
+- **Given** an Excel file whose header is on row 3 because the first two rows are a title, **when** I process it, **then** the system identifies row 3 as the header.
+- **Given** an empty file or one with no recognizable headers, **when** I process it, **then** the system reports the issue without throwing an unhandled exception.
 
-**Estimación:** 3 puntos · **Responsable:** Adyuer Ojeda
-
----
-
-#### HU-02 — Detección automática de encabezados, delimitador y codificación
-
-> **Como** analista de datos, **quiero** que el sistema detecte solo la fila de encabezados, el separador y la codificación, **para** no tener que configurarlos manualmente.
-
-**Tareas**
-
-- [ ] Implementar el lector de archivos con `pandas` (`read_excel` / `read_csv`).
-- [ ] Detectar codificación con `chardet` y delimitador con `csv.Sniffer`.
-- [ ] Heurística para ubicar la fila de encabezados (primera fila con mayoría de celdas de texto no vacías y únicas).
-- [ ] Normalizar los nombres de columna (trim, minúsculas, sin tildes) conservando el original.
-- [ ] Persistir la lista de columnas detectadas en la sesión.
-- [ ] Pruebas con al menos 3 archivos reales anonimizados del cliente.
-
-**Criterios de aceptación**
-
-- **Dado** un CSV separado por punto y coma y codificado en `latin-1`, **cuando** lo subo, **entonces** el sistema lo lee sin caracteres corruptos y lista correctamente sus columnas.
-- **Dado** un Excel cuyo encabezado está en la fila 3 porque las dos primeras son un título, **cuando** lo proceso, **entonces** el sistema identifica la fila 3 como encabezado.
-- **Dado** un archivo vacío o sin encabezados reconocibles, **cuando** lo proceso, **entonces** el sistema informa el problema sin lanzar una excepción no controlada.
-
-**Estimación:** 5 puntos · **Responsable:** Adyuer Ojeda
+**Estimate:** 5 points · **Assignee:** Adyuer Ojeda
 
 ---
 
-#### HU-03 — Previsualización de las primeras filas
+#### US-03 — Preview of the first rows
 
-> **Como** analista de datos, **quiero** ver las primeras filas del archivo cargado, **para** confirmar que subí el archivo correcto antes de procesarlo.
+> **As** a data analyst, **I want** to see the first rows of the uploaded file, **so that** I can confirm I uploaded the correct file before processing it.
 
-**Tareas**
+**Tasks**
 
-- [ ] Crear el componente OWL de tabla de previsualización.
-- [ ] Exponer un método del modelo que devuelva las primeras 10 filas.
-- [ ] Manejar la visualización de valores nulos y celdas muy largas.
-- [ ] Pruebas de la vista.
+- [ ] Create the OWL preview table component.
+- [ ] Expose a model method that returns the first 10 rows.
+- [ ] Handle display of null values and very long cells.
+- [ ] View tests.
 
-**Criterios de aceptación**
+**Acceptance Criteria**
 
-- **Dado** un archivo cargado correctamente, **cuando** abro la sesión, **entonces** veo una tabla con los encabezados detectados y las primeras 10 filas.
-- **Dado** un archivo con menos de 10 filas, **cuando** lo previsualizo, **entonces** veo todas las filas disponibles sin error.
+- **Given** a correctly uploaded file, **when** I open the session, **then** I see a table with the detected headers and the first 10 rows.
+- **Given** a file with fewer than 10 rows, **when** I preview it, **then** I see all available rows without error.
 
-**Estimación:** 2 puntos · **Responsable:** Sara Vásquez
-
----
-
-#### HU-04 — Mapeo determinista por diccionario de sinónimos
-
-> **Como** analista de datos, **quiero** que las columnas obvias se mapeen automáticamente, **para** no repetir asignaciones evidentes en cada carga.
-
-**Tareas**
-
-- [ ] Definir el modelo `mapping.registry` (sinónimo → campo Odoo → modelo).
-- [ ] Cargar los datos semilla de sinónimos en español e inglés para `res.partner`.
-- [ ] Implementar `HashMapper` con normalización de claves y resolución O(1).
-- [ ] Marcar cada resultado con `source = 'hash'` y `confidence = 1.0`.
-- [ ] Pruebas unitarias con al menos 20 sinónimos.
-
-**Criterios de aceptación**
-
-- **Dado** un archivo con una columna llamada `NIT`, **cuando** ejecuto el pre-mapeo, **entonces** se asigna al campo `vat` con confianza 1.0 y origen `hash`.
-- **Dado** una columna `Correo electrónico`, **cuando** ejecuto el pre-mapeo, **entonces** se asigna a `email`.
-- **Dado** que un campo de Odoo ya fue asignado, **cuando** otra columna intenta mapearse al mismo campo, **entonces** el sistema marca el conflicto en lugar de sobrescribir silenciosamente.
-
-**Estimación:** 5 puntos · **Responsable:** Victor Infante
+**Estimate:** 2 points · **Assignee:** Sara Vásquez
 
 ---
 
-#### HU-05 — Fuzzy matching con distancia de Levenshtein
+#### US-04 — Deterministic mapping using synonym dictionary
 
-> **Como** analista de datos, **quiero** que el sistema reconozca encabezados con erratas o variaciones de escritura, **para** que un typo no me obligue a mapear a mano.
+> **As** a data analyst, **I want** obvious columns to map automatically, **so that** I don't have to repeat evident assignments in every load.
 
-**Tareas**
+**Tasks**
 
-- [ ] Integrar `rapidfuzz` (o `python-Levenshtein`) en las dependencias del módulo.
-- [ ] Implementar `FuzzyMapper` sobre las columnas no resueltas por `HashMapper`.
-- [ ] Definir el umbral de aceptación (p. ej. ratio ≥ 85) y hacerlo configurable.
-- [ ] Registrar `source = 'fuzzy'` y la confianza normalizada 0–1.
-- [ ] Pruebas con un dataset de erratas: `direcion`, `Teléfno`, `e-mail`, `Razon Social`.
+- [ ] Define the `mapping.registry` model (synonym → Odoo field → model).
+- [ ] Load seed synonym data in Spanish and English for `res.partner`.
+- [ ] Implement `HashMapper` with key normalization and O(1) resolution.
+- [ ] Tag each result with `source = 'hash'` and `confidence = 1.0`.
+- [ ] Unit tests with at least 20 synonyms.
 
-**Criterios de aceptación**
+**Acceptance Criteria**
 
-- **Dado** una columna `direcion`, **cuando** ejecuto el pre-mapeo, **entonces** se propone `street` con origen `fuzzy` y confianza visible.
-- **Dado** una columna con similitud por debajo del umbral, **cuando** ejecuto el pre-mapeo, **entonces** queda como *no resuelta* y no se propone ningún campo.
-- **Dado** que el administrador cambia el umbral en la configuración, **cuando** vuelvo a ejecutar el pre-mapeo, **entonces** el resultado refleja el nuevo umbral.
+- **Given** a file with a column named `NIT`, **when** I run the pre-mapping, **then** it assigns to the `vat` field with confidence 1.0 and source `hash`.
+- **Given** a column `Correo electrónico`, **when** I run the pre-mapping, **then** it assigns to `email`.
+- **Given** that an Odoo field has already been assigned, **when** another column tries to map to the same field, **then** the system marks the conflict instead of silently overwriting.
 
-**Estimación:** 5 puntos · **Responsable:** Victor Infante
+**Estimate:** 5 points · **Assignee:** Victor Infante
+
+---
+#### US-05 — Fuzzy matching with Levenshtein distance
+
+> **As** a data analyst, **I want** the system to recognize headers with typos or spelling variations, **so that** a typo does not force me to map manually.
+
+**Tasks**
+
+- [ ] Integrate `rapidfuzz` (or `python-Levenshtein`) in the module dependencies.
+- [ ] Implement `FuzzyMapper` on columns not resolved by `HashMapper`.
+- [ ] Define the acceptance threshold (e.g., ratio ≥ 85) and make it configurable.
+- [ ] Log `source = 'fuzzy'` and the normalized confidence score 0–1.
+- [ ] Tests with a typo dataset: `direcion`, `Teléfno`, `e-mail`, `Razon Social`.
+
+**Acceptance Criteria**
+
+- **Given** a column `direcion`, **when** I run the pre-mapping, **then** it proposes `street` with source `fuzzy` and visible confidence score.
+- **Given** a column with similarity below the threshold, **when** I run the pre-mapping, **then** it remains *unresolved* and no field is proposed.
+- **Given** the administrator changes the threshold in configuration, **when** I re-run the pre-mapping, **then** the result reflects the new threshold.
+
+**Estimate:** 5 points · **Assignee:** Victor Infante
 
 ---
 
-#### HU-28 — Grupos de seguridad y control de acceso
+#### US-28 — Security groups and access control
 
-> **Como** administrador de Odoo, **quiero** restringir quién puede usar el módulo, **para** proteger los datos personales de los clientes.
+> **As** an Odoo administrator, **I want** to restrict who can use the module, **so that** I can protect customer personal data.
 
-**Tareas**
+**Tasks**
 
-- [ ] Definir los grupos `Smart Importer / Usuario` y `Smart Importer / Administrador`.
-- [ ] Crear `security/ir.model.access.csv` para todos los modelos del módulo.
-- [ ] Añadir una regla de registro para que un usuario solo vea sus propias sesiones.
-- [ ] Ocultar el menú de configuración a los usuarios no administradores.
-- [ ] Pruebas de acceso con usuarios de cada grupo.
+- [ ] Define the groups `Smart Importer / User` and `Smart Importer / Administrator`.
+- [ ] Create `security/ir.model.access.csv` for all models in the module.
+- [ ] Add a record rule so that a user can only see their own sessions.
+- [ ] Hide the configuration menu from non-administrator users.
+- [ ] Access tests with users from each group.
 
-**Criterios de aceptación**
+**Acceptance Criteria**
 
-- **Dado** un usuario sin ninguno de los grupos, **cuando** intenta abrir el módulo, **entonces** no ve el menú y recibe un error de acceso si fuerza la URL.
-- **Dado** un usuario del grupo *Usuario*, **cuando** abre la lista de sesiones, **entonces** solo ve las suyas.
-- **Dado** un usuario del grupo *Administrador*, **cuando** abre la lista, **entonces** ve todas las sesiones y accede a la configuración.
+- **Given** a user without any of the groups, **when** they try to open the module, **then** they do not see the menu and receive an access error if they force the URL.
+- **Given** a user in the *User* group, **when** they open the session list, **then** they only see their own.
+- **Given** a user in the *Administrator* group, **when** they open the list, **then** they see all sessions and access the configuration.
 
-**Estimación:** 3 puntos · **Responsable:** Samuel Echeverri
+**Estimate:** 3 points · **Assignee:** Samuel Echeverri
 
 ---
-
 # 3. Architectural Design
 
-## 3.1 Alcance del MVP
+## 3.1 MVP Scope
 
-La solución completa contempla un motor ETL universal capaz de homologar cualquier modelo de Odoo desde cualquier fuente, con aprendizaje continuo a partir de las correcciones del usuario. El MVP recorta ese alcance a lo mínimo que demuestra la hipótesis de valor.
+The complete solution contemplates a universal ETL engine capable of homologating any Odoo model from any source, with continuous learning from user corrections. The MVP cuts that scope to the minimum that demonstrates the value hypothesis.
 
-### Dentro del alcance del MVP
+### In Scope for the MVP
 
-| # | Capacidad |
+| # | Capability |
+|---|------------|
+| 1 | A single target model: **`res.partner`** (contacts/customers). |
+| 2 | Sources: `.xlsx`, `.xls`, and `.csv` files uploaded manually. |
+| 3 | Complete cascading mapping engine: deterministic hash → fuzzy (Levenshtein) → LLM agent. |
+| 4 | Human-in-the-loop dashboard: original vs. mapped, confidence score, decision source, manual editing, and ignore column. |
+| 5 | Cleansing and normalization of email, phone, document, and country; duplicate detection within the file and against Odoo. |
+| 6 | Asynchronous chunk processing with `queue_job`. |
+| 7 | Control Tower with real-time progress via Odoo Bus (progress, rate, ETA). |
+| 8 | Per-record error isolation with `savepoints` and downloadable failed rows report. |
+| 9 | Session traceability and group-based access control. |
+
+### Out of Scope for the MVP
+
+| # | Excluded | Reason |
+|---|----------|--------|
+| 1 | Other Odoo models (products, invoices, orders). | Value is demonstrated with one model; the architecture is already prepared to extend via `mapping.registry`. |
+| 2 | Direct connectors to external sources (Google Sheets, REST API, databases). | Increases integration surface without validating the core hypothesis. |
+| 3 | Retraining or fine-tuning the AI model with user corrections. | Requires historical data volume that does not yet exist. |
+| 4 | Full rollback of an already confirmed session. | High transactional complexity; mitigated by simulation mode. |
+| 5 | Mobile app or interface outside Odoo. | The target user works within the ERP. |
+| 6 | Full multi-company and multi-language support. | Spanish and English are supported in the synonym dictionary. |
+
+## 3.2 System Dimensions and Usage Scenarios
+
+> These figures are the design targets agreed with the client. Adjust them with the actual data they provide.
+
+### Volumetry
+
+| Dimension | Target Value |
 |---|---|
-| 1 | Un único modelo destino: **`res.partner`** (contactos/clientes). |
-| 2 | Fuentes: archivos `.xlsx`, `.xls` y `.csv` subidos manualmente. |
-| 3 | Motor de mapeo en cascada completo: hash determinista → fuzzy (Levenshtein) → agente LLM. |
-| 4 | Dashboard human-in-the-loop: original vs. mapeado, confianza, origen de la decisión, edición manual e ignorar columna. |
-| 5 | Limpieza y normalización de correo, teléfono, documento y país; detección de duplicados dentro del archivo y contra Odoo. |
-| 6 | Procesamiento asíncrono por chunks con `queue_job`. |
-| 7 | Control Tower con progreso en tiempo real vía Odoo Bus (progreso, tasa, ETA). |
-| 8 | Aislamiento de errores por registro con `savepoints` y reporte descargable de filas fallidas. |
-| 9 | Trazabilidad de sesiones y control de acceso por grupos. |
+| Records per file (typical case) | 1,000 – 20,000 |
+| Records per file (maximum supported case) | 100,000 |
+| Maximum file size | 50 MB |
+| Columns per file | Up to 60 |
+| Chunk size | 5,000 records (configurable) |
+| Concurrent loads | Up to 5 simultaneous sessions |
+| Concurrent users in the module | 10 – 20 |
+| Total registered users | <!-- TODO: based on client data --> |
 
-### Fuera del alcance del MVP
+### Expected Performance
 
-| # | Excluido | Razón |
+| Operation | Target |
+|---|---|
+| Reading and header detection (20,000-row file) | < 5 s |
+| Deterministic + fuzzy pre-mapping (60 columns) | < 2 s |
+| LLM query per ambiguous column | < 8 s (with timeout and retry) |
+| Writing a chunk of 5,000 records | < 30 s |
+| Full load of 100,000 records | < 20 min with 4 workers |
+| Control Tower update latency | < 1 s from event |
+| UI response when confirming the load | < 500 ms (non-blocking) |
+| Requests per second on the bus channel | ~ 1 event/s per active session |
+
+### Usage Scenarios
+
+| Scenario | Description | Frequency |
 |---|---|---|
-| 1 | Otros modelos de Odoo (productos, facturas, órdenes). | El valor se demuestra con un modelo; la arquitectura ya queda preparada para extender vía `mapping.registry`. |
-| 2 | Conectores directos a fuentes externas (Google Sheets, API REST, bases de datos). | Aumenta la superficie de integración sin validar la hipótesis central. |
-| 3 | Reentrenamiento o *fine-tuning* del modelo de IA con las correcciones del usuario. | Requiere volumen de datos histórico que aún no existe. |
-| 4 | Rollback completo de una sesión ya confirmada. | Complejidad transaccional alta; se mitiga con el modo simulación. |
-| 5 | Aplicación móvil o interfaz fuera de Odoo. | El usuario objetivo trabaja dentro del ERP. |
-| 6 | Multi-compañía y multi-idioma completos. | Se soporta español e inglés en el diccionario de sinónimos. |
+| **Incremental load** | The analyst uploads a small file (100–2,000 records) with new clients from the week. | Weekly |
+| **Initial migration** | The consultant loads the complete historical database of a new Odoo client (50,000–100,000 records). | Once per project |
+| **Recurring load with template** | The same source sends a file with the same structure each month; mapping is applied automatically. | Monthly |
+| **Post-failure correction** | The analyst downloads the error report, fixes the rows, and retries only those. | On demand |
+## 3.3 Non-functional Requirements
 
-## 3.2 Dimensiones del sistema y escenarios de uso
-
-> Estas cifras son los objetivos de diseño acordados con el cliente. Ajústelas con los datos reales que él entregue.
-
-### Volumetría
-
-| Dimensión | Valor objetivo |
-|---|---|
-| Registros por archivo (caso típico) | 1.000 – 20.000 |
-| Registros por archivo (caso extremo soportado) | 100.000 |
-| Tamaño máximo de archivo | 50 MB |
-| Columnas por archivo | Hasta 60 |
-| Tamaño de chunk | 5.000 registros (configurable) |
-| Cargas concurrentes | Hasta 5 sesiones simultáneas |
-| Usuarios concurrentes en el módulo | 10 – 20 |
-| Usuarios registrados totales | <!-- TODO: según el cliente --> |
-
-### Rendimiento esperado
-
-| Operación | Objetivo |
-|---|---|
-| Lectura y detección de encabezados (archivo de 20.000 filas) | < 5 s |
-| Pre-mapeo determinista + fuzzy (60 columnas) | < 2 s |
-| Consulta al LLM por columna ambigua | < 8 s (con timeout y reintento) |
-| Escritura de un chunk de 5.000 registros | < 30 s |
-| Carga completa de 100.000 registros | < 20 min con 4 workers |
-| Latencia de actualización del Control Tower | < 1 s desde el evento |
-| Respuesta de la interfaz al confirmar la carga | < 500 ms (no bloquea) |
-| Peticiones por segundo en el canal de bus | ~ 1 evento/s por sesión activa |
-
-### Escenarios de uso
-
-| Escenario | Descripción | Frecuencia |
-|---|---|---|
-| **Carga incremental** | El analista sube un archivo pequeño (100–2.000 registros) con clientes nuevos de la semana. | Semanal |
-| **Migración inicial** | El consultor carga la base histórica completa de un cliente que estrena Odoo (50.000–100.000 registros). | Una vez por proyecto |
-| **Carga recurrente con plantilla** | El mismo origen envía un archivo con la misma estructura cada mes; el mapeo se aplica automáticamente. | Mensual |
-| **Corrección tras fallo** | El analista descarga el reporte de errores, corrige las filas y reintenta solo esas. | Según necesidad |
-
-## 3.3 Requisitos no funcionales
-
-| ID | Categoría | Requisito | Métrica de verificación |
+| ID | Category | Requirement | Verification Metric |
 |---|---|---|---|
-| RNF-01 | Rendimiento | El sistema debe procesar al menos 5.000 registros por minuto por worker. | Prueba de carga con dataset de 100.000 filas. |
-| RNF-02 | Rendimiento | Ninguna operación de la interfaz debe bloquear el hilo HTTP más de 2 s. | Medición en DevTools sobre las 5 acciones principales. |
-| RNF-03 | Escalabilidad | La arquitectura debe permitir escalar horizontalmente añadiendo workers sin cambios de código. | Prueba con 2 y 4 workers; el tiempo total debe reducirse de forma cercana a lineal. |
-| RNF-04 | Disponibilidad | Una caída del proveedor LLM no debe impedir la importación: el sistema degrada al mapeo determinista y fuzzy. | Prueba de caos deshabilitando la API del LLM. |
-| RNF-05 | Confiabilidad | Un registro erróneo no puede provocar el rollback de su chunk. | Chunk con 3 filas inválidas de 5.000: deben persistir 4.997. |
-| RNF-06 | Confiabilidad | Los jobs fallidos por causas transitorias se reintentan hasta 3 veces con backoff. | Log de reintentos en `queue.job`. |
-| RNF-07 | Seguridad | Ningún dato personal identificable sale hacia el LLM sin anonimización/muestreo controlado y consentimiento configurado. | Revisión del payload enviado en el log de auditoría. |
-| RNF-08 | Seguridad | Las credenciales del LLM se almacenan cifradas en `ir.config_parameter`, nunca en el código ni en el repositorio. | Revisión de código y del repositorio (secret scanning en CI). |
-| RNF-09 | Seguridad | El acceso se controla mediante grupos de Odoo y reglas de registro; un usuario solo ve sus sesiones. | Pruebas de acceso por rol. |
-| RNF-10 | Auditoría | Toda sesión registra usuario, fecha, archivo, mapeo aplicado y resultado, y es inmutable una vez cerrada. | Consulta al historial y verificación de no editabilidad. |
-| RNF-11 | Usabilidad | Un analista sin formación técnica completa una importación guiada en menos de 10 minutos. | Prueba de usabilidad con 3 usuarios reales; tasa de éxito ≥ 80 %. |
-| RNF-12 | Usabilidad | Todo mapeo automático debe mostrar su origen y confianza: el sistema no es una caja negra. | Inspección visual de la pantalla de mapeo. |
-| RNF-13 | Accesibilidad | La interfaz cumple WCAG 2.1 nivel AA en contraste, navegación por teclado y etiquetas de formulario. | Auditoría con Lighthouse / axe: sin errores críticos. |
-| RNF-14 | Compatibilidad | Funciona en Odoo 19 (Community y Enterprise), PostgreSQL 15+, en Chrome, Firefox y Edge actuales. | Matriz de pruebas de compatibilidad. |
-| RNF-15 | Mantenibilidad | El código sigue las guías de Odoo (OCA), pasa `pylint-odoo`/`ruff` sin errores y tiene ≥ 70 % de cobertura en la capa de servicios. | Reporte de CI. |
-| RNF-16 | Portabilidad | El módulo se instala como un addon estándar sin modificar el core de Odoo. | Instalación limpia en una base de datos nueva. |
-| RNF-17 | Costo | El consumo del LLM se limita a las columnas no resueltas y a una muestra acotada de filas; se registra el costo por sesión. | Contador de tokens por sesión en el historial. |
-| RNF-18 | Internacionalización | Los textos de la interfaz son traducibles (español e inglés) mediante los archivos `.po` de Odoo. | Cambio de idioma en Odoo. |
-| RNF-19 | Privacidad | El sistema cumple la Ley 1581 de 2012 (Colombia) sobre protección de datos personales: finalidad, minimización y trazabilidad del tratamiento. | Revisión de la política de tratamiento documentada. |
+| NFR-01 | Performance | The system must process at least 5,000 records per minute per worker. | Load test with a 100,000-row dataset. |
+| NFR-02 | Performance | No UI operation should block the HTTP thread for more than 2 seconds. | Measurement in DevTools over the 5 main actions. |
+| NFR-03 | Scalability | The architecture must allow horizontal scaling by adding workers without code changes. | Test with 2 and 4 workers; total time should decrease in a near-linear fashion. |
+| NFR-04 | Availability | A failure of the LLM provider must not prevent the import: the system degrades to deterministic and fuzzy mapping. | Chaos test by disabling the LLM API. |
+| NFR-05 | Reliability | A single invalid record must not cause a rollback of its entire chunk. | Chunk with 3 invalid rows out of 5,000: 4,997 must persist. |
+| NFR-06 | Reliability | Failed jobs due to transient causes must be retried up to 3 times with backoff. | Retry log in `queue.job`. |
+| NFR-07 | Security | No personally identifiable information must be sent to the LLM without anonymization/controlled sampling and configured consent. | Review of the payload sent in the audit log. |
+| NFR-08 | Security | LLM credentials must be stored encrypted in `ir.config_parameter`, never in code or the repository. | Code review and repository check (secret scanning in CI). |
+| NFR-09 | Security | Access must be controlled via Odoo groups and record rules; a user can only see their own sessions. | Role-based access tests. |
+| NFR-10 | Audit | Every session must log user, date, file, applied mapping, and result, and must be immutable once closed. | Query history and verification of non-editability. |
+| NFR-11 | Usability | An analyst without technical training must complete a guided import in less than 10 minutes. | Usability test with 3 real users; success rate ≥ 80%. |
+| NFR-12 | Usability | Every automatic mapping must display its source and confidence score: the system is not a black box. | Visual inspection of the mapping screen. |
+| NFR-13 | Accessibility | The interface must comply with WCAG 2.1 Level AA for contrast, keyboard navigation, and form labels. | Audit with Lighthouse / axe: no critical errors. |
+| NFR-14 | Compatibility | Works on Odoo 19 (Community and Enterprise), PostgreSQL 15+, and current versions of Chrome, Firefox, and Edge. | Compatibility test matrix. |
+| NFR-15 | Maintainability | Code must follow Odoo guidelines (OCA), pass `pylint-odoo`/`ruff` with no errors, and have ≥ 70% coverage in the service layer. | CI report. |
+| NFR-16 | Portability | The module must install as a standard addon without modifying Odoo core. | Clean installation on a fresh database. |
+| NFR-17 | Cost | LLM consumption must be limited to unresolved columns and a bounded sample of rows; cost per session must be logged. | Token counter per session in the history. |
+| NFR-18 | Internationalization | UI texts must be translatable (Spanish and English) via Odoo `.po` files. | Language change in Odoo. |
+| NFR-19 | Privacy | The system must comply with Law 1581 of 2012 (Colombia) on personal data protection: purpose, minimization, and traceability of processing. | Review of the documented processing policy. |
 
-## 3.4 Modelado del dominio
+## 3.4 Domain Modeling
 
-### Entidades principales
+### Main Entities
 
-| Entidad | Descripción | Atributos clave |
+| Entity | Description | Key Attributes |
 |---|---|---|
-| **`import.session`** | Representa una importación completa: el archivo subido y todo su ciclo de vida. Es el agregado raíz. | `name`, `file`, `filename`, `state` (borrador/mapeando/en cola/procesando/finalizado/error), `user_id`, `total_rows`, `processed_rows`, `failed_rows`, `start_time`, `end_time`, `template_id` |
-| **`import.column.mapping`** | Asociación entre una columna del archivo y un campo de Odoo, con la traza de cómo se decidió. | `session_id`, `source_header`, `sample_values`, `target_field`, `source` (hash/fuzzy/llm/manual), `confidence`, `is_ignored`, `llm_reasoning` |
-| **`import.job`** | Trazabilidad de un chunk encolado: su rango de filas y su estado individual. | `session_id`, `chunk_index`, `row_from`, `row_to`, `state`, `attempts`, `queue_job_uuid`, `error_message` |
-| **`import.row.error`** | Fila que no pudo persistirse, con su motivo. Alimenta el reporte descargable. | `job_id`, `row_number`, `raw_data`, `error_type`, `error_message` |
-| **`import.template`** | Mapeo validado y guardado para reutilizarse ante archivos con la misma estructura. | `name`, `model_id`, `header_signature`, `mapping_ids`, `usage_count` |
-| **`mapping.registry`** | Diccionario de sinónimos que alimenta el mapeador determinista. | `synonym`, `model_id`, `field_id`, `language`, `priority` |
-| **`res.partner`** | Modelo destino nativo de Odoo. El sistema lo consume, no lo modifica estructuralmente. | `name`, `vat`, `email`, `phone`, `street`, `city`, `country_id`, … |
-| **`res.users` / `res.groups`** | Actor que ejecuta la importación y su nivel de permiso. | Nativos de Odoo |
-| **`ir.config_parameter`** | Configuración del módulo: proveedor LLM, API key, tamaño de chunk, umbral fuzzy. | `key`, `value` |
+| **`import.session`** | Represents a complete import: the uploaded file and its entire lifecycle. It is the root aggregate. | `name`, `file`, `filename`, `state` (draft/mapping/queued/processing/done/error), `user_id`, `total_rows`, `processed_rows`, `failed_rows`, `start_time`, `end_time`, `template_id` |
+| **`import.column.mapping`** | Association between a file column and an Odoo field, with the trace of how it was decided. | `session_id`, `source_header`, `sample_values`, `target_field`, `source` (hash/fuzzy/llm/manual), `confidence`, `is_ignored`, `llm_reasoning` |
+| **`import.job`** | Traceability of an enqueued chunk: its row range and individual status. | `session_id`, `chunk_index`, `row_from`, `row_to`, `state`, `attempts`, `queue_job_uuid`, `error_message` |
+| **`import.row.error`** | Row that could not be persisted, with its reason. Feeds the downloadable report. | `job_id`, `row_number`, `raw_data`, `error_type`, `error_message` |
+| **`import.template`** | Validated and saved mapping for reuse with files sharing the same structure. | `name`, `model_id`, `header_signature`, `mapping_ids`, `usage_count` |
+| **`mapping.registry`** | Synonym dictionary that feeds the deterministic mapper. | `synonym`, `model_id`, `field_id`, `language`, `priority` |
+| **`res.partner`** | Odoo's native target model. The system consumes it, without structurally modifying it. | `name`, `vat`, `email`, `phone`, `street`, `city`, `country_id`, … |
+| **`res.users` / `res.groups`** | Actor performing the import and their permission level. | Odoo native |
+| **`ir.config_parameter`** | Module configuration: LLM provider, API key, chunk size, fuzzy threshold. | `key`, `value` |
 
-### Diagrama entidad-relación
+### Entity-Relationship Diagram
 
 ```mermaid
 erDiagram
-    RES_USERS ||--o{ IMPORT_SESSION : "ejecuta"
-    IMPORT_SESSION ||--|{ IMPORT_COLUMN_MAPPING : "define"
-    IMPORT_SESSION ||--|{ IMPORT_JOB : "fragmenta en"
-    IMPORT_JOB ||--o{ IMPORT_ROW_ERROR : "registra"
-    IMPORT_TEMPLATE ||--o{ IMPORT_SESSION : "aplica a"
-    IMPORT_TEMPLATE ||--|{ IMPORT_COLUMN_MAPPING : "almacena"
-    MAPPING_REGISTRY ||--o{ IMPORT_COLUMN_MAPPING : "sugiere"
-    IMPORT_JOB ||--o{ RES_PARTNER : "crea o actualiza"
-    IR_MODEL_FIELDS ||--o{ MAPPING_REGISTRY : "referencia"
-    IR_MODEL_FIELDS ||--o{ IMPORT_COLUMN_MAPPING : "destino"
+    RES_USERS ||--o{ IMPORT_SESSION : "executes"
+    IMPORT_SESSION ||--|{ IMPORT_COLUMN_MAPPING : "defines"
+    IMPORT_SESSION ||--|{ IMPORT_JOB : "splits into"
+    IMPORT_JOB ||--o{ IMPORT_ROW_ERROR : "logs"
+    IMPORT_TEMPLATE ||--o{ IMPORT_SESSION : "applies to"
+    IMPORT_TEMPLATE ||--|{ IMPORT_COLUMN_MAPPING : "stores"
+    MAPPING_REGISTRY ||--o{ IMPORT_COLUMN_MAPPING : "suggests"
+    IMPORT_JOB ||--o{ RES_PARTNER : "creates or updates"
+    IR_MODEL_FIELDS ||--o{ MAPPING_REGISTRY : "references"
+    IR_MODEL_FIELDS ||--o{ IMPORT_COLUMN_MAPPING : "targets"
 
     IMPORT_SESSION {
         int id PK
