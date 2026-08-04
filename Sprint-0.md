@@ -9,13 +9,27 @@
 
 ## index
 
+# Odoo Multi-Format Data Importer
+
+> **integrative project 2** · deliverable Sprint 0 ·
+> **Team: ** Samuel Echeverri, Sara Vasquez, Adyuer Ojeda, Tomas Gañán, Victor Infante, Samuel Serpa
+> **Repository: ** [Repo](https://github.com/AdyuerHack/odoo-parser-0)
+> **Project Board (GitHub Projects): ** <! -- TODO: link -->
+> **Deadline:** 5/08/2026
+
+---
+
+## index
+
 1. [Repositories, Wiki, Agreements y Ceremonies](#1-repositories-wiki-agreements-y-ceremonies)
-2. [Definición del Producto](#2-definición-del-producto)
-   - [2.1 Generalidades del Proyecto](#21-generalidades-del-proyecto)
-   - [2.2 Determinación de necesidades](#22-determinación-de-necesidades)
-   - [2.3 User Story Mapping y Backlog](#23-user-story-mapping-y-backlog-del-producto)
-3. [Diseño de la Arquitectura](#3-diseño-de-la-arquitectura)
-4. [Diseño de Interfaces (Mockups)](#4-diseño-de-interfaces-mockups)
+2. [product definition](#2-product-definition)
+   - [2.1 Project Overview](#21-Project-Overview)
+   - [2.2 Needs assessment](#22-Needs-assessment)
+   - [2.3 User Story Mapping and Backlog](#23-User-Story-Mapping-and-product-Backlog)
+3. [Architectural Design](#3-Architectural-Design)
+4. [Interface Design (Mockups)](#4-Interface-Design-mockups)
+---
+
 ---
 
 # 1. Repositorios, Wiki, Acuerdos y Ceremonias
