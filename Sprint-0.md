@@ -1,27 +1,16 @@
 # Odoo Multi-Format Data Importer
 
 > **integrative project 2** · deliverable Sprint 0 ·
-> **Team: ** Samuel Echeverri, Sara Vasquez, Adyuer Ojeda, Tomas Gañán, Victor Infante, Samuel Serpa
-> **Repository: ** [Repo](https://github.com/AdyuerHack/odoo-parser-0)
+> **Team:** Samuel Echeverri, Sara Vasquez, Adyuer Ojeda, Tomas Gañán, Victor Infante, Samuel Serpa
+> **Repository:** [Repo](https://github.com/AdyuerHack/odoo-parser-0)
+> **Project Board (GitHub Projects):** 
 > **Deadline:** 5/08/2026
 
 ---
 
 ## index
 
-# Odoo Multi-Format Data Importer
-
-> **integrative project 2** · deliverable Sprint 0 ·
-> **Team: ** Samuel Echeverri, Sara Vasquez, Adyuer Ojeda, Tomas Gañán, Victor Infante, Samuel Serpa
-> **Repository: ** [Repo](https://github.com/AdyuerHack/odoo-parser-0)
-> **Project Board (GitHub Projects): ** <! -- TODO: link -->
-> **Deadline:** 5/08/2026
-
----
-
-## index
-
-1. [Repositories, Wiki, Agreements y Ceremonies](#1-repositories-wiki-agreements-y-ceremonies)
+1. [Repositories, Wiki, Agreements and Ceremonies](#1-repositories-wiki-agreements-and-ceremonies)
 2. [product definition](#2-product-definition)
    - [2.1 Project Overview](#21-Project-Overview)
    - [2.2 Needs assessment](#22-Needs-assessment)
@@ -32,7 +21,7 @@
 
 ---
 
-# 1. Repositorios, Wiki, Acuerdos y Ceremonias
+# 1. Repositories, Wiki, Agreements and Ceremonies
 
 ## 1.1 Repositorios
 
@@ -107,9 +96,9 @@ Una historia entra al sprint cuando: tiene descripción en formato "Como… quie
 
 ---
 
-# 2. Definición del Producto
+# 2. product definition
 
-## 2.1 Generalidades del Proyecto
+## 2.1 Project Overview
 
 ### Descripción del problema
 
@@ -257,7 +246,7 @@ flowchart TD
 | **Plantilla de importación** | Mapeo validado y guardado, reutilizable en cargas futuras del mismo origen. |
 | **MVP** | *Minimum Viable Product*: versión mínima que entrega valor y permite validar la hipótesis. |
 
-## 2.2 Determinación de necesidades
+## 2.2 Needs assessment
 
 ### Requisitos funcionales
 
@@ -317,7 +306,7 @@ flowchart TD
 
 **Síntesis de la ventaja competitiva:** somos el único de los cuatro que combina *(a)* residencia nativa dentro de Odoo, *(b)* mapeo automático en cascada determinista → fuzzy → LLM con explicación visible, *(c)* validación humana obligatoria antes de escribir y *(d)* procesamiento asíncrono con monitoreo en tiempo real, sin costo de suscripción adicional.
 
-## 2.3 User Story Mapping y Backlog del Producto
+## 2.3 User Story Mapping and Backlog
 
 ### Story Mapping
 
@@ -527,7 +516,7 @@ graph LR
 
 ---
 
-# 3. Diseño de la Arquitectura
+# 3. Architectural Design
 
 ## 3.1 Alcance del MVP
 
@@ -868,7 +857,7 @@ graph TB
 
 ---
 
-# 4. Diseño de Interfaces (Mockups)
+# 4. Interface Design (Mockups)
 
 ## 4.1 Prototipo interactivo
 
