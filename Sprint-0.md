@@ -722,105 +722,104 @@ erDiagram
     }
 ```
 
-### Ciclo de vida de una sesión de importación
+### Import Session Lifecycle
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Borrador: archivo subido
-    Borrador --> Analizando: detectar encabezados
-    Analizando --> Mapeado: pipeline hash + fuzzy + LLM
-    Mapeado --> Mapeado: el usuario corrige asignaciones
-    Mapeado --> EnCola: usuario confirma
-    EnCola --> Procesando: worker toma el primer chunk
-    Procesando --> Pausado: usuario pausa
-    Pausado --> Procesando: usuario reanuda
-    Procesando --> Finalizado: todos los chunks OK
-    Procesando --> FinalizadoConErrores: hay filas fallidas
-    Procesando --> Error: fallo irrecuperable
-    EnCola --> Cancelado: usuario cancela
-    Procesando --> Cancelado: usuario cancela
-    Finalizado --> [*]
-    FinalizadoConErrores --> [*]
+    [*] --> Draft: file uploaded
+    Draft --> Analyzing: detect headers
+    Analyzing --> Mapped: hash + fuzzy + LLM pipeline
+    Mapped --> Mapped: user corrects assignments
+    Mapped --> Queued: user confirms
+    Queued --> Processing: worker picks up first chunk
+    Processing --> Paused: user pauses
+    Paused --> Processing: user resumes
+    Processing --> Done: all chunks OK
+    Processing --> DoneWithErrors: some rows failed
+    Processing --> Error: unrecoverable failure
+    Queued --> Canceled: user cancels
+    Processing --> Canceled: user cancels
+    Done --> [*]
+    DoneWithErrors --> [*]
     Error --> [*]
-    Cancelado --> [*]
+    Canceled --> [*]
 ```
 
-## 3.5 Descripción de los componentes
+## 3.5 Component Description
 
-| # | Componente | Subsistema | Responsabilidad | Tecnología | Interfaz que expone |
+| # | Component | Subsystem | Responsibility | Technology | Interface Exposed |
 |---|---|---|---|---|---|
-| C1 | **Import Dashboard (UI)** | Presentación | Pantalla human-in-the-loop: previsualización, tabla de mapeo original vs. destino, confianza, edición manual e ignorar columna. | OWL 2, XML (QWeb), SCSS, JavaScript ES6 | Componentes OWL registrados en el `registry` de Odoo; consume RPC del backend. |
-| C2 | **Control Tower (UI)** | Presentación | Panel de monitoreo: sesiones activas/encoladas/finalizadas, barra de progreso, registros/segundo, ETA y botones pausar/reanudar/cancelar. | OWL 2, SCSS, Chart-less SVG animado | Vista cliente de Odoo (`tag` de acción). |
-| C3 | **WebSocket Listener** | Presentación | Suscripción al canal del Odoo Bus y actualización reactiva del estado de la UI sin *polling*. | JavaScript, servicio `bus_service` de Odoo | `subscribe(channel, callback)`. |
-| C4 | **Controllers / RPC Layer** | Aplicación | Punto de entrada HTTP: subida del archivo, disparo del pre-mapeo, confirmación de la carga. Valida permisos y tamaño. | Python, `odoo.http`, decoradores `@route` y `@api.model` | Endpoints JSON-RPC. |
-| C5 | **Pipeline Orchestrator** | Aplicación (servicios) | Coordina el flujo: lectura → detección de encabezados → cascada de mapeo → construcción de la propuesta. No contiene lógica de mapeo, la delega. | Python 3.11 | `run_premapping(session_id)`. |
-| C6 | **File Reader / Sniffer** | Servicios | Lee XLSX/CSV, detecta codificación, delimitador y fila de encabezados; devuelve un DataFrame. | `pandas`, `openpyxl`, `chardet`, `csv.Sniffer` | `read(file) -> DataFrame, headers`. |
-| C7 | **Hash Mapper** | Servicios · Motor de mapeo | Nivel 1: emparejamiento determinista contra `mapping.registry` en tiempo constante. | Python (`dict`), normalización con `unicodedata` | `map(headers) -> {header: field, confidence}`. |
-| C8 | **Fuzzy Mapper** | Servicios · Motor de mapeo | Nivel 2: coincidencia aproximada por distancia de Levenshtein sobre los encabezados no resueltos, con umbral configurable. | `rapidfuzz` (o `python-Levenshtein`) | Misma interfaz que C7 (patrón *Strategy*). |
-| C9 | **LLM Agent** | Servicios · Motor de mapeo | Nivel 3: envía nombre de columna + muestra de valores + campos aún disponibles a un LLM y obtiene el campo inferido con justificación. Incluye timeout, reintento y degradación. | Python, `requests`/SDK del proveedor, prompts versionados | Misma interfaz que C7; provider intercambiable (`llm_providers/`). |
-| C10 | **Rules Engine / Cleaner** | Servicios | Normalización y validación vectorizada: correo, teléfono (E.164), documento, país, capitalización; detección de duplicados. | `pandas`, `re`, `email-validator`, `phonenumbers` | `clean(DataFrame, mapping) -> DataFrame, errors`. |
-| C11 | **Job Manager** | Core · Asincronía | Fragmenta la sesión en chunks, crea los `import.job` y despacha los trabajos a la cola. | Python, `queue_job` (OCA) | `dispatch(session_id, chunk_size)`. |
-| C12 | **Worker / Chunk Processor** | Core · Asincronía | Ejecuta un chunk: limpia, transforma y persiste en lotes; publica progreso; aísla errores por fila. | Python, `queue_job`, ORM de Odoo (`create_multi`) | Método decorado con `@job`. |
-| C13 | **Persistence Layer** | Datos | Escritura por lotes en `res.partner` con `savepoints` de PostgreSQL para aislar fallos y política de duplicados. | ORM de Odoo, PostgreSQL 15+, `SAVEPOINT` | `write_batch(records, policy)`. |
-| C14 | **Bus Publisher** | Infraestructura | Publica eventos de progreso, estado y finalización en el canal del Odoo Bus. | `bus.bus` de Odoo, WebSockets | `_sendone(channel, type, payload)`. |
-| C15 | **Template Manager** | Servicios | Calcula la firma de encabezados, guarda mapeos validados y sugiere la plantilla aplicable. | Python, hashing SHA-256 de la firma | `match(headers) -> template`. |
-| C16 | **Security & Config** | Transversal | Grupos, `ir.model.access.csv`, reglas de registro y parámetros del sistema (API key, chunk size, umbral). | Odoo Security Framework, `ir.config_parameter` | Declarativo (CSV/XML). |
-| C17 | **Audit & Reporting** | Transversal | Historial de sesiones, contador de tokens/costo y generación del reporte descargable de filas fallidas. | Python, `xlsxwriter`, vistas de lista de Odoo | Acción de descarga. |
-| C18 | **CI/CD** | DevOps | Ejecuta linters y pruebas en cada Pull Request; valida que el módulo instale en una base limpia. | GitHub Actions, `pytest`/`odoo-test`, `ruff`, `pylint-odoo` | Workflow en `.github/workflows/`. |
+| C1 | **Import Dashboard (UI)** | Presentation | Human-in-the-loop screen: preview, original vs. target mapping table, confidence score, manual editing, and ignore column. | OWL 2, XML (QWeb), SCSS, JavaScript ES6 | OWL components registered in Odoo's `registry`; consumes backend RPC. |
+| C2 | **Control Tower (UI)** | Presentation | Monitoring panel: active/queued/completed sessions, progress bar, records/second, ETA, and pause/resume/cancel buttons. | OWL 2, SCSS, Chart-less animated SVG | Odoo client view (`action` tag). |
+| C3 | **WebSocket Listener** | Presentation | Subscribes to Odoo Bus channel and reactively updates UI state without polling. | JavaScript, Odoo `bus_service` | `subscribe(channel, callback)`. |
+| C4 | **Controllers / RPC Layer** | Application | HTTP entry point: file upload, pre-mapping trigger, load confirmation. Validates permissions and size. | Python, `odoo.http`, `@route` and `@api.model` decorators | JSON-RPC endpoints. |
+| C5 | **Pipeline Orchestrator** | Application (services) | Coordinates the flow: reading → header detection → mapping cascade → proposal building. Does not contain mapping logic, delegates it. | Python 3.11 | `run_premapping(session_id)`. |
+| C6 | **File Reader / Sniffer** | Services | Reads XLSX/CSV, detects encoding, delimiter, and header row; returns a DataFrame. | `pandas`, `openpyxl`, `chardet`, `csv.Sniffer` | `read(file) -> DataFrame, headers`. |
+| C7 | **Hash Mapper** | Services · Mapping Engine | Level 1: deterministic matching against `mapping.registry` in constant time. | Python (`dict`), normalization with `unicodedata` | `map(headers) -> {header: field, confidence}`. |
+| C8 | **Fuzzy Mapper** | Services · Mapping Engine | Level 2: approximate matching via Levenshtein distance on unresolved headers, with configurable threshold. | `rapidfuzz` (or `python-Levenshtein`) | Same interface as C7 (*Strategy* pattern). |
+| C9 | **LLM Agent** | Services · Mapping Engine | Level 3: sends column name + value sample + still-available fields to an LLM and obtains the inferred field with justification. Includes timeout, retry, and degradation. | Python, `requests`/provider SDK, versioned prompts | Same interface as C7; interchangeable provider (`llm_providers/`). |
+| C10 | **Rules Engine / Cleaner** | Services | Vectorized normalization and validation: email, phone (E.164), document, country, capitalization; duplicate detection. | `pandas`, `re`, `email-validator`, `phonenumbers` | `clean(DataFrame, mapping) -> DataFrame, errors`. |
+| C11 | **Job Manager** | Core · Asynchrony | Splits the session into chunks, creates `import.job` records, and dispatches jobs to the queue. | Python, `queue_job` (OCA) | `dispatch(session_id, chunk_size)`. |
+| C12 | **Worker / Chunk Processor** | Core · Asynchrony | Executes a chunk: cleanses, transforms, and persists in batches; publishes progress; isolates errors per row. | Python, `queue_job`, Odoo ORM (`create_multi`) | Method decorated with `@job`. |
+| C13 | **Persistence Layer** | Data | Batch writing to `res.partner` with PostgreSQL `savepoints` to isolate failures and duplicate policy. | Odoo ORM, PostgreSQL 15+, `SAVEPOINT` | `write_batch(records, policy)`. |
+| C14 | **Bus Publisher** | Infrastructure | Publishes progress, status, and completion events to the Odoo Bus channel. | Odoo `bus.bus`, WebSockets | `_sendone(channel, type, payload)`. |
+| C15 | **Template Manager** | Services | Computes header signature, saves validated mappings, and suggests the applicable template. | Python, SHA-256 hashing of the signature | `match(headers) -> template`. |
+| C16 | **Security & Config** | Cross-cutting | Groups, `ir.model.access.csv`, record rules, and system parameters (API key, chunk size, threshold). | Odoo Security Framework, `ir.config_parameter` | Declarative (CSV/XML). |
+| C17 | **Audit & Reporting** | Cross-cutting | Session history, token/cost counter, and generation of downloadable failed rows report. | Python, `xlsxwriter`, Odoo list views | Download action. |
+| C18 | **CI/CD** | DevOps | Runs linters and tests on every Pull Request; validates that the module installs on a clean database. | GitHub Actions, `pytest`/`odoo-test`, `ruff`, `pylint-odoo` | Workflow in `.github/workflows/`. |
 
-### Resumen de tecnologías
+### Technology Summary
 
-| Capa | Tecnologías |
+| Layer | Technologies |
 |---|---|
 | Frontend | OWL 2, XML/QWeb, SCSS, JavaScript ES6, WebSockets (Odoo Bus) |
 | Backend | Python 3.11, Odoo 19 ORM, `pandas`, `rapidfuzz`, `chardet`, `phonenumbers`, `openpyxl` |
-| Asincronía | `queue_job` (OCA), workers de Odoo |
-| IA | API de un proveedor LLM (intercambiable mediante el patrón *Strategy*) |
-| Datos | PostgreSQL 15+, SQL, `savepoints`, índices sobre `vat` y `email` |
-| Calidad | `pytest`, `ruff`, `pylint-odoo`, GitHub Actions |
-| Gestión | GitHub (repo, wiki, Projects), Figma, Miro |
+| Asynchrony | `queue_job` (OCA), Odoo workers |
+| AI | LLM Provider API (interchangeable via *Strategy* pattern) |
+| Data | PostgreSQL 15+, SQL, `savepoints`, indexes on `vat` and `email` |
+| Quality | `pytest`, `ruff`, `pylint-odoo`, GitHub Actions |
+| Management | GitHub (repo, wiki, Projects), Figma, Miro |
 
-## 3.6 Diagrama de componentes del sistema
+## 3.6 System Component Diagram
 
-```mermaid
 graph TB
-    subgraph P[" Capa de Presentación — OWL / Navegador"]
+    subgraph P[" Presentation Layer — OWL / Browser"]
         C1["C1 Import Dashboard<br/>(Human-in-the-loop)"]
-        C2["C2 Control Tower<br/>(Monitoreo)"]
+        C2["C2 Control Tower<br/>(Monitoring)"]
         C3["C3 WebSocket Listener"]
     end
 
-    subgraph A[" Capa de Aplicación — Odoo Backend"]
+    subgraph A[" Application Layer — Odoo Backend"]
         C4["C4 Controllers / RPC"]
         C5["C5 Pipeline Orchestrator"]
         C6["C6 File Reader / Sniffer"]
         C15["C15 Template Manager"]
-        subgraph M[" Motor de Mapeo en Cascada"]
-            C7["C7 Hash Mapper<br/>determinista O(1)"]
+        subgraph M[" Cascading Mapping Engine"]
+            C7["C7 Hash Mapper<br/>deterministic O(1)"]
             C8["C8 Fuzzy Mapper<br/>Levenshtein"]
-            C9["C9 LLM Agent<br/>semántico"]
+            C9["C9 LLM Agent<br/>semantic"]
         end
         C10["C10 Rules Engine / Cleaner"]
     end
 
-    subgraph Q[" Capa de Asincronía"]
+    subgraph Q[" Asynchrony Layer"]
         C11["C11 Job Manager<br/>chunking + dispatch"]
         C12["C12 Workers<br/>Chunk Processors"]
         C14["C14 Bus Publisher"]
     end
 
-    subgraph D[" Capa de Datos"]
+    subgraph D[" Data Layer"]
         C13["C13 Persistence Layer<br/>create_multi + savepoints"]
         DB[("PostgreSQL<br/>res.partner · import.*")]
     end
 
-    subgraph T[" Transversales"]
+    subgraph T[" Cross-cutting"]
         C16["C16 Security & Config"]
         C17["C17 Audit & Reporting"]
         C18["C18 CI/CD"]
     end
 
-    EXT[" API LLM externa"]
+    EXT[" External LLM API"]
 
     C1 -->|JSON-RPC| C4
     C2 -->|JSON-RPC| C4
@@ -830,11 +829,11 @@ graph TB
     C5 --> C6
     C5 --> C15
     C6 --> C7
-    C7 -->|no resueltas| C8
-    C8 -->|aún ambiguas| C9
-    C9 <-->|prompt / respuesta| EXT
+    C7 -->|unresolved| C8
+    C8 -->|still ambiguous| C9
+    C9 <-->|prompt / response| EXT
     C7 & C8 & C9 --> C1
-    C4 -->|confirmación del usuario| C11
+    C4 -->|user confirmation| C11
     C11 --> C12
     C12 --> C10
     C10 --> C13
@@ -861,108 +860,107 @@ graph TB
     class C16,C17,C18 cross;
 ```
 
-### Justificación del diseño
+### Design Justification
 
-| Decisión | Alternativa descartada | Por qué |
+| Decision | Discarded Alternative | Why |
 |---|---|---|
-| **Módulo nativo de Odoo** en lugar de aplicación externa | Servicio independiente (FastAPI + React) que consuma la API XML-RPC de Odoo | El usuario objetivo ya vive en Odoo. Un módulo nativo hereda autenticación, permisos, traducciones y el ORM; evita mantener una segunda infraestructura y elimina la latencia de red en cada escritura. Cubre RNF-11, RNF-14 y RNF-16. |
-| **Arquitectura tri-capa** (presentación / aplicación / datos) | Lógica embebida en los modelos de Odoo | Separar los servicios (`services/`) de los modelos permite probar el motor de mapeo de forma aislada, sin levantar una base de datos, y mantener el código legible. Cubre RNF-15. |
-| **Cascada hash → fuzzy → LLM** | Enviar todas las columnas directamente al LLM | El 70–80 % de las columnas se resuelven de forma determinista en microsegundos y con costo cero. Reservar el LLM para lo verdaderamente ambiguo reduce latencia, costo y exposición de datos. Cubre RNF-01 y RNF-17. |
-| **Patrón *Strategy* en los mappers y en los proveedores LLM** | Llamada directa a un proveedor concreto | Permite cambiar de proveedor de IA o añadir un cuarto nivel de mapeo sin tocar el orquestador, y degradar a los niveles deterministas si el LLM cae. Cubre RNF-04. |
-| **Human-in-the-loop obligatorio** | Carga automática sin validación | El costo de un mapeo equivocado en datos de clientes es alto y difícil de revertir. Mostrar origen y confianza convierte la IA en un asistente auditable, no en una caja negra. Cubre RNF-12 y el acuerdo A4. |
-| **Procesamiento asíncrono con `queue_job`** | Procesamiento síncrono en la petición HTTP | Una carga de 100.000 registros excede cualquier timeout HTTP razonable y bloquea un worker de Odoo. Las colas devuelven el control al usuario de inmediato y permiten escalar añadiendo workers. Cubre RNF-01, RNF-02 y RNF-03. |
-| **Chunking de 5.000 registros** | Un único job monolítico | Limita el uso de memoria por worker, permite paralelizar, hace el progreso medible y acota el impacto de un fallo. Cubre RNF-03 y RNF-05. |
-| **Odoo Bus / WebSockets** | *Polling* AJAX cada 5 s | Con 20 usuarios y 5 sesiones activas, el polling genera carga constante e inútil y da una sensación de retraso. El bus empuja el evento cuando ocurre. Cubre RNF-02 y la latencia < 1 s. |
-| **`savepoints` de PostgreSQL por registro** | Transacción única por chunk | Sin savepoints, una sola fila inválida invalida 5.000 registros correctos. Con ellos, el error se aísla y se reporta. Cubre RNF-05. |
-| **`pandas` vectorizado para la limpieza** | Bucle `for` sobre las filas en Python puro | Las operaciones vectorizadas son órdenes de magnitud más rápidas sobre decenas de miles de filas. Cubre RNF-01. |
-| **Escritura con `create_multi` en lotes** | `create()` registro por registro | Reduce drásticamente el número de round-trips al ORM y a la base de datos. Cubre RNF-01. |
-| **Credenciales en `ir.config_parameter` cifrado** | API key en el código o en variables del repositorio | Evita la filtración de secretos y permite rotarlos sin desplegar. Cubre RNF-08. |
+| **Native Odoo module** instead of external application | Standalone service (FastAPI + React) consuming Odoo XML-RPC API | The target user already lives in Odoo. A native module inherits authentication, permissions, translations, and the ORM; avoids maintaining a second infrastructure and eliminates network latency on every write. Addresses NFR-11, NFR-14, and NFR-16. |
+| **Three-tier architecture** (presentation / application / data) | Logic embedded in Odoo models | Separating services (`services/`) from models allows testing the mapping engine in isolation, without spinning up a database, and keeps the code readable. Addresses NFR-15. |
+| **Hash → fuzzy → LLM cascade** | Send all columns directly to the LLM | 70–80 % of columns are resolved deterministically in microseconds and at zero cost. Reserving the LLM for truly ambiguous cases reduces latency, cost, and data exposure. Addresses NFR-01 and NFR-17. |
+| **Strategy pattern in mappers and LLM providers** | Direct call to a specific provider | Allows switching AI providers or adding a fourth mapping level without touching the orchestrator, and degrading to deterministic levels if the LLM fails. Addresses NFR-04. |
+| **Mandatory human-in-the-loop** | Fully automatic load without validation | The cost of a wrong mapping on customer data is high and hard to reverse. Showing source and confidence turns AI into an auditable assistant, not a black box. Addresses NFR-12 and agreement A4. |
+| **Asynchronous processing with `queue_job`** | Synchronous processing in the HTTP request | A load of 100,000 records exceeds any reasonable HTTP timeout and blocks an Odoo worker. Queues return control to the user immediately and allow scaling by adding workers. Addresses NFR-01, NFR-02, and NFR-03. |
+| **Chunking of 5,000 records** | Single monolithic job | Limits memory usage per worker, enables parallelization, makes progress measurable, and bounds the impact of a failure. Addresses NFR-03 and NFR-05. |
+| **Odoo Bus / WebSockets** | AJAX polling every 5 seconds | With 20 users and 5 active sessions, polling generates constant useless load and gives a laggy feel. The bus pushes the event when it occurs. Addresses NFR-02 and < 1 s latency. |
+| **PostgreSQL `savepoints` per record** | Single transaction per chunk | Without savepoints, a single invalid row invalidates 5,000 valid records. With them, the error is isolated and reported. Addresses NFR-05. |
+| **Vectorized `pandas` for cleansing** | `for` loop over rows in pure Python | Vectorized operations are orders of magnitude faster over tens of thousands of rows. Addresses NFR-01. |
+| **Batch writing with `create_multi`** | `create()` record by record | Drastically reduces the number of round-trips to the ORM and database. Addresses NFR-01. |
+| **Credentials in encrypted `ir.config_parameter`** | API key in code or repository variables | Prevents secret leakage and allows rotation without redeployment. Addresses NFR-08. |
 
 ---
-
 # 4. Interface Design (Mockups)
 
-## 4.1 Prototipo interactivo
+## 4.1 Interactive Prototype
 
-**Herramienta:** Figma
-**Link al prototipo (modo presentación):** <!-- TODO: pegar link público de Figma -->
-**Link al archivo de diseño:** <!-- TODO -->
+**Tool:** Figma
+**Prototype link (presentation mode):** <!-- TODO: paste public Figma link -->
+**Design file link:** <!-- TODO -->
 
-> Inserte aquí las capturas de cada pantalla:
-> `![Pantalla de carga](ruta/o/url-de-la-imagen.png)`
+> Insert screenshots of each screen here:
+> `![Upload screen](path/to/or/image-url.png)`
 
-### Pantallas del prototipo
+### Prototype Screens
 
-| # | Pantalla | Propósito | Elementos principales |
+| # | Screen | Purpose | Main Elements |
 |---|---|---|---|
-| P1 | **Lista de sesiones de importación** | Punto de entrada del módulo. | Tabla de sesiones con estado, fecha, usuario, filas totales/procesadas/fallidas · Botón *Nueva importación* · Filtros por estado |
-| P2 | **Carga de archivo** | Subir el archivo e iniciar la sesión. | Zona de *drag & drop* · Formatos y tamaño admitidos · Selector de modelo destino (`Contactos`) · Selector de plantilla (opcional) · Botón *Analizar* |
-| P3 | **Previsualización** | Confirmar que el archivo se leyó bien. | Tabla con las primeras 10 filas · Encabezados detectados · Codificación y delimitador detectados · Botones *Volver* / *Continuar* |
-| P4 | **Mapeo human-in-the-loop** | Pantalla central del producto: validar la propuesta de la IA. | Por cada columna: nombre original, 3 valores de muestra, campo Odoo propuesto (desplegable editable), *badge* de origen (Determinista / Aproximado / IA / Manual), barra de confianza, botón *ignorar* · Panel lateral con resumen: N mapeadas, N ambiguas, N ignoradas · Al pasar el cursor sobre un badge de IA se muestra la justificación del modelo · Botones *Simular*, *Guardar como plantilla* y *Confirmar e importar* |
-| P5 | **Confirmación de carga** | Última barrera antes de escribir. | Resumen del mapeo · Registros a crear vs. a actualizar · Duplicados detectados y política elegida · Advertencia de acción irreversible · Botón *Iniciar importación* |
-| P6 | **Control Tower** | Monitorear el avance sin bloquear el ERP. | Tarjeta por sesión activa con barra de progreso animada, % , registros procesados/total, registros/segundo y ETA · Lista de chunks con su estado (en cola / procesando / OK / error) · Botones *Pausar*, *Reanudar*, *Cancelar* · Secciones "En cola" y "Finalizadas" |
-| P7 | **Resultado y reporte de errores** | Cerrar el ciclo y permitir la corrección. | Resumen: creados, actualizados, omitidos, fallidos · Tabla de filas fallidas con número de fila, dato crudo y motivo · Botón *Descargar reporte XLSX* · Botón *Reintentar solo las fallidas* |
-| P8 | **Configuración (administrador)** | Parametrizar el módulo. | Proveedor LLM y API key · Umbral de fuzzy matching · Tamaño de chunk · Número de reintentos · Consumo de tokens y costo acumulado |
+| P1 | **Import Session List** | Module entry point. | Session table with state, date, user, total/processed/failed rows · *New Import* button · State filters |
+| P2 | **File Upload** | Upload the file and start the session. | Drag & drop zone · Supported formats and size · Target model selector (`Contacts`) · Template selector (optional) · *Analyze* button |
+| P3 | **Preview** | Confirm the file was read correctly. | Table with first 10 rows · Detected headers · Detected encoding and delimiter · *Back* / *Continue* buttons |
+| P4 | **Human-in-the-loop Mapping** | Central product screen: validate the AI proposal. | Per column: original name, 3 sample values, proposed Odoo field (editable dropdown), source badge (Deterministic / Fuzzy / AI / Manual), confidence bar, ignore button · Side panel with summary: M mapped, N ambiguous, X ignored · Hovering over an AI badge shows model justification · *Simulate*, *Save as template*, and *Confirm & Import* buttons |
+| P5 | **Load Confirmation** | Last barrier before writing. | Mapping summary · Records to create vs. update · Detected duplicates and chosen policy · Irreversible action warning · *Start Import* button |
+| P6 | **Control Tower** | Monitor progress without blocking the ERP. | Card per active session with animated progress bar, %, processed/total rows, rows/second, and ETA · Chunk list with state (queued / processing / OK / error) · *Pause*, *Resume*, *Cancel* buttons · "Queued" and "Completed" sections |
+| P7 | **Results and Error Report** | Close the loop and enable correction. | Summary: created, updated, skipped, failed · Failed rows table with row number, raw data, and reason · *Download XLSX Report* button · *Retry Only Failed* button |
+| P8 | **Configuration (administrator)** | Parameterize the module. | LLM provider and API key · Fuzzy matching threshold · Chunk size · Retry count · Token consumption and accumulated cost |
 
-### Guía de estilo
+### Style Guide
 
-| Elemento | Definición |
+| Element | Definition |
 |---|---|
-| Sistema de diseño base | Odoo 19 Web Design System (para integrarse visualmente con el ERP) |
-| Color primario | Púrpura Odoo `#714B67` |
-| Color de éxito / determinista | `#28A745` |
-| Color de advertencia / aproximado | `#FFC107` |
-| Color de IA / semántico | `#9B59B6` |
-| Color de error | `#DC3545` |
-| Tipografía | Inter / Odoo default, 14 px base |
-| Retícula | 12 columnas, responsive desde 1280 px |
-| Accesibilidad | Contraste mínimo 4.5:1, foco visible, navegación completa por teclado, etiquetas ARIA en la tabla de mapeo |
+| Base design system | Odoo 19 Web Design System (for visual integration with the ERP) |
+| Primary color | Odoo Purple `#714B67` |
+| Success / deterministic color | `#28A745` |
+| Warning / fuzzy color | `#FFC107` |
+| AI / semantic color | `#9B59B6` |
+| Error color | `#DC3545` |
+| Typography | Inter / Odoo default, 14 px base |
+| Grid | 12 columns, responsive from 1280 px |
+| Accessibility | Minimum contrast 4.5:1, visible focus, full keyboard navigation, ARIA labels on mapping table |
 
-## 4.2 Prueba del prototipo
+## 4.2 Prototype Testing
 
-### Sesión de pruebas de aceptación
+### Acceptance Testing Session
 
-| Dato | Valor |
+| Data | Value |
 |---|---|
-| Fecha | <!-- TODO --> |
-| Modalidad | <!-- TODO: presencial / virtual --> |
-| Facilitador | <!-- TODO --> |
-| Participantes | <!-- TODO: nombre y rol de cada usuario evaluado --> |
-| Evidencia | <!-- TODO: link a grabación y notas --> |
+| Date | <!-- TODO --> |
+| Modality | <!-- TODO: in-person / virtual --> |
+| Facilitator | <!-- TODO --> |
+| Participants | <!-- TODO: name and role of each evaluated user --> |
+| Evidence | <!-- TODO: link to recording and notes --> |
 
-### Casos de prueba iniciales
+### Initial Test Cases
 
-| ID | Caso de prueba | Pasos | Resultado esperado | Resultado obtenido | Estado |
+| ID | Test Case | Steps | Expected Result | Actual Result | Status |
 |---|---|---|---|---|---|
-| CP-01 | Iniciar una nueva importación | Abrir el módulo → *Nueva importación* → arrastrar un XLSX | Se crea la sesión y avanza a la previsualización | <!-- TODO --> | <!-- OK / Observacion / Falla --> |
-| CP-02 | Rechazo de formato inválido | Subir un archivo `.pdf` | Mensaje de error claro; no se crea la sesión | <!-- TODO --> | |
-| CP-03 | Interpretar la previsualización | Revisar la tabla de las 10 primeras filas | El usuario reconoce sus datos y confirma que el archivo es el correcto | <!-- TODO --> | |
-| CP-04 | Comprender el badge de origen | Preguntar al usuario qué significa el badge "IA" en una columna | El usuario explica correctamente que la asignación la propuso el modelo y que puede cambiarla | <!-- TODO --> | |
-| CP-05 | Corregir un mapeo erróneo | Cambiar `Ciudad` de `street` a `city` en el desplegable | El cambio se refleja, el badge pasa a "Manual" y la confianza a 100 % | <!-- TODO --> | |
-| CP-06 | Ignorar una columna irrelevante | Marcar *ignorar* en la columna `Observaciones internas` | La columna queda tachada y no se incluye en el resumen de campos a cargar | <!-- TODO --> | |
-| CP-07 | Localizar las columnas dudosas | Pedir al usuario que encuentre las columnas de baja confianza | El usuario las localiza en menos de 30 s usando el panel de resumen | <!-- TODO --> | |
-| CP-08 | Confirmar la carga | Pulsar *Confirmar e importar* y leer la pantalla de confirmación | El usuario entiende cuántos registros se crean, cuántos se actualizan y que la acción es irreversible | <!-- TODO --> | |
-| CP-09 | Interpretar el Control Tower | Observar la pantalla de progreso | El usuario identifica el % de avance, el ETA y sabe que puede cerrar la pestaña sin perder la carga | <!-- TODO --> | |
-| CP-10 | Cancelar una carga en curso | Pulsar *Cancelar* en una sesión activa | Aparece confirmación; al aceptar, la sesión pasa a *Cancelado* | <!-- TODO --> | |
-| CP-11 | Entender el reporte de errores | Revisar la pantalla de resultado con 3 filas fallidas | El usuario identifica qué filas fallaron y por qué, y sabe cómo descargar el reporte | <!-- TODO --> | |
-| CP-12 | Reutilizar una plantilla | Guardar el mapeo como plantilla y simular una segunda carga del mismo origen | El sistema aplica la plantilla y el mapeo aparece resuelto | <!-- TODO --> | |
-| CP-13 | Tiempo total de la tarea | Cronometrar el flujo completo P2 → P7 | Menos de 10 minutos sin ayuda (RNF-11) | <!-- TODO --> | |
+| TC-01 | Start a new import | Open the module → *New Import* → drag an XLSX | Session is created and advances to preview | <!-- TODO --> | <!-- OK / Observation / Fail --> |
+| TC-02 | Invalid format rejection | Upload a `.pdf` file | Clear error message; session is not created | <!-- TODO --> | |
+| TC-03 | Interpret the preview | Review the table of first 10 rows | User recognizes their data and confirms the file is correct | <!-- TODO --> | |
+| TC-04 | Understand the source badge | Ask the user what the "AI" badge on a column means | User correctly explains that the assignment was proposed by the model and that they can change it | <!-- TODO --> | |
+| TC-05 | Correct a wrong mapping | Change `City` from `street` to `city` in the dropdown | The change is reflected, the badge changes to "Manual" and confidence to 100% | <!-- TODO --> | |
+| TC-06 | Ignore an irrelevant column | Mark *ignore* on the `Internal Notes` column | Column is crossed out and not included in the field summary | <!-- TODO --> | |
+| TC-07 | Locate doubtful columns | Ask the user to find low-confidence columns | User locates them in less than 30 seconds using the summary panel | <!-- TODO --> | |
+| TC-08 | Confirm the load | Click *Confirm & Import* and read the confirmation screen | User understands how many records are being created, updated, and that the action is irreversible | <!-- TODO --> | |
+| TC-09 | Interpret the Control Tower | Observe the progress screen | User identifies the % progress, ETA, and knows they can close the tab without losing the load | <!-- TODO --> | |
+| TC-10 | Cancel an ongoing load | Click *Cancel* on an active session | Confirmation appears; upon accepting, the session changes to *Canceled* | <!-- TODO --> | |
+| TC-11 | Understand the error report | Review the results screen with 3 failed rows | User identifies which rows failed and why, and knows how to download the report | <!-- TODO --> | |
+| TC-12 | Reuse a template | Save the mapping as a template and simulate a second load from the same source | System applies the template and the mapping appears resolved | <!-- TODO --> | |
+| TC-13 | Total task time | Time the complete flow P2 → P7 | Less than 10 minutes without assistance (NFR-11) | <!-- TODO --> | |
 
-### Hallazgos y ajustes
+### Findings and Adjustments
 
-| # | Hallazgo | Severidad | Acción / pantalla ajustada |
+| # | Finding | Severity | Action / Screen Adjusted |
 |---|---|---|---|
-| 1 | <!-- TODO --> | <!-- Alta/Media/Baja --> | <!-- TODO --> |
+| 1 | <!-- TODO --> | <!-- High/Medium/Low --> | <!-- TODO --> |
 | 2 | <!-- TODO --> | | |
 
-### Acta de aceptación del diseño
+### Design Acceptance Minutes
 
-> **¿El usuario/cliente aceptó el diseño?** <!-- TODO: Sí / Sí con observaciones / No -->
+> **Did the user/client accept the design?** <!-- TODO: Yes / Yes with observations / No -->
 >
-> **Observaciones del cliente:** <!-- TODO -->
+> **Client observations:** <!-- TODO -->
 >
-> **Aprobado por:** <!-- TODO: nombre, cargo --> · **Fecha:** <!-- TODO -->
+> **Approved by:** <!-- TODO: name, position --> · **Date:** <!-- TODO -->
 >
-> **Evidencia de aprobación:** <!-- TODO: link al correo, acta firmada o grabación -->
+> **Evidence of approval:** <!-- TODO: link to email, signed minutes, or recording -->
 
 ---
