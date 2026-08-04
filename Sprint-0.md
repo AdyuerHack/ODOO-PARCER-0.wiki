@@ -782,6 +782,7 @@ stateDiagram-v2
 
 ## 3.6 System Component Diagram
 
+```mermaid
 graph TB
     subgraph P[" Presentation Layer — OWL / Browser"]
         C1["C1 Import Dashboard<br/>(Human-in-the-loop)"]
