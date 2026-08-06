@@ -94,14 +94,14 @@ A story enters the sprint when it has a description in the format "As... I want.
 | Ceremony | Date | Duration | Participants | Evidence |
 |---|---|---|---|---|
 | Client Meeting | Aug 1, 2026 | 30 min | Full Team | [Video](https://eafit-my.sharepoint.com/:v:/g/personal/ajojedab_eafit_edu_co/IQBNponrC67USovB15Cff8jwARw81q0H4VPyY9bVRxQ5U4s) |
-| Sprint 0 Planning | Aug 4, 2026 | 1 hour | Full Team | <!-- TODO: link --> |
+| Sprint 0 Planning | Aug 4, 2026 | 1 hour | Full Team | [Video](https://teams.microsoft.com/l/meetingrecap?driveId=b%212Twk3-d1fE-1ZS8jtSteVWDkYkvfr6NBjncg884GSyxOLDtOnSSCSYC4IFmMj1ok&driveItemId=01VKIH7UAVNVIPL6FRQRALF2D3KTZZLLPP&sitePath=https%3A%2F%2Feafit-my.sharepoint.com%2F%3Av%3A%2Fg%2Fpersonal%2Fshecheverc_eafit_edu_co%2FIQAVbVD1-LGEQLLoe1Tzla3vAa8_CjChNcAAZHxiTiulmUg&fileUrl=https%3A%2F%2Feafit-my.sharepoint.com%2Fpersonal%2Fshecheverc_eafit_edu_co%2FDocuments%2FGrabaciones%2FPROYECTO+2+GRUPO+7+WEEKLY-20260804_170652-Meeting+Recording.mp4%3Fweb%3D1&iCalUid=040000008200E00074C5B7101A82E00807EA0804AF8B4259A21FDD0100000000000000001000000043F3498256327841BF01D5F55959E2FD&masterICalUid=040000008200E00074C5B7101A82E00800000000AF8B4259A21FDD0100000000000000001000000043F3498256327841BF01D5F55959E2FD&threadId=19%3Ameeting_ZDI3N2QyZGEtZWEzNi00MDI0LTg2NjQtYjgzN2EzZGE3Yjc0%40thread.v2&organizerId=5f203cef-be34-4252-aa5d-1ad3ab953146&tenantId=99f7b55e-9cbe-467b-8143-919782918afb&callId=4225fa48-174c-413f-a2b2-f51fb4ac43ff&threadType=meeting&meetingType=Recurring&subType=RecapSharingLink_RecapCore&recapType=RecordingAndTranscript) |
 | Story Mapping Session | <!-- TODO --> | <!-- TODO --> | Team | <!-- TODO: link --> |
 | Sprint 0 Review (with client) | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO: link --> |
 | Sprint 0 Retrospective | <!-- TODO --> | <!-- TODO --> | Team | <!-- TODO: link --> |
 
 ---
 
-### Sprint 0 Retrospective
+### Sprint 0 Retrospective (After sprint 0)
 
 | team member | role | What went well | What to improve | Actions for Sprint 1 |
 |---|---|---|---|---|
@@ -880,6 +880,9 @@ graph TB
 
 ---
 # 4. Interface Design (Mockups)
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/be18a965-abe7-4467-aad5-ee0bfba366a0" />
+
+
 
 ## 4.1 Interactive Prototype
 
