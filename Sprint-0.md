@@ -102,12 +102,10 @@ A story enters the sprint when it has a description in the format "As... I want.
 ---
 
 ### Sprint 0 Retrospective (After sprint 0)
-
 | team member | role | What went well | What to improve | Actions for Sprint 1 |
 |---|---|---|---|---|
-| <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
+| Sara | Frontend Developer | Designed the full import wizard flow (6 steps: Template & Source, Data Upload, Column Mapping, Validation, Preview, Confirmation), including the product's key screens: import dashboard with metrics, column mapping with automatic suggestions and confidence scores, and a validation panel with cleanup/normalization summary and detailed errors | Mockups are still static (design only), not yet translated into real components; | Implement the mockups as functional components in code (real frontend, not just design); |
 ---
-
 # 2. product definition
 
 ## 2.1 Project Overview
