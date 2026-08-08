@@ -1,9 +1,9 @@
 # Odoo Multi-Format Data Importer
 
-> **integrative project 2** · deliverable Sprint 0 ·
+> **integrative project 2**
 > **Team:** Samuel Echeverri, Sara Vasquez, Adyuer Ojeda, Tomas Gañán, Victor Infante, Samuel Serpa
 > **Repository:** [Repo](https://github.com/AdyuerHack/odoo-parser-0)
-> **Project Board (GitHub Projects):** 
+> **Project Board:** [Project](https://github.com/users/AdyuerHack/projects/12)
 ---
 ## Sprints
 - [Sprint 0](https://github.com/AdyuerHack/odoo-parser-0/wiki/Sprint-0)
