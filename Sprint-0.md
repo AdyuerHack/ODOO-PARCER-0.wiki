@@ -10,13 +10,13 @@
 
 ## index
 
-1. [Repositories, Wiki, Agreements and Ceremonies](#1-repositories-wiki-agreements-and-ceremonies)
-2. [product definition](#2-product-definition)
-   - [2.1 Project Overview](#21-Project-Overview)
-   - [2.2 Needs assessment](#22-Needs-assessment)
-   - [2.3 User Story Mapping and Backlog](#23-User-Story-Mapping-and-Backlog)
-3. [Architectural Design](#3-Architectural-Design)
-4. [Interface Design (Mockups)](#4-Interface-Design-mockups)
+1. [Repositories, Wiki, Agreements and Ceremonies](repositories-wiki-agreements-and-ceremonies)
+2. [product definition](product-definition)
+   - [2.1 Project Overview](Project-Overview)
+   - [2.2 Needs assessment](Needs-assessment)
+   - [2.3 User Story Mapping and Backlog](User-Story-Mapping-and-Backlog)
+3. [Architectural Design](Architectural-Design)
+4. [Interface Design (Mockups)](Interface-Design-mockups)
 ---
 
 ---
