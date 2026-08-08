@@ -3,7 +3,7 @@
 > **integrative project 2** · deliverable Sprint 0 ·
 > **Team:** Samuel Echeverri, Sara Vasquez, Adyuer Ojeda, Tomas Gañán, Victor Infante, Samuel Serpa
 > **Repository:** [Repo](https://github.com/AdyuerHack/odoo-parser-0)
-> **Project Board (GitHub Projects):** 
+> **Project Board:** [Project](https://github.com/users/AdyuerHack/projects/12)
 > **Deadline:** 5/08/2026
 
 ---
