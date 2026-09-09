@@ -185,113 +185,134 @@
 
 ## 3.1 Business Description
 
-### The Business
+### Business Description
 
-<!-- TODO: 1–2 paragraphs. Suggested content:
-- Who the business serves: Odoo implementation partners, consultancies and companies migrating to Odoo 19.
-- What is sold: a native Odoo addon that removes manual data homologation.
-- Where it lives commercially: Odoo Apps Store and/or direct sale to implementation partners.
-- Relationship with the PO (Jesús Alberto Pérez de la Hoz, Odoo) and the academic context.
--->
+We are building a **native Odoo module** aimed at companies that are implementing or migrating to Odoo, and at the consultancies that support them through that process. This is not a standalone product: it is an extension installed **inside** the ERP that solves one specific, expensive problem present in every implementation project — the manual homologation of data coming from external files (CSV/Excel) into Odoo's data model.
 
 **Business model (draft):**
 
 | Item | Definition |
 |---|---|
-| Type of business | <!-- TODO: software product / addon --> |
-| Distribution channel | <!-- TODO: Odoo Apps Store, partners, direct --> |
-| Revenue model | <!-- TODO: one-time addon license per database, per-implementation fee, support plan --> |
+| Type of business | Software product — Odoo addon (module) |
+| Distribution channel | <!-- TODO: Odoo Apps Store / implementation partners / direct with the PO --> |
+| Revenue model | <!-- TODO: one-time license per database, per-implementation fee, support plan --> |
 | Main cost drivers | LLM token consumption, maintenance across Odoo versions, support |
 | Key partners | Odoo S.A., Odoo implementation partners, LLM provider |
 
 ### Mission
 
-<!-- TODO: one sentence. Seed:
-"Eliminate manual data homologation in ERP migrations, giving any functional user the ability to load clean, reliable data into Odoo without depending on technical staff." -->
+Eliminate the manual, repetitive work of data homologation in Odoo implementations, so that analysts with no technical background can load external information reliably and transparently **without leaving the ERP**.
 
 ### Vision
 
-<!-- TODO: one sentence, 3–5 year horizon. Seed:
-"To be the standard data ingestion layer for the Odoo ecosystem, extending from contacts to any model, and learning from every correction a user makes." -->
+That this module becomes the normal way to load data into Odoo: whenever someone needs to import data into Odoo, this is the module they think of.
+
+### Coherence with the Proposed Solution
+
+The core benefit is that data can be imported **directly from within Odoo**, with no dependency on external platforms. This reduces implementation complexity, improves data privacy, and keeps the user working in an environment they already know — which in turn lowers the adoption barrier for the tool.
 
 ### Value Proposition (statement)
 
-<!-- TODO: one paragraph tying mission + product. Anchor on: native to Odoo, explainable AI, mandatory human validation, asynchronous scale. -->
+Living *inside* Odoo is what makes the mission possible: there is no integration problem to solve, no company data has to be shipped out to a third party, and the user never abandons the tool they already work in. On top of that residency, the cascading mapping engine proposes and the human validates — never the other way around — turning a task that takes hours into one that takes minutes, without giving up control over customer data.
+
+---
 
 ## 3.2 Market Analysis
 
 ### Market Research
 
-> Requirement: depth, breadth, and **reliable, up-to-date sources with consultation date**.
+The research focused on the data migration and loading process inside Odoo, approached from the real experience of people who work with Odoo in companies that receive information from many external sources, including direct conversations with our **Product Owner, Jesús Alberto Pérez de la Hoz (Odoo)**.
 
-| # | Finding / Figure | Value | Source | Consulted on |
+We also studied solutions such as **Flatfile** and **OneSchema**, which do offer intelligent data mapping, but require external integrations and create a dependency on third-party platforms. That finding is precisely what pushed us toward a solution integrated within Odoo itself, reducing complexity for the end user.
+
+**Research methods used**
+
+| # | Method | Who | Date | Evidence |
 |---|---|---|---|---|
-| 1 | Number of Odoo users worldwide | <!-- TODO --> | <!-- TODO: odoo.com official --> | <!-- TODO --> |
-| 2 | Number of Odoo partners in Colombia / LATAM | <!-- TODO --> | <!-- TODO: Odoo partner directory --> | <!-- TODO --> |
-| 3 | Share of an ERP project spent on data migration | <!-- TODO --> | <!-- TODO: consultancy report --> | <!-- TODO --> |
-| 4 | Annual cost of poor data quality | <!-- TODO --> | <!-- TODO: Gartner / IBM figure --> | <!-- TODO --> |
-| 5 | ERP implementation failure rate attributable to data issues | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
-| 6 | Data onboarding / data prep market size and CAGR | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
-| 7 | Measured internal baseline: hours per file today (2–5 h) | From PO interview | Sprint 0 elicitation | <!-- TODO --> |
+| 1 | Conversations / requirement sessions with the Product Owner | Team + PO | <!-- TODO --> | <!-- TODO: link to minutes or recording --> |
+| 2 | Experience of practitioners who run Odoo migrations today | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
+| 3 | Benchmarking of existing solutions (Flatfile, OneSchema, Talend, Alteryx, native importer) | Team | <!-- TODO --> | See table below |
 
-> These are the figures to quote in the presentation: the master document requires statistics that back the problem.
+**Competitive landscape**
+
+| Solution | What it is | What it lacks compared to ours |
+|---|---|---|
+| **Odoo native importer** (`base_import`) | Included in the license, no extra cost. | Infers nothing on its own: if columns do not match exactly they must be fixed by hand, and if something goes wrong the whole process stops. |
+| **Flatfile / OneSchema** | Specialised external tools, paid by subscription. | Not integrated with Odoo; data has to leave the ERP toward a third party. |
+| **Talend / Alteryx** | Professional data-management suites, paid. | Too complex and too expensive for many projects, and still not integrated with Odoo. |
+
+> **Our main differentiator:** a solution that is simple for the functional user and perfectly integrated with Odoo.
+
+**Figures to back the problem in the presentation** — the master document explicitly requires statistics and *reliable, up-to-date sources with a consultation date*. This table is still the weakest part of the section:
+
+| # | Figure | Value | Source | Consulted on |
+|---|---|---|---|---|
+| 1 | Manual homologation time per file today | 2–5 h | PO interview / Sprint 0 elicitation | <!-- TODO --> |
+| 2 | Odoo users worldwide | <!-- TODO --> | <!-- TODO: odoo.com official --> | <!-- TODO --> |
+| 3 | Odoo partners in Colombia / LATAM | <!-- TODO --> | <!-- TODO: Odoo partner directory --> | <!-- TODO --> |
+| 4 | Share of an ERP project spent on data migration | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
+| 5 | Annual cost of poor data quality | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
 
 ### Market Segmentation
 
-| Segment | Description | Size / Volume | Specific Need | Priority for us |
-|---|---|---|---|---|
-| **S1. Odoo implementation partners** | Consultancies migrating several clients per year to Odoo. | <!-- TODO --> | Reuse mappings across clients; cut migration hours. | High |
-| **S2. SMEs already running Odoo** | Companies receiving third-party files (distributors, fairs, chambers of commerce). | <!-- TODO --> | Recurring loads without IT help. | High |
-| **S3. Large companies with dedicated IT** | Have data teams and ETL tooling. | <!-- TODO --> | Native, auditable integration inside the ERP. | Medium |
-| **S4. Odoo Community / developers** | Install addons from the Apps Store. | <!-- TODO --> | Free/low-cost extensible module. | Low |
+| Segment | What they need | Priority for us |
+|---|---|---|
+| **S1. Companies migrating to Odoo for the first time** | Load their entire historical customer base in one go, accurately and quickly. | High |
+| **S2. Consultancies implementing Odoo for others** | Run this same process over and over with different clients, without reinventing the wheel every time. | High |
+| **S3. Companies already running Odoo** | Occasionally receive external files (a trade fair, a distributor, a chamber of commerce) without calling a developer every time a new one arrives. | High |
 
 ### Target Customers
 
-| Customer | Profile | Behaviour / Preferences | Insight | Pain we remove |
-|---|---|---|---|---|
-| **Data Analyst / Administrative Assistant** | Excel-proficient, does not code. | Works file by file; keeps personal "cheat sheets" of column equivalences; distrusts automation that cannot be reviewed. | Will accept AI only if they can see and override the decision. | 2–5 h of manual mapping per file. |
-| **Odoo Implementation Consultant** | Technical-functional, per-project work. | Repeats the same migration ritual per client; bills hours. | Values reusable templates over raw speed. | Repeating identical mappings for every client. |
-| **Odoo Administrator / IT** | Technical, occasional user. | Concerned about credentials, permissions and server load. | Adoption blocked if the module can hang production. | Blocking imports and uncontrolled API keys. |
-| **Commercial Manager / Data Owner** | Consumes results, does not operate. | Judges the tool by the state of the contacts database. | Duplicates are the visible symptom of failure. | Dirty, duplicated customer data. |
+The **primary target customer** is the **data analyst or administrative assistant** who performs data homologation manually today. This user is typically comfortable with Excel and with basic use of business systems, but does not necessarily have advanced technical knowledge.
 
-**Buyer vs. user:** <!-- TODO: who pays (partner / IT manager) vs. who uses (analyst) and how that shapes the pitch. -->
+**Secondary customers:**
+
+| Customer | Need | Insight |
+|---|---|---|
+| **Odoo implementation consultant** | Reuse configurations across projects and cut the time spent on repetitive tasks. | Value comes from the second load onward: templates are what make the tool pay off. |
+| **System administrator / IT** | Guarantee the quality and traceability of the loaded data. | Does not operate the module; cares about permissions, configuration and audit trail. |
+
+---
 
 ## 3.3 Product or Service
 
-### Product Description
+### Product / Service Description
 
-**Odoo Multi-Format Data Importer** — a native Odoo 19 module that turns a raw Excel/CSV file into clean `res.partner` records through an AI-assisted ETL pipeline with mandatory human validation.
+**Odoo Multi-Format Data Importer** is a native **Odoo 19** module that replaces the manual data homologation process. Today an analyst receives an Excel or CSV file whose columns are named differently in every company (`NIT`, `Nit Cliente`, `Identificación`) and has to rename them by hand before Odoo's native importer will accept them — a process that takes between **2 and 5 hours per file** and that fails at the first error.
 
-| Feature | What it does | Customer problem it solves | Status |
-|---|---|---|---|
-| Multi-format ingestion | Reads `.xlsx`, `.xls`, `.csv`; detects delimiter and encoding. | Files arrive in inconsistent shapes and break the native importer. | **Delivered (Sprint 1)** |
-| Deterministic mapping | Synonym dictionary resolved in O(1); 23 seeded synonyms in Spanish and English. | Repeating obvious assignments in every load. | **Delivered (Sprint 1)** |
-| Fuzzy mapping | Levenshtein/`WRatio` matching with a configurable threshold. | A typo in a header forces manual work. | **Delivered (Sprint 1)** |
-| Access control | Two security groups and record rules per user. | Customer personal data exposed to anyone. | **Delivered (Sprint 1)** |
-| Row preview | First 10 rows before processing. | Uploading the wrong file. | Sprint 2 |
-| LLM agent + explainability | Semantic inference for ambiguous columns with source badge and confidence. | AI as a black box is not trusted with customer data. | Sprint 2 |
-| Human-in-the-loop | Original vs. mapped side by side, manual override, ignore column. | Wrong mappings are expensive and hard to reverse. | Sprint 2 |
-| Cleansing and deduplication | Normalizes email, phone, document, country; detects duplicates. | Dirty and duplicated contact base. | Sprint 3 |
-| Asynchronous chunked processing + Control Tower | Queued jobs, real-time progress, rate and ETA. | The native importer fails and blocks on large files. | Sprint 3 |
-| Templates and audit | Reusable validated mappings; full session traceability. | Repeating work and no accountability. | Sprint 4 |
+The module automates that homologation with a **cascading mapping engine**:
+
+1. **Exact match** against a synonym dictionary (for example, `NIT → vat`).
+2. **Approximate match** by Levenshtein distance, to tolerate typos and diacritics.
+3. **AI agent** for the ambiguous cases that no rule resolves *(planned for a later stage)*.
+
+The user never loses control: every proposed mapping shows **where it came from** (exact rule, approximate rule or AI) and **how confident** the system is in that decision, before anything is written to the database.
+
+### How It Solves the Customer's Problem
+
+| User | What the product removes |
+|---|---|
+| **Data analyst / Administrative assistant** | The repetitive work of renaming columns by hand on every load. |
+| **Odoo implementation consultant** | The need to start from scratch: mapping templates are reusable across clients with similar file structures. |
+| **Odoo administrator / IT** | Blind spots: gives visibility and control over configuration, permissions and cost, without having to operate the module directly. |
+| **Commercial manager / Data owner** | The doubt: lets them trust that the customer base ended up clean and free of duplicates. |
 
 ### Value Proposition
 
-| Benefit | Evidence / Metric |
-|---|---|
-| Cuts homologation time from 2–5 h per file to under 10 minutes | NFR-11, measured in the usability test |
-| Never a black box: every automatic decision stores and shows its origin and confidence | `source` and `confidence` persisted per column since Sprint 1; NFR-12 |
-| Lives inside Odoo: no extra subscription, no data leaving the ERP | Competitor analysis, Sprint 0 |
-| Scales to 100,000 records without blocking the ERP | NFR-01, NFR-03 (Sprint 3) |
-| Nothing is written without explicit human confirmation | Agreement A4 |
+Living **inside** Odoo — rather than being an external tool you have to upload data to and pay for separately, like Flatfile or OneSchema — means the module already knows the real `res.partner` schema, inherits Odoo's permissions and security, and does not require moving company information out to a third party.
 
-**Differentiation vs. competitors** (Odoo `base_import`, Flatfile, OneSchema, Talend/Alteryx): see the Sprint 0 competitor table. Update prices before the presentation.
+Against Odoo's native importer, which forces you to map every column by hand and breaks on the first error, the central difference is that here **the AI proposes and the human only validates — never the other way around**, which turns a task of hours into one of minutes without sacrificing control over customer data.
 
-| Competitor | Price checked on | Current figure | Source |
-|---|---|---|---|
-| Flatfile | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
-| OneSchema | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
-| Talend / Alteryx | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
+### Key Benefits for the Customer
+
+- Cuts homologation time per file from hours to minutes.
+- **Zero additional subscription cost:** it is an installed module, not an external service.
+- **Full transparency:** never a black box — the origin and confidence of every decision are always visible.
+- Customer data never leaves their own Odoo toward a third party, except for the controlled, anonymised sampling sent to the AI for ambiguous columns (**agreement A5**).
+- Reduces the manual work involved in data homologation.
+- Reduces errors during the import process.
+- Allows mapping templates to be reused across different clients.
+- Keeps the user inside Odoo throughout the whole process.
 
 ---
 
