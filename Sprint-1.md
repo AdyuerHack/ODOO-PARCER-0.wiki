@@ -127,7 +127,8 @@
 | FR-23 | Traceability log per session. | Must | Audit | 4 | Pending |
 | FR-24 | Configure LLM provider, API key and chunk size. | Must | Configuration | 2 | Pending |
 | FR-26 | Dry run without writing to the database. | Could | Human-in-the-loop | 4 | Pending |
-| FR-<!-- new --> | <!-- TODO: requirement discovered during Sprint 1 --> | | | | New |
+| FR-27 | <!-- TODO: requirement discovered during Sprint 1 --> | | | | New |
+| FR-28 | <!-- TODO: requirement discovered during Sprint 1 --> | | | | New |
 
 ## 2.3 Non-functional Requirements Touched in Sprint 1
 
