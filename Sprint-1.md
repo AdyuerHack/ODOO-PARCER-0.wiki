@@ -24,8 +24,6 @@
 7. [Interface Prototype — Interaction Flow](#7-interface-prototype--interaction-flow)
 8. [Sprint 2 Planning and Requirement Owners](#8-sprint-2-planning-and-requirement-owners)
 9. [Sprint Review and Retrospective](#9-sprint-review-and-retrospective)
-10. [Presentation](#10-presentation)
-
 ---
 
 # 1. Repositories, Ceremonies and Backlog Status
@@ -807,31 +805,6 @@ https://github.com/user-attachments/assets/599b788e-37bf-4059-9f33-f565fa2c0986
 | 3 | Fix the git identity of every member so contributions are attributed | Full team | <!-- TODO --> |
 | 4 | Add `.gitignore` and remove committed `__pycache__` files | Adyuer Ojeda | <!-- TODO --> |
 | 5 | <!-- TODO --> | | |
-
----
-
-# 10. Presentation
-
-**Slides:** <!-- TODO: link --> · **Review recording (client):** <!-- TODO: paste meeting link --> · **Professor session:** <!-- TODO: paste meeting link -->
-
-## 10.1 For the Client — Sprint Review (pitch)
-
-1. Sprint 1 goal and result: 21 of 23 points, the pre-mapping cascade is alive.
-2. Live demo: upload a CSV → *Analyze* → encoding/delimiter detected → columns mapped with source and confidence, conflicts flagged.
-3. Prototype flow video, showing where the product is going.
-4. Debt and pending items: preview, header heuristic, CI.
-5. What comes in Sprint 2 and what we need from the PO: the 3 real anonymized files (agreement A2) and a decision on the LLM provider and budget.
-
-## 10.2 For the Professor
-
-| Area | Content | Presenter | Time |
-|---|---|---|---|
-| Code development | Demo of the MVP: `smart_data_importer` installed, session created, `Analyze`, resulting mappings with `source`/`confidence`/`is_conflict` | <!-- TODO --> | <!-- TODO --> |
-| Business case | Executive summary: business, market, product and value proposition | <!-- TODO --> | <!-- TODO --> |
-| Functional testing | How cases were derived from acceptance criteria, 15 applicable cases across 5 stories, bugs reported and their traceability | Samuel Serpa | <!-- TODO --> |
-| Software quality | Naming standard, `pylint-odoo` configuration, and the plan for `ruff` + CI + branch protection | <!-- TODO --> | <!-- TODO --> |
-
-> **Reminder:** attendance at the presentation is mandatory for every member. An absent member scores 0.0 for the whole sprint.
 
 ---
 
