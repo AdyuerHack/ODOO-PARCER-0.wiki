@@ -1,7 +1,10 @@
- **integrative project 2** · deliverable Sprint 1 · MVP Version 1
+# Odoo Multi-Format Data Importer
+
+> **integrative project 2** · deliverable Sprint 1 · MVP Version 1
 > **Team:** Samuel Echeverri, Sara Vásquez, Adyuer Ojeda, Tomás Gañán, Victor Infante, Samuel Serpa
-> **Repository:** [Repo](https://github.com/AdyuerHack/odoo-parser-0)
+> **Repository:** [ODOO-PARCER-0](https://github.com/AdyuerHack/ODOO-PARCER-0/tree/main)
 > **Project Board:** [Project](https://github.com/users/AdyuerHack/projects/12)
+> **Interactive prototype:** [Figma — Odoo Multi-Format Data Importer](https://www.figma.com/make/MCmEDQaFmW6N3b7zelX7W4/Odoo-Multi-Format-Data-Importer?fullscreen=1&t=jeZzGKqGgUmoVkgC-1&code-node-id=0-6)
 > **Sprint window:** <!-- TODO: start date --> → <!-- TODO: end date -->
 > **Deadline:** <!-- TODO -->
 
@@ -9,7 +12,7 @@
 
 ## index
 
-1. [Ceremonies, Evidence and Backlog Status](#1-ceremonies-evidence-and-backlog-status)
+1. [Repositories, Ceremonies and Backlog Status](#1-repositories-ceremonies-and-backlog-status)
 2. [Requirements Update](#2-requirements-update)
 3. [Business Case — Version 1](#3-business-case--version-1)
    - [3.1 Business Description](#31-business-description)
@@ -18,21 +21,42 @@
 4. [Functional Test Design and Execution](#4-functional-test-design-and-execution)
 5. [Software Quality](#5-software-quality)
 6. [MVP V1 Development](#6-mvp-v1-development)
-7. [Sprint 2 Planning and Requirement Owners](#7-sprint-2-planning-and-requirement-owners)
-8. [Sprint Review and Retrospective](#8-sprint-review-and-retrospective)
-9. [Presentation](#9-presentation)
+7. [Interface Prototype — Interaction Flow](#7-interface-prototype--interaction-flow)
+8. [Sprint 2 Planning and Requirement Owners](#8-sprint-2-planning-and-requirement-owners)
+9. [Sprint Review and Retrospective](#9-sprint-review-and-retrospective)
+10. [Presentation](#10-presentation)
 
 ---
 
-# 1. Ceremonies, Evidence and Backlog Status
+# 1. Repositories, Ceremonies and Backlog Status
 
-## 1.1 Sprint 1 Goal
+## 1.1 Repositories and Resources
+
+| Resource | URL | Description |
+|---|---|---|
+| Repository | https://github.com/AdyuerHack/ODOO-PARCER-0 | Odoo 19 module `smart_data_importer` |
+| Module path in the repo | `smart_data_importer/` | Sprint 1 code |
+| Project Board | https://github.com/users/AdyuerHack/projects/12 | Backlog, sprints and tasks |
+| Wiki | <!-- TODO --> | Project documentation (this wiki) |
+| Interactive prototype (Figma) | [Figma Make prototype](https://www.figma.com/make/MCmEDQaFmW6N3b7zelX7W4/Odoo-Multi-Format-Data-Importer?fullscreen=1&t=jeZzGKqGgUmoVkgC-1&code-node-id=0-6) | Clickable flow of the whole import wizard |
+| Prototype flow recording | `odoo-importer-figma-flow.mp4` | Screen recording of the Figma flow — see [section 7](#7-interface-prototype--interaction-flow) |
+| Story Mapping (Miro/Canva) | <!-- TODO --> | User story map |
+| Evidence folder | <!-- TODO --> | Minutes, recordings and photos of ceremonies |
+
+> **Note on the repository:** besides `smart_data_importer/`, the repo also contains `pgm_osaka_loyalty/`, `pgm_extended_fields_osaka/`, `pgm_wms_progress/` and `rules/`, which belong to a different Odoo context and are **not** part of this project's MVP. Only `smart_data_importer/` is graded. Consider moving the rest to another repository or documenting them here as out of scope so the reviewer does not get confused.
+
+## 1.2 Sprint 1 Goal and Result
 
 > *"A user can upload a file, view the detected headers, and obtain a deterministic and approximate pre-mapping on `res.partner`, within Odoo."*
 
-**Committed:** 23 story points · **Completed:** <!-- TODO --> · **Carried over:** <!-- TODO -->
+| Metric | Value |
+|---|---|
+| Committed | 23 points (US-01, US-02, US-03, US-04, US-05, US-28) |
+| Delivered | **21 points** — US-28, US-01, US-02, US-04, US-05 |
+| Not delivered | US-03 (2 points) — preview of the first rows |
+| Goal status | Met in its core (upload + detection + cascading pre-mapping levels 1–2); the visual preview of rows was not completed |
 
-## 1.2 Ceremony Evidence
+## 1.3 Ceremony Evidence
 
 > Fill in the link column with the recording, minutes or photo of each ceremony. Every row needs evidence — it is graded.
 
@@ -45,15 +69,14 @@
 | Backlog Refinement | <!-- TODO --> | <!-- TODO --> | Team | <!-- TODO: paste meeting link --> |
 | Technical / Architecture session | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO: paste meeting link --> |
 | Test design session (QA) | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO: paste meeting link --> |
+| Prototype walkthrough (Figma) | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO: paste meeting link --> |
 | Sprint 1 Review (with client) | <!-- TODO --> | <!-- TODO --> | Team + PO | <!-- TODO: paste meeting link --> |
 | Sprint 1 Retrospective | <!-- TODO --> | <!-- TODO --> | Team | <!-- TODO: paste meeting link --> |
 | Sprint 2 Planning | <!-- TODO --> | <!-- TODO --> | Full Team | <!-- TODO: paste meeting link --> |
 
 **Evidence folder (recordings, minutes, photos):** <!-- TODO: link -->
 
-## 1.3 Pending Evidence Carried Over from Sprint 0
-
-> Sprint 0 left several evidence cells empty. Close them here so the Sprint 0 section stops losing points.
+## 1.4 Pending Evidence Carried Over from Sprint 0
 
 | Item | Section in Sprint 0 wiki | Status | Link |
 |---|---|---|---|
@@ -62,21 +85,23 @@
 | Sprint 0 Review with client | 1.3 Ceremonies | <!-- TODO --> | <!-- TODO: paste meeting link --> |
 | Sprint 0 Retrospective | 1.3 Ceremonies | <!-- TODO --> | <!-- TODO: paste meeting link --> |
 | Elicitation evidence (interview, shadowing, doc analysis) | 2.2 Needs assessment | <!-- TODO --> | <!-- TODO: link --> |
-| Figma prototype public link | 4.1 Prototype | <!-- TODO --> | <!-- TODO: link --> |
+| Figma prototype public link | 4.1 Prototype | **Closed** | [Figma prototype](https://www.figma.com/make/MCmEDQaFmW6N3b7zelX7W4/Odoo-Multi-Format-Data-Importer?fullscreen=1&t=jeZzGKqGgUmoVkgC-1&code-node-id=0-6) |
+| Repository link in the wiki | 1.1 Repositories | **Closed** | https://github.com/AdyuerHack/ODOO-PARCER-0 |
 | Miro/Canva Story Map public link | 2.3 Story Mapping | <!-- TODO --> | <!-- TODO: link --> |
 | Prototype acceptance minutes (PO signature) | 4.2 Prototype Testing | <!-- TODO --> | <!-- TODO: link --> |
 
-## 1.4 Backlog Status
+## 1.5 Backlog Status
 
-**Link to backlog in the management tool:** <!-- TODO: link to GitHub Projects -->
+**Link to backlog in the management tool:** https://github.com/users/AdyuerHack/projects/12
 
 | Metric | Value |
 |---|---|
-| Total stories in backlog | 28 (+ <!-- TODO --> added in Sprint 1) |
-| Stories closed in Sprint 1 | <!-- TODO --> |
-| Points committed / completed | 23 / <!-- TODO --> |
-| Bugs opened in Sprint 1 | <!-- TODO --> |
-| Bugs closed in Sprint 1 | <!-- TODO --> |
+| Total stories in backlog | 28 |
+| Stories closed in Sprint 1 | 5 (US-01, US-02, US-04, US-05, US-28) |
+| Stories carried over | 1 (US-03) |
+| Points committed / delivered | 23 / 21 |
+| Velocity of Sprint 1 | 21 points |
+| Bugs opened in Sprint 1 | <!-- TODO: see section 4.5 --> |
 | Sprint 1 formally closed in the tool | <!-- TODO: Yes / No --> · <!-- TODO: screenshot link --> |
 
 > **Screenshot of the closed sprint / burndown:** <!-- TODO: image -->
@@ -91,53 +116,68 @@
 
 | # | Type | Affected item | Change | Reason / Source | Date | Approved by |
 |---|---|---|---|---|---|---|
-| CH-01 | <!-- Added / Modified / Removed / Split --> | <!-- FR-xx / US-xx / NFR-xx --> | <!-- TODO: what changed --> | <!-- TODO: PO feedback, technical finding, test result --> | <!-- TODO --> | <!-- TODO --> |
-| CH-02 | | | | | | |
-| CH-03 | | | | | | |
+| CH-01 | Deferred | US-03 / FR-03 (row preview) | Moved from Sprint 1 to Sprint 2 | The backend method `get_preview_rows()` exists in `import.session`, and `preview_table.js` / `preview_table.xml` are in the repo, but the OWL assets are **commented out** in `__manifest__.py`, so the component does not load. The story is not demonstrable. | <!-- TODO --> | <!-- TODO --> |
+| CH-02 | Reduced scope | FR-02 (header detection) | Header-row detection was implemented only as "the first row is the header", for both CSV and Excel. The heuristic for files whose header is not on row 1 is postponed. | Implementation decision recorded in `services/file_reader.py` ("assume first row is header for CSV for MVP"). The third acceptance criterion of US-02 is therefore not met yet. | 2026-08-26 | <!-- TODO --> |
+| CH-03 | Confirmed | FR-04 (conflict detection) | The conflict case (two columns targeting the same Odoo field) is implemented with the `is_conflict` flag in `import.column.mapping` and detected in the orchestrator. | Third acceptance criterion of US-04. | 2026-08-26 | Team |
+| CH-04 | Added | Configuration parameters | `smart_data_importer.max_file_size_mb` (50) and `smart_data_importer.fuzzy_threshold` (85) are exposed in *Settings* through `res.config.settings`. This partially anticipates FR-24, which originally only covered LLM provider and chunk size. | Needed to satisfy the third acceptance criterion of US-05 (configurable threshold). | 2026-08-26 | Team |
+| CH-05 | New (technical) | Session numbering | `import.session.create()` calls `ir.sequence.next_by_code('import.session')`, but no `ir.sequence` record is defined in the module data. Every session falls back to the name "New". A data record must be added. | Detected in code review. See BUG-02. | <!-- TODO --> | <!-- TODO --> |
+| CH-06 | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | | |
 
 ## 2.2 Updated Functional Requirements Catalog
 
-> Status legend: `Done` = implemented and accepted in Sprint 1 · `In progress` · `Pending` = still in backlog · `Modified` · `New`
+> Status legend: `Done` = implemented and accepted in Sprint 1 · `Partial` = implemented with reduced scope · `Pending` = still in backlog
 
-| ID | Requirement | Priority | Epic | Sprint | Status |
-|---|---|---|---|---|---|
-| FR-01 | Upload `.xlsx`, `.xls`, `.csv` files from the Odoo interface. | Must | Ingestion | 1 | <!-- TODO --> |
-| FR-02 | Automatically detect header row, delimiter and encoding. | Must | Ingestion | 1 | <!-- TODO --> |
-| FR-03 | Preview the first N rows before processing. | Should | Ingestion | 1 | <!-- TODO --> |
-| FR-04 | Map columns using a deterministic synonym dictionary. | Must | Mapping Engine | 1 | <!-- TODO --> |
-| FR-05 | Apply fuzzy matching (Levenshtein) to unresolved headers. | Must | Mapping Engine | 1 | <!-- TODO --> |
-| FR-25 | Restrict access with Odoo security groups and `ir.model.access`. | Must | Security | 1 | <!-- TODO --> |
-| FR-06 | Query an LLM agent for ambiguous columns. | Must | Mapping Engine | 2 | Pending |
-| FR-07 | Display the level that resolved each mapping and its confidence score. | Must | Transparency | 2 | Pending |
-| FR-08 | Manually correct any assignment before confirming. | Must | Human-in-the-loop | 2 | Pending |
-| FR-09 | Mark a column as "ignore". | Must | Human-in-the-loop | 2 | Pending |
-| FR-10 | Show original and transformed data side by side. | Must | Human-in-the-loop | 2 | Pending |
-| FR-11 | Normalize and validate email, phone, document, country, casing. | Must | Cleansing | 3 | Pending |
-| FR-12 | Detect duplicates within the file and against Odoo. | Must | Cleansing | 3 | Pending |
-| FR-13 | Choose duplicate policy: skip, update, create. | Should | Cleansing | 3 | Pending |
-| FR-14 | Split large files into chunks processed as async jobs. | Must | Scalability | 3 | Pending |
-| FR-15 | Publish real-time progress via Odoo Bus, without polling. | Must | Monitoring | 3 | Pending |
-| FR-16 | Control Tower with active/queued/completed sessions, rate and ETA. | Must | Monitoring | 3 | Pending |
-| FR-17 | Pause, resume or cancel an ongoing load. | Should | Monitoring | 4 | Pending |
-| FR-18 | Isolate errors per record inside a chunk. | Must | Robustness | 3 | Pending |
-| FR-19 | Automatic retry of jobs failing for transient causes. | Should | Robustness | 4 | Pending |
-| FR-20 | Downloadable report of failed rows with reason. | Must | Robustness | 3 | Pending |
-| FR-21 | Save a validated mapping as a reusable template. | Should | Templates | 4 | Pending |
-| FR-22 | Auto-apply an existing template on a known header structure. | Should | Templates | 4 | Pending |
-| FR-23 | Traceability log per session. | Must | Audit | 4 | Pending |
-| FR-24 | Configure LLM provider, API key and chunk size. | Must | Configuration | 2 | Pending |
-| FR-26 | Dry run without writing to the database. | Could | Human-in-the-loop | 4 | Pending |
+| ID | Requirement | Priority | Epic | Sprint | Status | Evidence in the repo |
+|---|---|---|---|---|---|---|
+| FR-01 | Upload `.xlsx`, `.xls`, `.csv` files from the Odoo interface. | Must | Ingestion | 1 | Done | `models/import_session.py` (`_check_file_validity`), `views/import_session_views.xml`, `views/menus.xml` |
+| FR-02 | Automatically detect header row, delimiter and encoding. | Must | Ingestion | 1 | **Partial** | `services/file_reader.py` — `chardet` + `csv.Sniffer` working; header row fixed to index 0 |
+| FR-03 | Preview the first N rows before processing. | Should | Ingestion | **2** | Pending | `get_preview_rows()` exists; OWL assets commented out in the manifest |
+| FR-04 | Map columns using a deterministic synonym dictionary. | Must | Mapping Engine | 1 | Done | `services/mapper_hash.py`, `models/mapping_registry.py`, `data/mapping_registry_data.xml` (23 seeded synonyms ES/EN) |
+| FR-05 | Apply fuzzy matching (Levenshtein) to unresolved headers. | Must | Mapping Engine | 1 | Done | `services/mapper_fuzzy.py` (`rapidfuzz`, `WRatio`, configurable threshold) |
+| FR-25 | Restrict access with Odoo security groups and `ir.model.access`. | Must | Security | 1 | Done | `security/security.xml` (2 groups + 2 record rules), `security/ir.model.access.csv` |
+| FR-24 | Configure LLM provider, API key and chunk size. | Must | Configuration | 2 | **Partial** | `models/res_config_settings.py` — max file size and fuzzy threshold done; LLM provider and chunk size pending |
+| FR-06 | Query an LLM agent for ambiguous columns. | Must | Mapping Engine | 2 | Pending | — |
+| FR-07 | Display the level that resolved each mapping and its confidence score. | Must | Transparency | 2 | Pending (data ready) | `import.column.mapping` already stores `source` and `confidence`; only the UI is missing |
+| FR-08 | Manually correct any assignment before confirming. | Must | Human-in-the-loop | 2 | Pending | — |
+| FR-09 | Mark a column as "ignore". | Must | Human-in-the-loop | 2 | Pending (data ready) | `is_ignored` field already exists |
+| FR-10 | Show original and transformed data side by side. | Must | Human-in-the-loop | 2 | Pending | `sample_values` already persisted per column |
+| FR-11 | Normalize and validate email, phone, document, country, casing. | Must | Cleansing | 3 | Pending | — |
+| FR-12 | Detect duplicates within the file and against Odoo. | Must | Cleansing | 3 | Pending | — |
+| FR-13 | Choose duplicate policy: skip, update, create. | Should | Cleansing | 3 | Pending | — |
+| FR-14 | Split large files into chunks processed as async jobs. | Must | Scalability | 3 | Pending | — |
+| FR-15 | Publish real-time progress via Odoo Bus, without polling. | Must | Monitoring | 3 | Pending | — |
+| FR-16 | Control Tower with active/queued/completed sessions, rate and ETA. | Must | Monitoring | 3 | Pending | — |
+| FR-17 | Pause, resume or cancel an ongoing load. | Should | Monitoring | 4 | Pending | — |
+| FR-18 | Isolate errors per record inside a chunk. | Must | Robustness | 3 | Pending | — |
+| FR-19 | Automatic retry of jobs failing for transient causes. | Should | Robustness | 4 | Pending | — |
+| FR-20 | Downloadable report of failed rows with reason. | Must | Robustness | 3 | Pending | — |
+| FR-21 | Save a validated mapping as a reusable template. | Should | Templates | 4 | Pending | — |
+| FR-22 | Auto-apply an existing template on a known header structure. | Should | Templates | 4 | Pending | — |
+| FR-23 | Traceability log per session. | Must | Audit | 4 | Pending (partial) | `import.session` already stores `user_id`, `create_date`, file and mapping |
+| FR-26 | Dry run without writing to the database. | Could | Human-in-the-loop | 4 | Pending | — |
 
+## 2.3 Domain Model Actually Implemented
 
-## 2.3 Non-functional Requirements Touched in Sprint 1
+> Compared with the Sprint 0 architecture, only two of the seven planned models exist so far. The rest arrive with the queues (Sprint 3).
 
-| ID | Requirement | How it was addressed in Sprint 1 | Evidence |
+| Entity planned in Sprint 0 | Implemented | Notes |
+|---|---|---|
+| `import.session` | Yes | Fields: `name`, `file`, `filename`, `state` (draft/analyzing/mapped), `user_id`, `encoding`, `delimiter`, `header_row_index`, `total_rows`, `column_mapping_ids`. The states `queued`, `processing`, `done`, `error` are still missing. |
+| `import.column.mapping` | Yes | `source_header`, `source_header_normalized`, `sample_values`, `target_field_id`, `confidence`, `source` (hash/fuzzy/llm/manual), `is_ignored`, `is_conflict`. `llm_reasoning` still missing. |
+| `mapping.registry` | Yes | `synonym`, `model_id`, `field_id`, `language` (es/en), `priority`, with a uniqueness SQL constraint. |
+| `import.job` | No | Sprint 3 (queues) |
+| `import.row.error` | No | Sprint 3 (robustness) |
+| `import.template` | No | Sprint 4 (templates) |
+
+## 2.4 Non-functional Requirements Touched in Sprint 1
+
+| ID | Requirement | Status in Sprint 1 | Evidence |
 |---|---|---|---|
-| NFR-02 | No UI operation blocks the HTTP thread > 2 s | <!-- TODO --> | <!-- TODO --> |
-| NFR-08 | Credentials never in code or repository | Secret scanning enabled in CI; no key committed | <!-- TODO: CI run link --> |
-| NFR-09 | Access controlled by groups and record rules | US-28 implemented | <!-- TODO: test link --> |
-| NFR-15 | `ruff` / `pylint-odoo` clean, ≥ 70 % coverage in services | <!-- TODO: coverage % --> | <!-- TODO: CI report --> |
-| NFR-16 | Installs as a standard addon on a clean database | <!-- TODO --> | <!-- TODO: CI job --> |
+| NFR-09 | Access controlled by groups and record rules | **Met** — groups *User* / *Administrator*, personal record rule on `import.session` and a full-access rule for administrators | `security/security.xml` |
+| NFR-15 | `ruff` / `pylint-odoo` clean, ≥ 70 % coverage in services | **Not met** — no linter configuration in the repo and no CI running it | See section 5 |
+| NFR-16 | Installs as a standard addon on a clean database | **Not verified** — no automated install check | See section 5.4 |
+| NFR-08 | Credentials never in code or repository | Not applicable yet: no LLM integration in Sprint 1 | — |
+| NFR-02 | No UI operation blocks the HTTP thread > 2 s | Not measured. Note that `action_analyze` currently runs **synchronously**; acceptable at Sprint 1 volumes, but it is exactly what the queues in Sprint 3 must remove. | <!-- TODO: measurement --> |
 
 ---
 
@@ -151,7 +191,7 @@
 
 <!-- TODO: 1–2 paragraphs. Suggested content:
 - Who the business serves: Odoo implementation partners, consultancies and companies migrating to Odoo 19.
-- What is sold: a native Odoo addon (one-time license or per-implementation) that removes manual data homologation.
+- What is sold: a native Odoo addon that removes manual data homologation.
 - Where it lives commercially: Odoo Apps Store and/or direct sale to implementation partners.
 - Relationship with the PO (Jesús Alberto Pérez de la Hoz, Odoo) and the academic context.
 -->
@@ -168,12 +208,12 @@
 
 ### Mission
 
-<!-- TODO: one sentence, long-term direction. Example seed:
+<!-- TODO: one sentence. Seed:
 "Eliminate manual data homologation in ERP migrations, giving any functional user the ability to load clean, reliable data into Odoo without depending on technical staff." -->
 
 ### Vision
 
-<!-- TODO: one sentence, 3–5 year horizon. Example seed:
+<!-- TODO: one sentence, 3–5 year horizon. Seed:
 "To be the standard data ingestion layer for the Odoo ecosystem, extending from contacts to any model, and learning from every correction a user makes." -->
 
 ### Value Proposition (statement)
@@ -191,7 +231,7 @@
 | 1 | Number of Odoo users worldwide | <!-- TODO --> | <!-- TODO: odoo.com official --> | <!-- TODO --> |
 | 2 | Number of Odoo partners in Colombia / LATAM | <!-- TODO --> | <!-- TODO: Odoo partner directory --> | <!-- TODO --> |
 | 3 | Share of an ERP project spent on data migration | <!-- TODO --> | <!-- TODO: consultancy report --> | <!-- TODO --> |
-| 4 | Typical cost of poor data quality per year | <!-- TODO --> | <!-- TODO: Gartner / IBM figure --> | <!-- TODO --> |
+| 4 | Annual cost of poor data quality | <!-- TODO --> | <!-- TODO: Gartner / IBM figure --> | <!-- TODO --> |
 | 5 | ERP implementation failure rate attributable to data issues | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
 | 6 | Data onboarding / data prep market size and CAGR | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
 | 7 | Measured internal baseline: hours per file today (2–5 h) | From PO interview | Sprint 0 elicitation | <!-- TODO --> |
@@ -209,8 +249,6 @@
 
 ### Target Customers
 
-> Reuse and deepen the Sprint 0 user types with behavioural insight.
-
 | Customer | Profile | Behaviour / Preferences | Insight | Pain we remove |
 |---|---|---|---|---|
 | **Data Analyst / Administrative Assistant** | Excel-proficient, does not code. | Works file by file; keeps personal "cheat sheets" of column equivalences; distrusts automation that cannot be reviewed. | Will accept AI only if they can see and override the decision. | 2–5 h of manual mapping per file. |
@@ -218,7 +256,7 @@
 | **Odoo Administrator / IT** | Technical, occasional user. | Concerned about credentials, permissions and server load. | Adoption blocked if the module can hang production. | Blocking imports and uncontrolled API keys. |
 | **Commercial Manager / Data Owner** | Consumes results, does not operate. | Judges the tool by the state of the contacts database. | Duplicates are the visible symptom of failure. | Dirty, duplicated customer data. |
 
-**Buyer vs. user:** <!-- TODO: who pays (partner/IT manager) vs. who uses (analyst) and how that shapes the pitch. -->
+**Buyer vs. user:** <!-- TODO: who pays (partner / IT manager) vs. who uses (analyst) and how that shapes the pitch. -->
 
 ## 3.3 Product or Service
 
@@ -228,13 +266,15 @@
 
 | Feature | What it does | Customer problem it solves | Status |
 |---|---|---|---|
-| Multi-format ingestion | Reads `.xlsx`, `.xls`, `.csv`; detects header row, delimiter and encoding. | Files arrive in inconsistent shapes and break the native importer. | Sprint 1 |
-| Cascading mapping (hash → fuzzy → LLM) | Resolves obvious columns in O(1), tolerates typos, and reasons only over what is left. | Manual column-by-column assignment. | Sprint 1 (L1–L2) / Sprint 2 (L3) |
-| Explainability | Shows source badge and confidence score per column. | AI as a black box is not trusted with customer data. | Sprint 2 |
+| Multi-format ingestion | Reads `.xlsx`, `.xls`, `.csv`; detects delimiter and encoding. | Files arrive in inconsistent shapes and break the native importer. | **Delivered (Sprint 1)** |
+| Deterministic mapping | Synonym dictionary resolved in O(1); 23 seeded synonyms in Spanish and English. | Repeating obvious assignments in every load. | **Delivered (Sprint 1)** |
+| Fuzzy mapping | Levenshtein/`WRatio` matching with a configurable threshold. | A typo in a header forces manual work. | **Delivered (Sprint 1)** |
+| Access control | Two security groups and record rules per user. | Customer personal data exposed to anyone. | **Delivered (Sprint 1)** |
+| Row preview | First 10 rows before processing. | Uploading the wrong file. | Sprint 2 |
+| LLM agent + explainability | Semantic inference for ambiguous columns with source badge and confidence. | AI as a black box is not trusted with customer data. | Sprint 2 |
 | Human-in-the-loop | Original vs. mapped side by side, manual override, ignore column. | Wrong mappings are expensive and hard to reverse. | Sprint 2 |
 | Cleansing and deduplication | Normalizes email, phone, document, country; detects duplicates. | Dirty and duplicated contact base. | Sprint 3 |
-| Asynchronous chunked processing | Queued jobs, no blocked interface. | Native importer fails and blocks on large files. | Sprint 3 |
-| Control Tower | Real-time progress, rate and ETA over Odoo Bus. | The user is blind during a long load. | Sprint 3 |
+| Asynchronous chunked processing + Control Tower | Queued jobs, real-time progress, rate and ETA. | The native importer fails and blocks on large files. | Sprint 3 |
 | Templates and audit | Reusable validated mappings; full session traceability. | Repeating work and no accountability. | Sprint 4 |
 
 ### Value Proposition
@@ -242,9 +282,9 @@
 | Benefit | Evidence / Metric |
 |---|---|
 | Cuts homologation time from 2–5 h per file to under 10 minutes | NFR-11, measured in the usability test |
-| Never a black box: every automatic decision shows its origin and confidence | NFR-12, agreement A4 |
+| Never a black box: every automatic decision stores and shows its origin and confidence | `source` and `confidence` persisted per column since Sprint 1; NFR-12 |
 | Lives inside Odoo: no extra subscription, no data leaving the ERP | Competitor analysis, Sprint 0 |
-| Scales to 100,000 records without blocking the ERP | NFR-01, NFR-03 |
+| Scales to 100,000 records without blocking the ERP | NFR-01, NFR-03 (Sprint 3) |
 | Nothing is written without explicit human confirmation | Agreement A4 |
 
 **Differentiation vs. competitors** (Odoo `base_import`, Flatfile, OneSchema, Talend/Alteryx): see the Sprint 0 competitor table. Update prices before the presentation.
@@ -262,31 +302,31 @@
 **Owner:** Samuel Serpa (QA / Testing Engineer)
 **Test cases in the management tool:** <!-- TODO: link to the Test / Issue view -->
 **Test design session evidence:** <!-- TODO: paste meeting link -->
+**Automated tests in the repo:** `smart_data_importer/tests/test_import_session.py` (2 tests: extension validation and analyze + mapping)
 
 ## 4.1 Test Strategy
 
 | Item | Definition |
 |---|---|
-| Scope | Manual functional testing of the 6 stories committed to Sprint 1 |
+| Scope | Manual functional testing of the 5 stories delivered in Sprint 1 (US-01, US-02, US-04, US-05, US-28) |
 | Technique | Black-box, derived directly from each acceptance criterion (Given–When–Then) |
-| Environment | Odoo 19 + PostgreSQL 15, clean database, module installed from the repo branch <!-- TODO --> |
+| Environment | Odoo 19 + PostgreSQL 15, clean database, module `smart_data_importer` installed from `main` |
+| Python dependencies | `pandas`, `openpyxl`, `chardet`, `rapidfuzz` (declared in `external_dependencies` of the manifest) |
 | Test data | 3 real anonymized client files provided by the PO (agreement A2) + synthetic edge-case files |
-| Entry criterion | Story marked *ready for test* in the board, deployed in the test environment |
-| Exit criterion | 100 % of designed test cases executed; no open blocking/critical bugs |
+| Entry criterion | Story marked *ready for test* in the board, module installed in the test environment |
+| Exit criterion | 100 % of applicable test cases executed; no open blocking/critical bugs |
 | Bug traceability | Every failure opens an issue labelled `bug` linked to its story and test case |
 
 ## 4.2 Traceability Matrix (Story → Acceptance Criterion → Test Case)
 
 | Story | Acceptance Criterion | Test Case | Result | Bug |
 |---|---|---|---|---|
-| US-01 | AC1: valid `.xlsx` creates session in `draft` | CP-01 | <!-- TODO --> | <!-- TODO --> |
+| US-01 | AC1: valid `.xlsx` creates session in `draft` | CP-01 | <!-- TODO --> | |
 | US-01 | AC2: unsupported extension is rejected | CP-02 | <!-- TODO --> | |
 | US-01 | AC3: oversized file is rejected indicating the limit | CP-03 | <!-- TODO --> | |
 | US-02 | AC1: `latin-1` CSV with `;` reads without corrupt characters | CP-04 | <!-- TODO --> | |
-| US-02 | AC2: header on row 3 is detected | CP-05 | <!-- TODO --> | |
+| US-02 | AC2: header on row 3 is detected | CP-05 | **Expected to fail** | BUG-03 |
 | US-02 | AC3: empty file reports the issue without unhandled exception | CP-06 | <!-- TODO --> | |
-| US-03 | AC1: first 10 rows and headers displayed | CP-07 | <!-- TODO --> | |
-| US-03 | AC2: file with fewer than 10 rows shows all without error | CP-08 | <!-- TODO --> | |
 | US-04 | AC1: `NIT` → `vat`, confidence 1.0, source `hash` | CP-09 | <!-- TODO --> | |
 | US-04 | AC2: `Correo electrónico` → `email` | CP-10 | <!-- TODO --> | |
 | US-04 | AC3: two columns to the same field flags a conflict | CP-11 | <!-- TODO --> | |
@@ -296,6 +336,9 @@
 | US-28 | AC1: user without groups sees no menu and is blocked by URL | CP-15 | <!-- TODO --> | |
 | US-28 | AC2: *User* group sees only its own sessions | CP-16 | <!-- TODO --> | |
 | US-28 | AC3: *Administrator* group sees all and reaches configuration | CP-17 | <!-- TODO --> | |
+| ~~US-03~~ | ~~AC1 / AC2 (preview)~~ | ~~CP-07 / CP-08~~ | Not applicable — story moved to Sprint 2 (CH-01) | |
+
+**Applicable cases in Sprint 1: 15** (17 designed, 2 deferred with US-03).
 
 ## 4.3 Test Case Detail
 
@@ -307,15 +350,15 @@
 |---|---|
 | Related story | US-01 |
 | Acceptance criterion | Given I am authenticated with import permissions, when I select an `.xlsx` file, then an `import.session` is created in `draft` and the file name is shown |
-| Preconditions | User in group *Smart Importer / User*; module installed; file `clientes_demo.xlsx` (500 rows) available |
-| Steps | 1. Log into Odoo · 2. Open *Smart Importer → New Import* · 3. Attach `clientes_demo.xlsx` · 4. Save |
+| Preconditions | User in group *Smart Importer / User*; module installed; file `clientes_demo.xlsx` available |
+| Steps | 1. Log into Odoo · 2. *Smart Importer → Sessions → New* · 3. Attach `clientes_demo.xlsx` · 4. Save |
 | Test data | `clientes_demo.xlsx` |
-| Expected result | Session created in state `draft`; file name visible; no error dialog |
+| Expected result | Session created in state `draft`; file name visible; *Analyze* button enabled; no error dialog |
 | Actual result | <!-- TODO --> |
 | Status | <!-- Passed / Failed / Blocked --> |
 | Executed by / date | <!-- TODO --> |
 | Evidence | <!-- TODO: screenshot / recording link --> |
-| Bug | <!-- TODO: issue id if failed --> |
+| Bug | <!-- TODO --> |
 
 ### CP-02 — Reject an unsupported extension
 
@@ -324,15 +367,60 @@
 | Related story | US-01 |
 | Acceptance criterion | Given I upload an unsupported extension, when I save, then a clear error is shown and no session is created |
 | Preconditions | Same as CP-01; file `manual.pdf` available |
-| Steps | 1. *New Import* · 2. Attach `manual.pdf` · 3. Save |
-| Expected result | Blocking message naming the accepted formats; no `import.session` record created |
+| Steps | 1. New session · 2. Attach `manual.pdf` · 3. Save |
+| Expected result | `ValidationError`: "Only CSV and Excel files (.csv, .xls, .xlsx) are supported."; no `import.session` created |
 | Actual result | <!-- TODO --> |
 | Status | <!-- TODO --> |
 | Executed by / date | <!-- TODO --> |
 | Evidence | <!-- TODO --> |
 | Bug | <!-- TODO --> |
 
-<!-- TODO: replicate the block above for CP-03 … CP-17 -->
+### CP-03 — Reject an oversized file
+
+| Field | Content |
+|---|---|
+| Related story | US-01 |
+| Acceptance criterion | Given a file above the configured maximum, when I save, then the system rejects it indicating the limit |
+| Preconditions | `smart_data_importer.max_file_size_mb` set to a low value (e.g. 1) in *Settings*; file above that size |
+| Steps | 1. Lower the limit in *Settings* · 2. Create a session with a file above the limit · 3. Save |
+| Expected result | Error stating the maximum in MB; no session created |
+| Actual result | <!-- TODO --> |
+| Status | <!-- TODO --> |
+| Executed by / date | <!-- TODO --> |
+| Evidence | <!-- TODO --> |
+| Bug | <!-- TODO --> |
+
+### CP-09 — Deterministic mapping of `NIT`
+
+| Field | Content |
+|---|---|
+| Related story | US-04 |
+| Acceptance criterion | Given a column named `NIT`, when I run the pre-mapping, then it maps to `vat` with confidence 1.0 and source `hash` |
+| Preconditions | Seed data `mapping_registry_data.xml` loaded (23 synonyms) |
+| Steps | 1. Upload a CSV with the header `NIT` · 2. Press *Analyze* · 3. Open the *Column Mappings* tab |
+| Expected result | Line `NIT` → field `vat`, confidence 1.00, source *Hash*; session state changes to `mapped` |
+| Actual result | <!-- TODO --> |
+| Status | <!-- TODO --> |
+| Executed by / date | <!-- TODO --> |
+| Evidence | <!-- TODO --> |
+| Bug | <!-- TODO --> |
+
+### CP-14 — Fuzzy threshold is configurable
+
+| Field | Content |
+|---|---|
+| Related story | US-05 |
+| Acceptance criterion | Given the administrator changes the threshold, when I re-run the pre-mapping, then the result reflects the new threshold |
+| Preconditions | Administrator in *Smart Importer / Administrator*; a header that scores between two thresholds (e.g. `direcion`) |
+| Steps | 1. *Settings → Fuzzy Threshold = 95* · 2. Analyze the file · 3. Set the threshold back to 85 · 4. Re-run *Analyze* |
+| Expected result | With 95 the column stays unresolved; with 85 it is proposed as `street` with source *Fuzzy* |
+| Actual result | <!-- TODO --> |
+| Status | <!-- TODO --> |
+| Executed by / date | <!-- TODO --> |
+| Evidence | <!-- TODO --> |
+| Bug | <!-- TODO --> |
+
+<!-- TODO: replicate the block above for CP-04, CP-05, CP-06, CP-10, CP-11, CP-12, CP-13, CP-15, CP-16, CP-17 -->
 
 ## 4.4 Execution Summary
 
@@ -340,198 +428,316 @@
 |---|---|---|---|---|---|---|
 | US-01 | 3 | <!-- TODO --> | | | | |
 | US-02 | 3 | | | | | |
-| US-03 | 2 | | | | | |
 | US-04 | 3 | | | | | |
 | US-05 | 3 | | | | | |
 | US-28 | 3 | | | | | |
-| **Total** | **17** | | | | | |
+| **Total** | **15** | | | | | |
 
 **Execution evidence:** <!-- TODO: link to test run, screenshots or recording -->
 
 ## 4.5 Bug Report
 
-> Every bug must exist as an issue in the management tool, labelled `bug` and linked to its story and test case.
+> Every bug must exist as an issue in the management tool, labelled `bug` and linked to its story and test case. The four below were detected during the code review of the Sprint 1 commit; confirm each one when executing the cases and attach the evidence.
 
 | Bug ID | Test case | Story | Description | Severity | Priority | Status | Assignee | Link |
 |---|---|---|---|---|---|---|---|---|
-| BUG-01 | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- Blocker/Critical/Major/Minor --> | <!-- TODO --> | <!-- Open/In progress/Fixed/Closed --> | <!-- TODO --> | <!-- TODO: issue link --> |
-| BUG-02 | | | | | | | | |
+| BUG-01 | Automated test | US-04 | `tests/test_import_session.py` asserts `nit_map.target_field_name`, but `import.column.mapping` only defines `target_field_id`. The automated test fails with `AttributeError`. Either add a related field `target_field_name` or change the assertion. | Major | High | Open | <!-- TODO --> | <!-- TODO: issue link --> |
+| BUG-02 | CP-01 | US-01 | `create()` calls `ir.sequence.next_by_code('import.session')` but no `ir.sequence` record is defined in `data/`. Every session is named "New" instead of a sequential code. | Minor | Medium | Open | <!-- TODO --> | <!-- TODO --> |
+| BUG-03 | CP-05 | US-02 | The header row is always assumed to be row 0, for both CSV and Excel. A file with a title in the first two rows is read with wrong headers. Third acceptance criterion of US-02 not met. | Major | High | Open | <!-- TODO --> | <!-- TODO --> |
+| BUG-04 | CP-07 / CP-08 | US-03 | The OWL assets `preview_table.js` / `preview_table.xml` are commented out in `__manifest__.py`, so the preview component never loads. Cause of the deferral in CH-01. | Major | Medium | Open | Sara Vásquez | <!-- TODO --> |
+| BUG-05 | <!-- TODO --> | | | | | | | |
 
-**HU ↔ CP ↔ Bug logical connection:** every test case above derives from one acceptance criterion of one story, and every bug references the case that revealed it. No test exists that is not traceable to a requirement.
+**HU ↔ CP ↔ Bug logical connection:** every test case derives from one acceptance criterion of one story, and every bug references the case that revealed it. No test exists that is not traceable to a requirement.
 
 ---
 
 # 5. Software Quality
 
+> **Current state, stated honestly:** the repository has no linter configuration, no CI pipeline, no `.gitignore` and a single branch. This section documents both the standard the team adopts and the gap that must be closed. Closing it before the presentation is the cheapest way to recover points in this deliverable.
+
 ## 5.1 Naming Standards
 
-| Scope | Standard | Convention | Reference |
-|---|---|---|---|
-| Python (Odoo) | OCA Guidelines + PEP 8 | `snake_case` for methods/variables/fields, `PascalCase` for classes, private methods prefixed `_` | <!-- TODO: link OCA guidelines --> |
-| Odoo models | Odoo convention | `import.session`, `import.job`, dot-separated lowercase | <!-- TODO: link Odoo docs --> |
-| Odoo files | OCA structure | `models/`, `services/`, `views/`, `security/`; file named after the model (`import_session.py`) | <!-- TODO --> |
-| XML ids | Odoo convention | `<model>_<type>_<purpose>` e.g. `import_session_view_form` | <!-- TODO --> |
-| JavaScript / OWL | Odoo JS guidelines + ES6 | `camelCase` for variables/functions, `PascalCase` for components, one component per folder | <!-- TODO --> |
-| SCSS | Odoo web design system | `o_sdi_` prefix for module classes to avoid collisions | <!-- TODO --> |
-| Branches | <!-- TODO: strategy chosen below --> | `feat/US-01-file-upload`, `fix/BUG-02-encoding` | — |
-| Commits | Conventional Commits | `feat(importer): add multi-format table support` | <!-- TODO --> |
+| Scope | Standard | Convention | Applied in the repo | Reference |
+|---|---|---|---|---|
+| Python (Odoo) | OCA Guidelines + PEP 8 | `snake_case` for methods/variables/fields, `PascalCase` for classes, private methods prefixed `_` | Yes — `ImportSession`, `_check_file_validity`, `action_analyze` | <!-- TODO: link OCA guidelines --> |
+| Odoo models | Odoo convention | dot-separated lowercase | Yes — `import.session`, `import.column.mapping`, `mapping.registry` | <!-- TODO --> |
+| File structure | OCA structure | `models/`, `services/`, `views/`, `security/`, `data/`, `static/`, `tests/` | Yes — matches the architecture defined in Sprint 0 | — |
+| Python file names | Named after the model | `import_session.py`, `mapping_registry.py`, `mapper_hash.py` | Yes | — |
+| XML ids | `<model>_<type>_<purpose>` | `view_import_session_form`, `action_import_session`, `group_smart_importer_user` | Yes | — |
+| JavaScript / OWL | Odoo JS guidelines + ES6 | `camelCase` for variables, `PascalCase` for components | Partial — only `preview_table.js` exists and it is disabled | <!-- TODO --> |
+| Branches | <!-- TODO: strategy chosen in 5.3 --> | `feat/US-01-file-upload`, `fix/BUG-03-header-detection` | **Not applied** — only `main` exists | — |
+| Commits | Conventional Commits | `feat(importer): implement Sprint 1 skeleton, models, and pre-mapping` | Partial — the Sprint 1 commit follows the convention, earlier ones do not | <!-- TODO --> |
 
 **Justification:** <!-- TODO: 3–5 lines. Why OCA/PEP 8 rather than an in-house convention: the module must be readable by any Odoo developer, publishable to the Apps Store, and lintable by existing tooling. -->
 
 ## 5.2 Static Code Analysis
 
-| Tool | Purpose | Configuration | Config file | Enforces naming? | Auto-fix? |
-|---|---|---|---|---|---|
-| `ruff` | Linter + formatter for Python | <!-- TODO: rule set, e.g. E,F,I,N,UP --> | `pyproject.toml` / `ruff.toml` | Yes (`N` rules) | Yes (`ruff format`) |
-| `pylint-odoo` | Odoo-specific checks (manifest, XML ids, ORM misuse) | <!-- TODO: recommended/strict --> | `.pylintrc` | Partially | No |
-| `ESLint` + `Prettier` | JavaScript / OWL | <!-- TODO --> | <!-- TODO --> | Yes | Yes (Prettier) |
-| <!-- TODO: security tool --> | Dependency and secret scanning | <!-- TODO: e.g. `bandit`, `pip-audit`, GitHub secret scanning / Dependabot --> | <!-- TODO --> | — | — |
+**Current state:** the repository contains `rules/.pylintrc`, a `pylint-odoo` configuration that delegates style (C/R/W) to `ruff` and keeps Odoo-specific and error-level checks, with `max-line-length = 120`. Two caveats to fix: the file was inherited from another project (its header refers to Odoo 18 and a different module) and there is **no `ruff` configuration** in the repo, so half of the declared division of responsibilities is not actually running.
 
-**Justification of the choice and configuration:** <!-- TODO: why ruff over flake8+isort+black (single fast tool, one config), why pylint-odoo is still needed (Odoo-specific rules ruff does not know). -->
+| Tool | Purpose | Configuration | Config file | In the repo | Enforces naming? | Auto-fix? |
+|---|---|---|---|---|---|---|
+| `pylint-odoo` | Odoo-specific checks (manifest, XML ids, ORM misuse, SQL injection) | C/R/W disabled, delegated to ruff; line length 120 | `rules/.pylintrc` | Yes — needs updating to Odoo 19 and to this module | Partially | No |
+| `ruff` | Linter + formatter for Python | Suggested rule set: `E, F, I, N, UP` | `pyproject.toml` | **Missing — to be added** | Yes (`N` rules) | Yes (`ruff format`) |
+| `ESLint` + `Prettier` | JavaScript / OWL | <!-- TODO --> | <!-- TODO --> | **Missing** | Yes | Yes |
+| Secret / dependency scanning | Prevent leaked keys, vulnerable deps | GitHub secret scanning + Dependabot | Repo settings | **Missing** | — | — |
 
-**Configuration files in the repo:** <!-- TODO: links to `pyproject.toml`, `.pylintrc`, `.eslintrc` -->
+**Justification of the choice:** <!-- TODO: why ruff over flake8 + isort + black (a single fast tool with one config), and why pylint-odoo is still needed (Odoo-specific rules ruff does not know). -->
+
+**Action items before the presentation:**
+
+- [ ] Add `pyproject.toml` with the `ruff` configuration at the root of the module.
+- [ ] Move / adapt `.pylintrc` to the module and update the header to Odoo 19.
+- [ ] Run `ruff format` over `smart_data_importer/` and commit the result.
+- [ ] Add a `.gitignore` — `__pycache__/` and `*.pyc` files are currently committed (`pgm_osaka_loyalty/models/__pycache__/*.pyc`, among others).
 
 **Current result:**
 
 | Metric | Value | Evidence |
 |---|---|---|
-| `ruff` errors | <!-- TODO --> | <!-- TODO: CI run link --> |
-| `pylint-odoo` score | <!-- TODO --> | <!-- TODO --> |
-| Formatter applied to the whole codebase | <!-- TODO: Yes/No --> | <!-- TODO --> |
-| Test coverage (service layer) | <!-- TODO: % --> | <!-- TODO --> |
-
-> **Extra points:** naming enforced by the linter (`ruff` `N` rules) and automatic formatting (`ruff format` / Prettier). Confirm both are active in CI.
+| `ruff` errors | Not measured (tool not configured) | — |
+| `pylint-odoo` score | <!-- TODO: run and paste --> | <!-- TODO --> |
+| Formatter applied to the whole codebase | No | — |
+| Test coverage (service layer) | Not measured; 2 automated tests exist and one of them fails (BUG-01) | `tests/test_import_session.py` |
 
 ## 5.3 Branching Strategy
 
-**Chosen strategy:** <!-- TODO: GitHub Flow / GitFlow / Trunk Based Development -->
+**Current state:** the repository has a single branch, `main`, and all Sprint 1 work landed in one direct commit (`94e9323`). There are no pull requests and therefore no peer review, which breaks points 1 and 3 of the Definition of Done agreed in Sprint 0.
+
+**Chosen strategy:** <!-- TODO: GitHub Flow is the natural fit for this team size and cadence -->
 
 | Branch | Purpose | Merges into | Protection |
 |---|---|---|---|
-| `main` | Always deployable | — | Protected: PR + 1 approval + green pipeline |
-| <!-- TODO: develop? --> | | | |
-| `feat/US-xx-...` | One story | <!-- TODO --> | — |
-| `fix/BUG-xx-...` | One bug | <!-- TODO --> | — |
+| `main` | Always deployable | — | To configure: PR + 1 approval + green pipeline |
+| `feat/US-xx-...` | One story | `main` | — |
+| `fix/BUG-xx-...` | One bug | `main` | — |
 
-**Justification:** <!-- TODO: why this fits a 6-person team on a 2-week sprint cadence with a single deployable module. -->
+**Justification:** <!-- TODO: why this fits a 6-person team on a 2-week cadence with a single deployable module. -->
 
-**Reference:** <!-- TODO: link to the strategy documentation -->
+**Action items:** enable branch protection on `main`, and work Sprint 2 story by story through PRs so the evidence exists for the next delivery.
 
 ## 5.4 Continuous Integration Pipeline
 
-**Pipeline file:** `.github/workflows/<!-- TODO -->.yml` · **Link:** <!-- TODO -->
+**Current state:** there is no `.github/workflows/` directory in the repository. No pipeline runs on push or pull request.
+
+**Pipeline to implement:**
 
 | Stage | What it runs | Blocks merge? |
 |---|---|---|
-| Lint | `ruff check` + `ruff format --check` | <!-- TODO: Yes/No --> |
-| Odoo lint | `pylint-odoo` | <!-- TODO --> |
-| Tests | `pytest` / `odoo-bin --test-enable` on a clean database | <!-- TODO --> |
-| Install check | Module installs on a fresh DB (NFR-16) | <!-- TODO --> |
-| Security | Secret scanning / dependency audit | <!-- TODO --> |
+| Lint | `ruff check` + `ruff format --check` | Yes |
+| Odoo lint | `pylint-odoo` over `smart_data_importer/` | Yes |
+| Tests | `odoo-bin -i smart_data_importer --test-enable --stop-after-init` on a clean database | Yes |
+| Install check | Module installs on a fresh DB (NFR-16) | Yes |
+| Security | Secret scanning / dependency audit | No (report only) |
 
-**Branch protection rules configured:** <!-- TODO: Yes/No --> — merge blocked until the pipeline is green **and** the PR has at least one peer approval.
+**Branch protection rules configured:** No — to be enabled together with the pipeline.
 
-**Evidence:** <!-- TODO: screenshot of a green run and of a blocked PR -->
+**Evidence:** <!-- TODO: screenshot of a green run and of a blocked PR, once implemented -->
 
 ## 5.5 Security and Vulnerability Analysis
 
 | Tool | Scope | Status | Findings |
 |---|---|---|---|
-| <!-- TODO: Dependabot --> | Python/JS dependencies | <!-- TODO --> | <!-- TODO --> |
-| <!-- TODO: secret scanning --> | Repository history | <!-- TODO --> | <!-- TODO --> |
-| <!-- TODO: bandit / CodeQL --> | Source code | <!-- TODO --> | <!-- TODO --> |
+| Dependabot | Python/JS dependencies | Not enabled | — |
+| GitHub secret scanning | Repository history | Not enabled | No credentials found in manual review of `smart_data_importer/`; configuration lives in `ir.config_parameter`, which is the correct pattern (NFR-08) |
+| `bandit` / CodeQL | Source code | Not enabled | — |
 
 ---
 
 # 6. MVP V1 Development
 
-**Repository:** <!-- TODO: link --> · **Sprint 1 branch/tag:** <!-- TODO --> · **Demo recording:** <!-- TODO: paste link -->
+**Repository:** https://github.com/AdyuerHack/ODOO-PARCER-0 · **Branch:** `main`
+**Main Sprint 1 commit:** `94e9323` — *feat(importer): implement Sprint 1 skeleton, models, and pre-mapping* (2026-08-26, 23 files, 924 insertions)
+**Demo recording:** <!-- TODO: paste link -->
 
 ## 6.1 Functional Compliance
 
-| Story | Description | Points | Assignee | Status | PR | Demo timestamp |
-|---|---|---|---|---|---|---|
-| US-01 | Upload Excel/CSV file from Odoo | 3 | Adyuer Ojeda | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
-| US-02 | Automatic detection of headers, delimiter, encoding | 5 | Adyuer Ojeda | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
-| US-03 | Preview of the first rows | 2 | Sara Vásquez | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
-| US-04 | Deterministic mapping using synonym dictionary | 5 | Victor Infante | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
-| US-05 | Fuzzy matching with Levenshtein distance | 5 | Victor Infante | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
-| US-28 | Security groups and `ir.model.access` | 3 | Samuel Echeverri | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
-| | **Total** | **23** | | | | |
+| Story | Description | Points | Assignee | Status | Evidence in the repo |
+|---|---|---|---|---|---|
+| US-28 | Security groups and `ir.model.access` | 3 | Samuel Echeverri | **Done** | `security/security.xml`, `security/ir.model.access.csv`, groups applied in `menus.xml` |
+| US-01 | Upload Excel/CSV file from Odoo | 3 | Adyuer Ojeda | **Done** | `models/import_session.py`, `views/import_session_views.xml`, `views/menus.xml` |
+| US-02 | Automatic detection of headers, delimiter and encoding | 5 | Adyuer Ojeda | **Done (partial)** | `services/file_reader.py`; header row fixed at index 0 — see BUG-03 |
+| US-04 | Deterministic mapping using synonym dictionary | 5 | Victor Infante | **Done** | `services/mapper_hash.py`, `models/mapping_registry.py`, `data/mapping_registry_data.xml` |
+| US-05 | Fuzzy matching with Levenshtein distance | 5 | Victor Infante | **Done** | `services/mapper_fuzzy.py`, threshold in `res.config.settings` |
+| US-03 | Preview of the first rows | 2 | Sara Vásquez | **Not delivered** | Backend method ready; OWL assets disabled — BUG-04, moved to Sprint 2 |
+| | **Committed** | **23** | | **Delivered: 21** | |
 
-**Definition of Done check** (per Sprint 0 DoD): PR approved by ≥ 1 reviewer · acceptance criteria met · tests green in CI · no linter warnings · wiki updated · demonstrated in the review.
+**Definition of Done check** (per the Sprint 0 DoD):
 
 | Story | PR approved | AC met | CI green | No lint warnings | Wiki updated | Accepted in review |
 |---|---|---|---|---|---|---|
-| US-01 | <!-- ☐ --> | | | | | |
-| US-02 | | | | | | |
-| US-03 | | | | | | |
-| US-04 | | | | | | |
-| US-05 | | | | | | |
-| US-28 | | | | | | |
+| US-28 | No — direct commit | <!-- TODO --> | No CI | Not measured | Yes | <!-- TODO --> |
+| US-01 | No — direct commit | <!-- TODO --> | No CI | Not measured | Yes | <!-- TODO --> |
+| US-02 | No — direct commit | 2 of 3 (BUG-03) | No CI | Not measured | Yes | <!-- TODO --> |
+| US-04 | No — direct commit | <!-- TODO --> | No CI | Not measured | Yes | <!-- TODO --> |
+| US-05 | No — direct commit | <!-- TODO --> | No CI | Not measured | Yes | <!-- TODO --> |
+
+> The DoD was not fully honoured this sprint: there were no pull requests, no reviews and no CI. This is the first improvement action for Sprint 2 (see section 9.2).
 
 ## 6.2 What Was Built
 
-| Component (from architecture) | Implemented in Sprint 1 | Notes |
+Module `smart_data_importer` (Odoo 19, `19.0.1.0.0`, LGPL-3), depends on `base` and `web`, with Python dependencies `pandas`, `openpyxl`, `chardet` and `rapidfuzz`.
+
+```text
+smart_data_importer/
+├── __manifest__.py
+├── data/
+│   ├── import_config_data.xml        # max_file_size_mb = 50 · fuzzy_threshold = 85
+│   └── mapping_registry_data.xml     # 23 synonyms ES/EN → vat, email, phone, mobile, street, city, name
+├── models/
+│   ├── import_session.py             # session, validation, action_analyze, get_preview_rows
+│   ├── import_column_mapping.py      # source, confidence, is_ignored, is_conflict
+│   ├── mapping_registry.py           # synonym dictionary with priority and uniqueness constraint
+│   └── res_config_settings.py        # max file size · fuzzy threshold
+├── security/
+│   ├── security.xml                  # 2 groups + 2 record rules
+│   └── ir.model.access.csv           # 4 access lines
+├── services/
+│   ├── file_reader.py                # chardet + csv.Sniffer + pandas · normalize_header
+│   ├── mapper_hash.py                # level 1, O(1), confidence 1.0
+│   ├── mapper_fuzzy.py               # level 2, rapidfuzz WRatio, configurable threshold
+│   └── orchestrator.py               # read → hash → fuzzy → mappings + conflict detection
+├── static/src/                       # preview_table.js / .xml — present but disabled
+├── tests/test_import_session.py      # 2 tests
+└── views/                            # form, list, settings, menus
+```
+
+| Component (Sprint 0 architecture) | Status | Notes |
 |---|---|---|
-| C4 Controllers / RPC | <!-- TODO: partial --> | Upload endpoint and permission validation |
-| C5 Pipeline Orchestrator | <!-- TODO --> | `run_premapping` for levels 1–2 only |
-| C6 File Reader / Sniffer | <!-- TODO --> | `pandas`, `chardet`, `csv.Sniffer` |
-| C7 Hash Mapper | <!-- TODO --> | `mapping.registry` seeded ES/EN |
-| C8 Fuzzy Mapper | <!-- TODO --> | `rapidfuzz`, configurable threshold |
-| C1 Import Dashboard (UI) | <!-- TODO: preview only --> | Preview table (US-03) |
-| C16 Security & Config | <!-- TODO --> | Groups, `ir.model.access.csv`, record rule |
-| C18 CI/CD | <!-- TODO --> | Lint + tests workflow |
-| C9 LLM Agent · C10 Cleaner · C11–C14 queues/bus | Not started | Sprints 2–3 |
+| C5 Pipeline Orchestrator | Implemented | `PipelineOrchestrator.run_premapping(session)`; state `draft → analyzing → mapped` |
+| C6 File Reader / Sniffer | Implemented (partial) | Encoding via `chardet` with `latin-1` fallback; delimiter via `csv.Sniffer` with `,` fallback; header row not heuristic |
+| C7 Hash Mapper | Implemented | Normalized lookup (trim, lowercase, no diacritics), respects `priority` |
+| C8 Fuzzy Mapper | Implemented | Matches against both field `name` and `field_description` |
+| C16 Security & Config | Implemented | Groups, ACL, record rules, `ir.config_parameter` |
+| C1 Import Dashboard (UI) | Not delivered | Only the standard Odoo form/list; OWL preview disabled |
+| C9 LLM Agent · C10 Cleaner · C11–C14 queues and bus · C15 Templates · C17 Audit | Not started | Sprints 2–4 |
+| C18 CI/CD | Not started | See section 5.4 |
+
+**Cascade actually running today:** `FileReader.read()` → `HashMapper.map()` over all headers → `FuzzyMapper.map()` over the unresolved ones → creation of `import.column.mapping` with `sample_values` (first 3 non-null values per column) → conflict detection when two columns target the same field.
 
 ## 6.3 Technical Management of the Development
 
-| Item | Evidence |
-|---|---|
-| Commits follow Conventional Commits | <!-- TODO: link to commit history --> |
-| Work done through PRs with review | <!-- TODO: link to merged PRs --> |
-| Branch naming follows the strategy | <!-- TODO --> |
-| Repository contains all MVP code | <!-- TODO --> |
-| Number of commits / PRs in Sprint 1 | <!-- TODO --> |
-| Contributions per team member | <!-- TODO: link to insights/contributors --> |
+| Item | State | Evidence |
+|---|---|---|
+| Repository contains all MVP code | Yes | `smart_data_importer/` |
+| Sprint 1 commits | 1 main commit (`94e9323`) + `82f749d` (sprint/rules docs) + `07571c0` (README) | `git log` |
+| Conventional Commits | Partial — the Sprint 1 commit complies; earlier ones do not | `git log --oneline` |
+| Pull requests and peer review | **None** — direct commits to `main` | — |
+| Branching strategy applied | **No** — single branch | — |
+| Contribution attribution | **Problem:** commits are authored as `jmarmolejo_summa` and `Samuel serpa`, so GitHub does not attribute the work to the team members. Configure `git config user.name` / `user.email` with the institutional accounts. | `git log --pretty='%an'` |
+| Repository hygiene | `__pycache__/*.pyc` files committed; no `.gitignore` | Repo root |
+| Unrelated modules in the repo | `pgm_osaka_loyalty`, `pgm_extended_fields_osaka`, `pgm_wms_progress`, `rules/` | Repo root |
 
 ## 6.4 Technical Debt and Carry-over
 
 | # | Item | Reason it was not finished | Moved to |
 |---|---|---|---|
-| 1 | <!-- TODO --> | <!-- TODO --> | Sprint 2 |
-| 2 | | | |
+| 1 | US-03 row preview (BUG-04) | OWL assets never enabled in the manifest | Sprint 2 |
+| 2 | Header-row heuristic (BUG-03) | Simplified for the MVP | Sprint 2 |
+| 3 | `ir.sequence` for session naming (BUG-02) | Overlooked | Sprint 2 |
+| 4 | Failing automated test (BUG-01) | No CI to catch it | Sprint 2 |
+| 5 | CI pipeline, `ruff` config, `.gitignore`, branch protection | Not addressed this sprint | Sprint 2 (start of sprint) |
+| 6 | Session states beyond `mapped` (`queued`, `processing`, `done`, `error`) | Depend on the queue layer | Sprint 3 |
+| 7 | Split the repository or document the unrelated Odoo modules | — | Sprint 2 |
 
 ---
 
-# 7. Sprint 2 Planning and Requirement Owners
+# 7. Interface Prototype — Interaction Flow
 
-**Sprint 2 Goal (draft):** <!-- TODO. Suggested: *"The analyst sees the AI proposal with its source and confidence, and can correct or ignore any column before confirming."* -->
+**Tool:** Figma (Figma Make)
+**Interactive prototype:** https://www.figma.com/make/MCmEDQaFmW6N3b7zelX7W4/Odoo-Multi-Format-Data-Importer?fullscreen=1&t=jeZzGKqGgUmoVkgC-1&code-node-id=0-6
+**Owner:** Tomás Gañán (UX/UI) · Sara Vásquez (Frontend)
 
-**Sprint 2 window:** <!-- TODO --> → <!-- TODO --> · **Capacity:** <!-- TODO --> · **Commitment:** <!-- TODO --> points
+## 7.1 Flow Recording
 
-## 7.1 Requirement Owners for Sprint 2
+The video below walks through the complete import flow as designed in the prototype: upload, header detection, column mapping with source and confidence, validation and confirmation.
 
-> This is the table the Sprint 1 delivery asks for: **who resolves each upcoming requirement**.
+> **File:** `odoo-importer-figma-flow.mp4`
+>
+> **How to embed it in the wiki:** GitHub wikis and issues accept videos by drag & drop — open the wiki page in edit mode, drop the `.mp4` into the editor, and GitHub replaces it with a playable `https://github.com/user-attachments/assets/...` link. Paste that generated URL below so the video plays inline instead of downloading.
+>
+> **Embedded video:** <!-- TODO: paste the https://github.com/user-attachments/assets/... URL generated when dropping the mp4 -->
+>
+> **Alternative mirror (SharePoint / Drive):** <!-- TODO: link -->
 
-| Requirement | Story | Description | Points | Owner (developer) | Support | Reviewer (PR) | Test owner |
+## 7.2 Flow Covered by the Video vs. Implemented
+
+| # | Screen in the prototype | Shown in the video | Implemented in Sprint 1 |
+|---|---|---|---|
+| P1 | Import session list | <!-- TODO: timestamp --> | Yes — standard Odoo list view with state badge |
+| P2 | File upload | <!-- TODO --> | Yes — form view with binary field and *Analyze* button |
+| P3 | Row preview | <!-- TODO --> | No — Sprint 2 (BUG-04) |
+| P4 | Human-in-the-loop mapping | <!-- TODO --> | Partial — the data (`source`, `confidence`, `sample_values`, `is_conflict`) is persisted and visible in the mappings tab, but not in the designed OWL screen |
+| P5 | Load confirmation | <!-- TODO --> | No — Sprint 3 |
+| P6 | Control Tower | <!-- TODO --> | No — Sprint 3 |
+| P7 | Results and error report | <!-- TODO --> | No — Sprint 3 |
+| P8 | Configuration (administrator) | <!-- TODO --> | Yes — *Settings* with max file size and fuzzy threshold |
+
+## 7.3 Gap Between Prototype and Implementation
+
+> This table is what the client will ask about in the review: the prototype shows more than the code does today.
+
+| Gap | Impact | Planned for |
+|---|---|---|
+| The mapping screen is still Odoo's default form, not the designed dashboard | The value proposition of "not a black box" is stored but not yet visible in the promised form | Sprint 2 (US-08, US-09, US-10, US-11) |
+| No preview before analyzing | The user cannot confirm they uploaded the right file | Sprint 2 (US-03) |
+| No Control Tower | Not required yet: processing is still synchronous | Sprint 3 |
+
+**Prototype validation with the user:** <!-- TODO: date, participants, outcome, evidence link -->
+
+---
+
+# 8. Sprint 2 Planning and Requirement Owners
+
+**Sprint 2 Goal (draft):** <!-- TODO. Suggested: *"The analyst can preview the file, see the AI proposal with its source and confidence, and correct or ignore any column before confirming."* -->
+
+**Sprint 2 window:** <!-- TODO --> → <!-- TODO! --> · **Reference velocity:** 21 points · **Commitment:** <!-- TODO --> points
+
+## 8.1 Requirement Owners for Sprint 2
+
+> This is the table the delivery asks for: **who resolves each upcoming requirement**. Carry-over items go first because they block the rest of the flow.
+
+| Requirement | Story / Item | Description | Points | Owner (developer) | Support | Reviewer (PR) | Test owner |
 |---|---|---|---|---|---|---|---|
+| — | Quality setup | `ruff` config, `.gitignore`, CI pipeline, branch protection | 3 | Samuel Echeverri | Adyuer Ojeda | Victor Infante | Samuel Serpa |
+| FR-03 | US-03 (carry-over) | Row preview: enable the OWL assets and finish the component (BUG-04) | 2 | Sara Vásquez | Tomás Gañán | Adyuer Ojeda | Samuel Serpa |
+| FR-02 | BUG-03 | Header-row detection heuristic for files with a title above the header | 3 | Adyuer Ojeda | Victor Infante | Victor Infante | Samuel Serpa |
+| — | BUG-01, BUG-02 | Fix the failing test and add the `ir.sequence` for session naming | 1 | Victor Infante | — | Adyuer Ojeda | Samuel Serpa |
 | FR-06 | US-06 | LLM agent proposes a field for ambiguous columns using a value sample | 13 | Adyuer Ojeda | Victor Infante | Victor Infante | Samuel Serpa |
-| FR-24 | US-07 | Configure LLM provider, API key and chunk size | 3 | Samuel Echeverri | Adyuer Ojeda | Adyuer Ojeda | Samuel Serpa |
+| FR-24 | US-07 | Configure LLM provider and API key (chunk size arrives in Sprint 3) | 3 | Samuel Echeverri | Adyuer Ojeda | Adyuer Ojeda | Samuel Serpa |
 | FR-10 | US-08 | Original vs. mapped data side by side | 8 | Sara Vásquez | Tomás Gañán | Victor Infante | Samuel Serpa |
 | FR-08 | US-09 | Manually correct a proposed assignment | 5 | Sara Vásquez | Tomás Gañán | Adyuer Ojeda | Samuel Serpa |
 | FR-07 | US-10 | Show confidence score and deciding engine per column | 3 | Tomás Gañán | Sara Vásquez | Victor Infante | Samuel Serpa |
 | FR-09 | US-11 | Mark a column as "ignore" | 2 | Sara Vásquez | — | Adyuer Ojeda | Samuel Serpa |
-| — | — | Test design and execution for Sprint 2 | — | Samuel Serpa | Full team | Samuel Echeverri | — |
-| — | — | Ceremony facilitation, evidence and PO liaison | — | Samuel Echeverri | — | — | — |
-| — | — | Architecture review and component boundaries | — | Victor Infante | — | — | — |
-| | | **Total (development)** | **34** | | | | |
+| — | QA | Test design and execution for Sprint 2 | — | Samuel Serpa | Full team | Samuel Echeverri | — |
+| — | Process | Ceremony facilitation, evidence and PO liaison | — | Samuel Echeverri | — | — | — |
+| — | Architecture | Component boundaries review for the LLM layer | — | Victor Infante | — | — | — |
+| | | **Total** | **43** | | | | |
 
-> Adjust the total against the real capacity before committing; 34 points against a 23-point Sprint 1 velocity is likely too much. Candidate to defer: US-06 split into *prompt + provider integration* and *integration into the cascade*.
+> **43 points against a velocity of 21 does not fit.** Recommended cut for the commitment: quality setup (3) + US-03 (2) + BUG fixes (1+3) + US-06 (13) = 22 points, leaving US-07 to US-11 for Sprint 3, or splitting US-06 into "provider integration" and "integration into the cascade" to bring part of the human-in-the-loop UI forward. Decide this in Sprint 2 Planning and record the decision here.
 
-## 7.2 Story Detail for Sprint 2
+## 8.2 Story Detail for Sprint 2
 
-> Same format as Sprint 0: tasks, acceptance criteria, estimate, assignee. Fill in during Sprint 2 Planning.
+> Same format as Sprint 0: tasks, acceptance criteria, estimate, assignee. Complete during Sprint 2 Planning.
+
+### US-03 — Preview of the first rows (carry-over)
+
+> **As** a data analyst, **I want** to see the first rows of the uploaded file, **so that** I can confirm I uploaded the correct file before processing it.
+
+**Tasks**
+
+- [ ] Uncomment and register `preview_table.xml` / `preview_table.js` in `web.assets_backend` (BUG-04).
+- [ ] Wire the component to the existing `get_preview_rows()` method.
+- [ ] Handle nulls, very long cells and files with fewer than 10 rows.
+- [ ] Show the detected encoding and delimiter next to the table.
+- [ ] Component test.
+
+**Acceptance Criteria**
+
+- **Given** a correctly uploaded file, **when** I open the session, **then** I see a table with the detected headers and the first 10 rows.
+- **Given** a file with fewer than 10 rows, **when** I preview it, **then** I see all available rows without error.
+- **Given** a file that cannot be read, **when** I open the session, **then** I see an explanatory message instead of an empty table.
+
+**Estimate:** 2 points · **Owner:** Sara Vásquez
 
 ### US-06 — LLM agent for ambiguous columns
 
@@ -539,90 +745,93 @@
 
 **Tasks**
 
-- [ ] Define the `llm_providers/` interface (Strategy pattern) with at least one concrete provider.
-- [ ] Build the versioned prompt: column name + N sample values + list of still-available Odoo fields.
-- [ ] Parse the response into `target_field`, `confidence`, `llm_reasoning`.
+- [ ] Create `services/llm_providers/` with the Strategy interface and one concrete provider.
+- [ ] Versioned prompt: column name + N sample values + Odoo fields not yet assigned.
+- [ ] Parse the response into `target_field_id`, `confidence`, `llm_reasoning` (new field on `import.column.mapping`).
+- [ ] Plug level 3 into `PipelineOrchestrator.run_premapping` after the fuzzy stage.
 - [ ] Timeout, retry and degradation to *unresolved* if the provider fails (NFR-04).
-- [ ] Log token consumption per session (NFR-17).
-- [ ] Anonymize / bound the sample sent (NFR-07).
+- [ ] Log token consumption per session (NFR-17) and bound the sample sent (NFR-07).
 
 **Acceptance Criteria**
 
 - **Given** a column not resolved by hash or fuzzy, **when** the pre-mapping runs, **then** the agent proposes a field with `source = 'llm'`, a confidence score and a justification.
-- **Given** the LLM provider is unavailable, **when** the pre-mapping runs, **then** the session completes with levels 1–2 and the column stays *unresolved*, without raising an error.
-- **Given** an already-assigned field, **when** the agent is queried, **then** that field is not offered as a candidate.
+- **Given** the LLM provider is unavailable, **when** the pre-mapping runs, **then** the session still reaches state `mapped` with levels 1–2 and the column stays unresolved, without raising an error.
+- **Given** a field already assigned by hash or fuzzy, **when** the agent is queried, **then** that field is not offered as a candidate.
 
 **Estimate:** 13 points · **Owner:** Adyuer Ojeda
 
 <!-- TODO: replicate for US-07 … US-11 -->
 
-## 7.3 Requirement Owners Beyond Sprint 2 (indicative)
+## 8.3 Requirement Owners Beyond Sprint 2 (indicative)
 
 | Sprint | Requirements | Main owner |
 |---|---|---|
-| Sprint 3 | FR-11, FR-12, FR-14, FR-15, FR-16, FR-18, FR-20 (cleansing, queues, Control Tower) | Adyuer Ojeda (backend/queues) · Sara Vásquez (Control Tower UI) |
-| Sprint 4 | FR-13, FR-17, FR-19, FR-21, FR-22, FR-23, FR-26 (policies, templates, audit, dry run) | Victor Infante · Samuel Echeverri |
+| Sprint 3 | FR-11, FR-12, FR-14, FR-15, FR-16, FR-18, FR-20 — cleansing, chunking, queues, Control Tower, error isolation | Adyuer Ojeda (backend/queues) · Sara Vásquez (Control Tower UI) |
+| Sprint 4 | FR-13, FR-17, FR-19, FR-21, FR-22, FR-23, FR-26 — duplicate policy, pause/cancel, retries, templates, audit, dry run | Victor Infante · Samuel Echeverri |
 
 ---
 
-# 8. Sprint Review and Retrospective
+# 9. Sprint Review and Retrospective
 
-## 8.1 Sprint Review (with the client)
+## 9.1 Sprint Review (with the client)
 
 | Item | Content |
 |---|---|
 | Date | <!-- TODO --> |
 | Attendees | <!-- TODO --> |
 | Meeting link | <!-- TODO: paste meeting link --> |
-| Sprint goal presented | <!-- TODO: met / partially met --> |
-| Demonstrated | <!-- TODO --> |
-| Pending / debt shown | <!-- TODO --> |
+| Sprint goal presented | Met in its core: upload, detection and cascading pre-mapping levels 1–2 |
+| Demonstrated | US-28, US-01, US-02, US-04, US-05 (21 of 23 points) |
+| Pending / debt shown | US-03 (preview) and the header-row heuristic; no CI yet |
 | PO feedback | <!-- TODO --> |
 | PO acceptance | <!-- TODO: Yes / Yes with observations / No --> |
 | Acceptance evidence (signature, email) | <!-- TODO: link --> |
 
-## 8.2 Sprint 1 Retrospective
+## 9.2 Sprint 1 Retrospective
 
 **Meeting link:** <!-- TODO: paste meeting link -->
 
 | Team member | Role | What went well | What to improve | Actions for Sprint 2 |
 |---|---|---|---|---|
 | Samuel Echeverri | Scrum Master | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
-| Victor Infante | Architect | | | |
-| Samuel Serpa | QA / Testing | | | |
-| Adyuer Ojeda | Backend | | | |
-| Sara Vásquez | Frontend | | | |
-| Tomás Gañán | UX / UI | | | |
+| Victor Infante | Architect | The mapping cascade was delivered with the Strategy separation planned in Sprint 0: `services/` is testable without the ORM | <!-- TODO --> | <!-- TODO --> |
+| Samuel Serpa | QA / Testing | <!-- TODO --> | Only 2 automated tests, and one of them fails; no CI to catch it | <!-- TODO --> |
+| Adyuer Ojeda | Backend | Ingestion and both mapping levels working end to end in a single sprint | Header-row detection simplified; work landed as one direct commit | <!-- TODO --> |
+| Sara Vásquez | Frontend | <!-- TODO --> | The preview component was written but never enabled in the manifest | Enable the assets first thing in Sprint 2 |
+| Tomás Gañán | UX / UI | Interactive Figma prototype and flow recording available | <!-- TODO --> | <!-- TODO --> |
 
 **Agreed team actions:**
 
 | # | Action | Owner | Due |
 |---|---|---|---|
-| 1 | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
-| 2 | | | |
+| 1 | Work through pull requests with at least one review, per the DoD | Full team | Start of Sprint 2 |
+| 2 | Set up the CI pipeline and `ruff` before writing new features | Samuel Echeverri | <!-- TODO --> |
+| 3 | Fix the git identity of every member so contributions are attributed | Full team | <!-- TODO --> |
+| 4 | Add `.gitignore` and remove committed `__pycache__` files | Adyuer Ojeda | <!-- TODO --> |
+| 5 | <!-- TODO --> | | |
 
 ---
 
-# 9. Presentation
+# 10. Presentation
 
 **Slides:** <!-- TODO: link --> · **Review recording (client):** <!-- TODO: paste meeting link --> · **Professor session:** <!-- TODO: paste meeting link -->
 
-## 9.1 For the Client — Sprint Review (pitch)
+## 10.1 For the Client — Sprint Review (pitch)
 
-1. Sprint 1 goal and whether it was met.
-2. Live demo: upload → detection → preview → deterministic and fuzzy pre-mapping.
-3. Progress against the roadmap.
-4. Debt and pending items, with the sprint they move to.
-5. What comes in Sprint 2 and what we need from the PO (real files, LLM budget, decisions).
+1. Sprint 1 goal and result: 21 of 23 points, the pre-mapping cascade is alive.
+2. Live demo: upload a CSV → *Analyze* → encoding/delimiter detected → columns mapped with source and confidence, conflicts flagged.
+3. Prototype flow video, showing where the product is going.
+4. Debt and pending items: preview, header heuristic, CI.
+5. What comes in Sprint 2 and what we need from the PO: the 3 real anonymized files (agreement A2) and a decision on the LLM provider and budget.
 
-## 9.2 For the Professor
+## 10.2 For the Professor
 
 | Area | Content | Presenter | Time |
 |---|---|---|---|
-| Code development | Demo of the Sprint 1 MVP functionality | <!-- TODO --> | <!-- TODO --> |
+| Code development | Demo of the MVP: `smart_data_importer` installed, session created, `Analyze`, resulting mappings with `source`/`confidence`/`is_conflict` | <!-- TODO --> | <!-- TODO --> |
 | Business case | Executive summary: business, market, product and value proposition | <!-- TODO --> | <!-- TODO --> |
-| Functional testing | How cases were designed, which case per story, how many bugs were reported | Samuel Serpa | <!-- TODO --> |
-| Software quality | Technical demo: linter run, CI pipeline, blocked PR, branching strategy | <!-- TODO --> | <!-- TODO --> |
+| Functional testing | How cases were derived from acceptance criteria, 15 applicable cases across 5 stories, bugs reported and their traceability | Samuel Serpa | <!-- TODO --> |
+| Software quality | Naming standard, `pylint-odoo` configuration, and the plan for `ruff` + CI + branch protection | <!-- TODO --> | <!-- TODO --> |
 
 > **Reminder:** attendance at the presentation is mandatory for every member. An absent member scores 0.0 for the whole sprint.
 
