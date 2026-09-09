@@ -651,13 +651,11 @@ smart_data_importer/
 
 The video below walks through the complete import flow as designed in the prototype: upload, header detection, column mapping with source and confidence, validation and confirmation.
 
-> **File:** `odoo-importer-figma-flow.mp4`
->
-> **How to embed it in the wiki:** GitHub wikis and issues accept videos by drag & drop — open the wiki page in edit mode, drop the `.mp4` into the editor, and GitHub replaces it with a playable `https://github.com/user-attachments/assets/...` link. Paste that generated URL below so the video plays inline instead of downloading.
->
-> **Embedded video:** <!-- TODO: paste the https://github.com/user-attachments/assets/... URL generated when dropping the mp4 -->
->
-> **Alternative mirror (SharePoint / Drive):** <!-- TODO: link -->
+
+
+https://github.com/user-attachments/assets/599b788e-37bf-4059-9f33-f565fa2c0986
+
+
 
 ## 7.2 Flow Covered by the Video vs. Implemented
 
