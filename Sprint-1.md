@@ -831,15 +831,12 @@ https://github.com/user-attachments/assets/599b788e-37bf-4059-9f33-f565fa2c0986
 
 ## Appendix — Meeting Links Registry
 
-> Single place to collect every recording/minute link. Copy each one into its section above as well.
 
 | # | Meeting | Type | Date | Participants | Link |
 |---|---|---|---|---|---|
-| M-01 | <!-- TODO --> | <!-- Planning / Weekly / Daily / Refinement / Review / Retro / Technical --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO: paste link --> |
-| M-02 | | | | | |
-| M-03 | | | | | |
+| M-01 | Virtual | Weekly | 19/08/2026 | All team |[Link](https://eafit-my.sharepoint.com/:v:/g/personal/shecheverc_eafit_edu_co/IQCxLdIigZKyQJP-YSmeNIaqAd0-T9CMpN_14w9G_lXovzI)|
+| M-02 | Virtual | Weekly | 26/08/2026|  Sara Vazquez, Samuel Echeverri, Adyuer Ojeda|[Link](https://eafit-my.sharepoint.com/:v:/g/personal/ajojedab_eafit_edu_co/IQDazyfqH_UpS4oNIBjNSXDoAUY8HUKTdDHMktrLEqhWHCs)|
+| M-03 | |Weekly| | | |
 | M-04 | | | | | |
 | M-05 | | | | | |
-| M-06 | | | | | |
-| M-07 | | | | | |
-| M-08 | | | | | |
+
