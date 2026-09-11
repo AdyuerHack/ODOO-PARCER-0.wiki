@@ -385,14 +385,14 @@ Against Odoo's native importer, which forces you to map every column by hand and
 |---|---|
 | Related story | US-01 |
 | Acceptance criterion | Given I upload an unsupported extension, when I save, then a clear error is shown and no session is created |
-| Preconditions | Same as CP-01; file `manual.pdf` available |
-| Steps | 1. New session · 2. Attach `manual.pdf` · 3. Save |
+| Preconditions | Same as CP-01; files: `Test_Wrong_Format.txt` `Test_Wrong_Format.pdf`|
+| Steps | 1. New session · 2. Attach `Test_Wrong_Format.txt` · 3. Analyse |
 | Expected result | `ValidationError`: "Only CSV and Excel files (.csv, .xls, .xlsx) are supported."; no `import.session` created |
-| Actual result | <!-- TODO --> |
-| Status | <!-- TODO --> |
-| Executed by / date | <!-- TODO --> |
-| Evidence | <!-- TODO --> |
-| Bug | <!-- TODO --> |
+| Actual result | Oops! something went wrong... if you really are stuck, share the report with your friendly support service |
+| Status | Failed |
+| Executed by / date | Samuel Serpa / 11/09/2026 |
+| Evidence | <img alt="image" src="https://github.com/user-attachments/assets/6f81d101-3055-4ccb-b550-b469ae6606db" /> |
+| Bug | #101 Does not check types |
 
 ### CP-03 — Reject an oversized file
 
