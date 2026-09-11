@@ -369,15 +369,15 @@ Against Odoo's native importer, which forces you to map every column by hand and
 |---|---|
 | Related story | US-01 |
 | Acceptance criterion | Given I am authenticated with import permissions, when I select an `.xlsx` file, then an `import.session` is created in `draft` and the file name is shown |
-| Preconditions | User in group *Smart Importer / User*; module installed; file `clientes_demo.xlsx` available |
-| Steps | 1. Log into Odoo · 2. *Smart Importer → Sessions → New* · 3. Attach `clientes_demo.xlsx` · 4. Save |
-| Test data | `clientes_demo.xlsx` |
+| Preconditions | User in group *Smart Importer / User*; module installed; file `Example_data.xlsx` available |
+| Steps | 1. Log into Odoo · 2. *Smart Importer → Sessions → New* · 3. Attach `Example_data.xlsx` · 4. Save |
+| Test data | `Example_data.xlsx` |
 | Expected result | Session created in state `draft`; file name visible; *Analyze* button enabled; no error dialog |
-| Actual result | <!-- TODO --> |
-| Status | <!-- Passed / Failed / Blocked --> |
-| Executed by / date | <!-- TODO --> |
-| Evidence | <!-- TODO: screenshot / recording link --> |
-| Bug | <!-- TODO --> |
+| Actual result | The session was created in draft with the file name visible and no error dialogs |
+| Status | Passed |
+| Executed by / date | Samuel Serpa -- 11/09/2026 |
+| Evidence | <img alt="image" src="https://github.com/user-attachments/assets/5297d469-7c8e-4e5e-81aa-669f906820c4" />|
+| Bug | - |
 
 ### CP-02 — Reject an unsupported extension
 
@@ -390,7 +390,7 @@ Against Odoo's native importer, which forces you to map every column by hand and
 | Expected result | `ValidationError`: "Only CSV and Excel files (.csv, .xls, .xlsx) are supported."; no `import.session` created |
 | Actual result | Oops! something went wrong... if you really are stuck, share the report with your friendly support service |
 | Status | Failed |
-| Executed by / date | Samuel Serpa / 11/09/2026 |
+| Executed by / date | Samuel Serpa -- 11/09/2026 |
 | Evidence | <img alt="image" src="https://github.com/user-attachments/assets/6f81d101-3055-4ccb-b550-b469ae6606db" /> |
 | Bug | #101 Does not check types |
 
