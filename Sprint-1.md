@@ -389,7 +389,7 @@ Against Odoo's native importer, which forces you to map every column by hand and
 | Steps | 1. New session · 2. Attach `Test_Wrong_Format.txt` · 3. Analyse |
 | Expected result | `ValidationError`: "Only CSV and Excel files (.csv, .xls, .xlsx) are supported."; no `import.session` created |
 | Actual result | Oops! something went wrong... if you really are stuck, share the report with your friendly support service |
-| Status | Failed |
+| Status | Failed -> Passed |
 | Executed by / date | Samuel Serpa -- 11/09/2026 |
 | Evidence | <img alt="image" src="https://github.com/user-attachments/assets/6f81d101-3055-4ccb-b550-b469ae6606db" /> |
 | Bug | #101 Does not check types |
@@ -400,14 +400,14 @@ Against Odoo's native importer, which forces you to map every column by hand and
 |---|---|
 | Related story | US-01 |
 | Acceptance criterion | Given a file above the configured maximum, when I save, then the system rejects it indicating the limit |
-| Preconditions | `smart_data_importer.max_file_size_mb` set to a low value (e.g. 1) in *Settings*; file above that size |
-| Steps | 1. Lower the limit in *Settings* · 2. Create a session with a file above the limit · 3. Save |
+| Preconditions | - |
+| Steps | 1. Create a session with a file above 67MB · 2. Save |
 | Expected result | Error stating the maximum in MB; no session created |
-| Actual result | <!-- TODO --> |
-| Status | <!-- TODO --> |
-| Executed by / date | <!-- TODO --> |
-| Evidence | <!-- TODO --> |
-| Bug | <!-- TODO --> |
+| Actual result | notification about the maximum file size|
+| Status | Passed |
+| Executed by / date | Samuel Serpa -- 11/09/2026|
+| Evidence | <img alt="image" src="https://github.com/user-attachments/assets/fc58994b-bdf9-49ba-8cdb-79acc54c2988" />|
+| Bug | - |
 
 ### CP-09 — Deterministic mapping of `NIT`
 
