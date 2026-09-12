@@ -340,18 +340,18 @@ Against Odoo's native importer, which forces you to map every column by hand and
 
 | Story | Acceptance Criterion | Test Case | Result | Bug |
 |---|---|---|---|---|
-| US-01 | AC1: valid `.xlsx` creates session in `draft` | CP-01 | <!-- TODO --> | |
-| US-01 | AC2: unsupported extension is rejected | CP-02 | <!-- TODO --> | |
-| US-01 | AC3: oversized file is rejected indicating the limit | CP-03 | <!-- TODO --> | |
+| US-01 | AC1: valid `.xlsx` creates session in `draft` | CP-01 | passed | - |
+| US-01 | AC2: unsupported extension is rejected | CP-02 | passed | - |
+| US-01 | AC3: oversized file is rejected indicating the limit | CP-03 | passed | - |
 | US-02 | AC1: `latin-1` CSV with `;` reads without corrupt characters | CP-04 | <!-- TODO --> | |
-| US-02 | AC2: header on row 3 is detected | CP-05 | **Expected to fail** | BUG-03 |
+| US-02 | AC2: header on row 3 is detected | CP-05 |  | BUG-03 |
 | US-02 | AC3: empty file reports the issue without unhandled exception | CP-06 | <!-- TODO --> | |
-| US-04 | AC1: `NIT` → `vat`, confidence 1.0, source `hash` | CP-09 | <!-- TODO --> | |
+| US-04 | AC1: `NIT` → `vat`, confidence 1.0, source `hash` | CP-09 | passed | - |
 | US-04 | AC2: `Correo electrónico` → `email` | CP-10 | <!-- TODO --> | |
 | US-04 | AC3: two columns to the same field flags a conflict | CP-11 | <!-- TODO --> | |
 | US-05 | AC1: `direcion` → `street`, source `fuzzy`, visible score | CP-12 | <!-- TODO --> | |
 | US-05 | AC2: below threshold stays *unresolved* | CP-13 | <!-- TODO --> | |
-| US-05 | AC3: changing the threshold changes the result | CP-14 | <!-- TODO --> | |
+| US-05 | AC3: changing the threshold changes the result | CP-14 | broken | - |
 | US-28 | AC1: user without groups sees no menu and is blocked by URL | CP-15 | <!-- TODO --> | |
 | US-28 | AC2: *User* group sees only its own sessions | CP-16 | <!-- TODO --> | |
 | US-28 | AC3: *Administrator* group sees all and reaches configuration | CP-17 | <!-- TODO --> | |
