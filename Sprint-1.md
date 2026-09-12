@@ -433,24 +433,24 @@ Against Odoo's native importer, which forces you to map every column by hand and
 | Preconditions | Administrator in *Smart Importer / Administrator*; a header that scores between two thresholds (e.g. `direcion`) |
 | Steps | 1. *Settings → Fuzzy Threshold = 95* · 2. Analyze the file · 3. Set the threshold back to 85 · 4. Re-run *Analyze* |
 | Expected result | With 95 the column stays unresolved; with 85 it is proposed as `street` with source *Fuzzy* |
-| Actual result | <!-- TODO --> |
-| Status | <!-- TODO --> |
-| Executed by / date | <!-- TODO --> |
-| Evidence | <!-- TODO --> |
-| Bug | <!-- TODO --> |
+| Actual result | Threshold not configurable |
+| Status | Bloked |
+| Executed by / date | Samuel Serpa -- 11/09/2026 |
+| Evidence | - |
+| Bug | - |
 
 <!-- TODO: replicate the block above for CP-04, CP-05, CP-06, CP-10, CP-11, CP-12, CP-13, CP-15, CP-16, CP-17 -->
 
 ## 4.4 Execution Summary
 
 | Story | Cases designed | Executed | Passed | Failed | Blocked | Bugs opened |
-|---|---|---|---|---|---|---|
-| US-01 | 3 | <!-- TODO --> | | | | |
-| US-02 | 3 | | | | | |
-| US-04 | 3 | | | | | |
-| US-05 | 3 | | | | | |
-| US-28 | 3 | | | | | |
-| **Total** | **15** | | | | | |
+|---    |---             |---       |---     |---     |---      |---          |
+| US-01 | 3              | 1        |1       |        |         |-            |
+| US-02 | 3              | 1        |        |1       |         |1            |
+| US-04 | 3              | 1        |1       |        |         |-            |
+| US-05 | 3              | 1        |        |        |1        |-            |
+| US-28 | 3              | 0        |        |        |         |             |
+| **Total** | **15**     |          |        |        |         |             |
 
 **Execution evidence:** <!-- TODO: link to test run, screenshots or recording -->
 
@@ -460,11 +460,11 @@ Against Odoo's native importer, which forces you to map every column by hand and
 
 | Bug ID | Test case | Story | Description | Severity | Priority | Status | Assignee | Link |
 |---|---|---|---|---|---|---|---|---|
-| BUG-01 | Automated test | US-04 | `tests/test_import_session.py` asserts `nit_map.target_field_name`, but `import.column.mapping` only defines `target_field_id`. The automated test fails with `AttributeError`. Either add a related field `target_field_name` or change the assertion. | Major | High | Open | <!-- TODO --> | <!-- TODO: issue link --> |
-| BUG-02 | CP-01 | US-01 | `create()` calls `ir.sequence.next_by_code('import.session')` but no `ir.sequence` record is defined in `data/`. Every session is named "New" instead of a sequential code. | Minor | Medium | Open | <!-- TODO --> | <!-- TODO --> |
-| BUG-03 | CP-05 | US-02 | The header row is always assumed to be row 0, for both CSV and Excel. A file with a title in the first two rows is read with wrong headers. Third acceptance criterion of US-02 not met. | Major | High | Open | <!-- TODO --> | <!-- TODO --> |
-| BUG-04 | CP-07 / CP-08 | US-03 | The OWL assets `preview_table.js` / `preview_table.xml` are commented out in `__manifest__.py`, so the preview component never loads. Cause of the deferral in CH-01. | Major | Medium | Open | Sara Vásquez | <!-- TODO --> |
-| BUG-05 | <!-- TODO --> | | | | | | | |
+| BUG-01 | Manual test | US-02 | Uploader does not type check, when uploading a new File the module does not type check it, this gives an unexpected error | Major | High | Closed | Sara | https://github.com/AdyuerHack/ODOO-PARCER-0/issues/29 |
+| BUG-02 |<!-- TODO --> | | | | | | | |
+| BUG-03 |<!-- TODO --> | | | | | | | |
+| BUG-04 |<!-- TODO --> | | | | | | | |
+| BUG-05 |<!-- TODO --> | | | | | | | |
 
 **HU ↔ CP ↔ Bug logical connection:** every test case derives from one acceptance criterion of one story, and every bug references the case that revealed it. No test exists that is not traceable to a requirement.
 
@@ -472,7 +472,7 @@ Against Odoo's native importer, which forces you to map every column by hand and
 
 # 5. Software Quality
 
-> **Current state, stated honestly:** the repository has no linter configuration, no CI pipeline, no `.gitignore` and a single branch. This section documents both the standard the team adopts and the gap that must be closed. Closing it before the presentation is the cheapest way to recover points in this deliverable.
+> **Current state:** the repository has no auto linter configuration, no CI pipeline, but it has multiple branches as: main, Pruebas_01, llm and DEV-BASE. This section documents both the standard the team adopts and the gap that must be closed. 
 
 ## 5.1 Naming Standards
 
@@ -520,7 +520,7 @@ Against Odoo's native importer, which forces you to map every column by hand and
 
 ## 5.3 Branching Strategy
 
-**Current state:** the repository has a single branch, `main`, and all Sprint 1 work landed in one direct commit (`94e9323`). There are no pull requests and therefore no peer review, which breaks points 1 and 3 of the Definition of Done agreed in Sprint 0.
+**Current state:** the repository has multiple branches as: main, Pruebas_01, llm and DEV-BASE, there are no pull requests and therefore no peer review.
 
 **Chosen strategy:** <!-- TODO: GitHub Flow is the natural fit for this team size and cadence -->
 
