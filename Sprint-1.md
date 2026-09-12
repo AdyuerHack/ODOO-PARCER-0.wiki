@@ -445,8 +445,8 @@ Against Odoo's native importer, which forces you to map every column by hand and
 
 | Story | Cases designed | Executed | Passed | Failed | Blocked | Bugs opened |
 |---    |---             |---       |---     |---     |---      |---          |
-| US-01 | 3              | 1        |1       |        |         |-            |
-| US-02 | 3              | 1        |        |1       |         |1            |
+| US-01 | 3              | 3        |2       |1       |         |1            |
+| US-02 | 3              |          |        |1       |         |1            |
 | US-04 | 3              | 1        |1       |        |         |-            |
 | US-05 | 3              | 1        |        |        |1        |-            |
 | US-28 | 3              | 0        |        |        |         |             |
