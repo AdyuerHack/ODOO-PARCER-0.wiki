@@ -416,13 +416,13 @@ Against Odoo's native importer, which forces you to map every column by hand and
 | Related story | US-04 |
 | Acceptance criterion | Given a column named `NIT`, when I run the pre-mapping, then it maps to `vat` with confidence 1.0 and source `hash` |
 | Preconditions | Seed data `mapping_registry_data.xml` loaded (23 synonyms) |
-| Steps | 1. Upload a CSV with the header `NIT` · 2. Press *Analyze* · 3. Open the *Column Mappings* tab |
-| Expected result | Line `NIT` → field `vat`, confidence 1.00, source *Hash*; session state changes to `mapped` |
-| Actual result | <!-- TODO --> |
-| Status | <!-- TODO --> |
-| Executed by / date | <!-- TODO --> |
-| Evidence | <!-- TODO --> |
-| Bug | <!-- TODO --> |
+| Steps | 1. Upload "NIT_Data.csv" with the header `NIT` · 2. Press *Analyze* · 3. Open the *Column Mappings* tab |
+| Expected result | Line `NIT` → field `vat`, confidence 100%, source *Hash*; session state changes to `mapped` |
+| Actual result | Confidence of 100% |
+| Status | Passed |
+| Executed by / date | Samuel Serpa |
+| Evidence | <img width="1361" height="645" alt="image" src="https://github.com/user-attachments/assets/54bd522e-96be-45b3-9f97-8e17bcc8d083" /> |
+| Bug | - |
 
 ### CP-14 — Fuzzy threshold is configurable
 
