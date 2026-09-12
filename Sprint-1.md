@@ -420,8 +420,8 @@ Against Odoo's native importer, which forces you to map every column by hand and
 | Expected result | Line `NIT` → field `vat`, confidence 100%, source *Hash*; session state changes to `mapped` |
 | Actual result | Confidence of 100% |
 | Status | Passed |
-| Executed by / date | Samuel Serpa |
-| Evidence | <img width="1361" height="645" alt="image" src="https://github.com/user-attachments/assets/54bd522e-96be-45b3-9f97-8e17bcc8d083" /> |
+| Executed by / date | Samuel Serpa -- 11/09/2026 |
+| Evidence | <img alt="image" src="https://github.com/user-attachments/assets/54bd522e-96be-45b3-9f97-8e17bcc8d083" /> |
 | Bug | - |
 
 ### CP-14 — Fuzzy threshold is configurable
