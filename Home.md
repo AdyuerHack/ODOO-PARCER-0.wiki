@@ -23,6 +23,17 @@ The three consecuences of the problem
 | Record rejection rate by the native importer | <!-- TODO: medir --> |
 | Duplicates generated due to lack of standardization | <!-- TODO: medir --> |
 
+## IMPORTANT!!!!!
+
+Due to Odoo's characteristics, the repository must be migrated to a new version every month. The repository is currently on **Version 3 (V.3)**.
+
+### Repository History
+
+- [Repo 1](https://github.com/AdyuerHack/ODOO-PARCER-0)
+- [Repo 2](https://github.com/AdyuerHack/ODOO-PARCERO-V1)
+- [Repo 3](https://github.com/AdyuerHack/ODOO-PARSER-0-V3)
+
+--- 
 
 ### Proposed Software Solution
 
