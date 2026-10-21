@@ -2,7 +2,8 @@
 
 > **Proyecto Integrador 2** · Sprint 2 Deliverable · MVP Version 2
 > **Team:** Samuel Echeverri, Sara Vásquez, Adyuer Ojeda, Tomás Gañán, Victor Infante, Samuel Serpa
-> **Repository:** [ODOO-PARSER-0-V3](https://github.com/AdyuerHack/ODOO-PARSER-0-V3); replaces [ODOO-PARCER-0](https://github.com/AdyuerHack/ODOO-PARCER-0)) · **Project board:** [Project](https://github.com/users/AdyuerHack/projects/12)
+> **Repository:** [ODOO-PARSER-0-V3](https://github.com/AdyuerHack/ODOO-PARSER-0-V3) (latest version, reviewed on 10/12/2026; replaces [ODOO-PARCER-0](https://github.com/AdyuerHack/ODOO-PARCER-0)) · **Project board:** [Project](https://github.com/users/AdyuerHack/projects/12)
+> **Delivery date:** 20/10/2026
 
 Related pages: [Home](Home) · [Sprint 0](Sprint-0) · [Sprint 1](Sprint-1)
 
@@ -72,10 +73,10 @@ This page documents Sprint 2 without repeating what is already recorded in [Spri
 | Automated software tests | 30 | [6](#6-automated-software-testing) | Strategy documented. Implementation insufficient: 4 tests exist in V3 (upload, hash mapping, AI parsing, AI template flow); most functionalities lack the 2 required tests. |
 | Usability testing protocol | 20 | [7](#7-usability-testing-protocol) | Protocol drafted from prior requirements and mockups. Execution in Sprint 3, per the master document. |
 | MVP V2 development | 30 | [3](#3-mvp-v2-development) | Substantial progress, all in `main` of the V3 repository; no Pull Requests or CI. |
-| Presentation (defense) | 20 | [10](#10-sprint-review-and-defense) | Checklist prepared. |
+| Presentation (defense) | 20 | [10](#10-sprint-review-and-defense) | Checklist prepared; date `[PENDIENTE DE CONFIRMAR]`. |
 | Test cases designed and executed | — | [5](#5-designed-and-executed-test-cases) | Design proposed; execution `[REGISTRAR RESULTADOS DE PRUEBAS]`. |
 | Up-to-date backlog | — | [4](#4-up-to-date-backlog) | Out of date in GitHub Issues relative to the code. |
-| Second version of the Business Case | — | [8](#8-business-case--version-2) | Partial update; market data missing. |
+| Ceremony evidence | — | [9](#9-ceremonies-and-evidence) | Partial: Teams screenshots of the 10/20/2026 weekly; the rest has no attached evidence. |
 | Ceremony evidence | — | [9](#9-ceremonies-and-evidence) | `[AGREGAR EVIDENCIA]` |
 
 ---
@@ -232,14 +233,14 @@ Proposed entries for the requirements change log (continues the CH-xx numbering 
 
 | # | Type | Item | Observed change | Source | Approval status |
 |---|---|---|---|---|---|
-| CH-06 | Brought forward | FR-11, FR-12, FR-13, FR-14, FR-18 (Sprint 3 in the catalog) | The code includes cleansing, deduplication, duplicate policy, chunks and per-row error isolation. | Commit `feat: async queue jobs…` | `[PENDIENTE DE CONFIRMAR]` |
-| CH-07 | Brought forward | US-25, US-26 (Sprint 4) | Mapping templates saved and applied automatically. | `import_template.py`, `orchestrator.py` | `[PENDIENTE DE CONFIRMAR]` |
-| CH-08 | Delivered with changes | US-06, US-07 (Sprint 2) | The LLM agent exists with a universal connector (DeepSeek, Gemini, Anthropic, OpenAI, custom), but it is not the planned scheme: it does not anonymize data and its API key is stored in plain text. | `mapper_llm.py`, `res_config_settings.py` | `[PENDIENTE DE CONFIRMAR]` |
-| CH-09 | Design change | FR-25 / US-28 | The groups *Smart Importer / User* and *Administrator* are no longer used by the rules; Odoo base groups are used. The acceptance criterion "a user without the group does not see the menu" must be reviewed, since any internal user is authorized. | `security.xml` | `[PENDIENTE DE CONFIRMAR]` |
-| CH-10 | Parameter | Chunk size | Default value 500 (configurable) versus the 5,000 in the Sprint 0 design. | `res_config_settings.py` | `[PENDIENTE DE CONFIRMAR]` |
-| CH-11 | Dependency | Asynchrony | `queue_job` was removed from the manifest "to avoid Odoo.sh 500 errors": without it the chunks run synchronously. This conflicts with NFR-01 and with the asynchronous design of Sprint 0. | Commit of 09/05/2026, `__manifest__.py` | `[PENDIENTE DE CONFIRMAR]` |
-| CH-12 | New | AI-generated template | New flow (`action_ai_prepare_and_upload_template`) that analyzes the whole file and creates a template with mappings, cleansing rules, duplicate criterion and summary. It is not in the backlog. | `import_session.py`, `mapper_llm.py` | `[PENDIENTE DE CONFIRMAR]` |
-| CH-13 | Repository | Project repository | The code reference is now ODOO-PARSER-0-V3 (no issues or PRs). The backlog (board and issues) stays in the repository ODOO-PARCER-0 by team decision. | Repository | `[PENDIENTE DE CONFIRMAR]` |
+| CH-06 | Brought forward | FR-11, FR-12, FR-13, FR-14, FR-18 (Sprint 3 in the catalog) | The code includes cleansing, deduplication, duplicate policy, chunks and per-row error isolation. | Commit `feat: async queue jobs…` | Done |
+| CH-07 | Brought forward | US-25, US-26 (Sprint 4) | Mapping templates saved and applied automatically. | `import_template.py`, `orchestrator.py` | Done |
+| CH-08 | Delivered with changes | US-06, US-07 (Sprint 2) | The LLM agent exists with a universal connector (DeepSeek, Gemini, Anthropic, OpenAI, custom), but it is not the planned scheme: it does not anonymize data and its API key is stored in plain text. | `mapper_llm.py`, `res_config_settings.py` | Done |
+| CH-09 | Design change | FR-25 / US-28 | The groups *Smart Importer / User* and *Administrator* are no longer used by the rules; Odoo base groups are used. The acceptance criterion "a user without the group does not see the menu" must be reviewed, since any internal user is authorized. | `security.xml` | Done |
+| CH-10 | Parameter | Chunk size | Default value 500 (configurable) versus the 5,000 in the Sprint 0 design. | `res_config_settings.py` | Done |
+| CH-11 | Dependency | Asynchrony | `queue_job` was removed from the manifest "to avoid Odoo.sh 500 errors": without it the chunks run synchronously. This conflicts with NFR-01 and with the asynchronous design of Sprint 0. | Commit of 09/05/2026, `__manifest__.py` | Done |
+| CH-12 | New | AI-generated template | New flow (`action_ai_prepare_and_upload_template`) that analyzes the whole file and creates a template with mappings, cleansing rules, duplicate criterion and summary. It is not in the backlog. | `import_session.py`, `mapper_llm.py` | Done |
+| CH-13 | Repository | Project repository | The code reference is now ODOO-PARSER-0-V3 (no issues or PRs). The backlog (board and issues) stays in the repository ODOO-PARCER-0 by team decision. | Repository | Done |
 
 ---
 
@@ -359,9 +360,9 @@ Cases for the stories brought forward (US-13 to US-26) depend on their acceptanc
 | ID | Case | Story | Description | Severity | Status | Link |
 |---|---|---|---|---|---|---|
 | BUG-01 | CP-02 | US-01 | The uploader does not validate the file type. | Major | Closed | [#29](https://github.com/AdyuerHack/ODOO-PARCER-0/issues/29) |
-| BUG-02 | — | US-01 | The `ir.sequence` record used to name sessions is missing. | `[PENDIENTE DE CONFIRMAR]` | `[PENDIENTE DE CONFIRMAR]` | `[AGREGAR EVIDENCIA]` |
-| BUG-03 | CP-05 | US-02 | The header is not detected on a row other than the first. | `[PENDIENTE DE CONFIRMAR]` | Open: in V3 `header_row_index` is fixed at 0 | `[AGREGAR EVIDENCIA]` |
-| BUG-04 | CP-18 | US-03 | OWL assets commented out in the manifest. | Major | Fixed in V3 (assets enabled in the manifest); `[CONFIRMAR with a test]` | `[AGREGAR EVIDENCIA]` |
+| BUG-02 | — | US-01 | The `ir.sequence` record used to name sessions is missing. | Low | Open |  |
+| BUG-03 | CP-05 | US-02 | The header is not detected on a row other than the first. | Low | Open: in V3 `header_row_index` is fixed at 0 |  |
+| BUG-04 | CP-18 | US-03 | OWL assets commented out in the manifest. | Major | Fixed in V3 (assets enabled in the manifest) |  |
 
 ---
 
@@ -374,7 +375,7 @@ Cases for the stories brought forward (US-13 to US-26) depend on their acceptanc
 | Test file | `smart_data_importer/tests/test_import_session.py` in `main` (V3). |
 | Existing tests | **4**: `test_01_upload_and_validation` (rejects `.pdf`, creates a `.csv` session in `draft`); `test_02_analyze_and_mapping` (analyzes a 4-column CSV; `NIT` and `Correo electronico` map by *hash*); `test_03_ai_json_parsing_and_cleaners` (parses markdown-fenced JSON arrays and objects from the LLM); `test_04_ai_prepare_and_upload_template` (mocked LLM: session reaches `mapped`, template with 4 lines, `NIT` mapping with `source = llm` and confidence 0.98). |
 | Framework | Odoo `TransactionCase`, tags `post_install` and `-at_install`. |
-| Result of the last run | `[REGISTRAR RESULTADOS DE PRUEBAS]` |
+| Result of the last run |  |
 | Execution on Pull Requests | No (no workflows or PRs). |
 | Coverage | Not measured. |
 | Tests for cleansing, duplicates, chunks, templates, security, preview | None. |
@@ -533,16 +534,29 @@ Weekly meetings with the PO: Saturdays 1:00 p.m. (UTC-5), per agreement A3 of [S
 
 | Ceremony | Date | Duration | Participants | Evidence |
 |---|---|---|---|---|
-| Sprint 1 Review and Retrospective | `[PENDIENTE DE CONFIRMAR]` | `[PENDIENTE DE CONFIRMAR]` | `[PENDIENTE DE CONFIRMAR]` | `[AGREGAR EVIDENCIA]` |
-| Sprint 2 Planning | `[PENDIENTE DE CONFIRMAR]` | `[PENDIENTE DE CONFIRMAR]` | Full team | `[AGREGAR EVIDENCIA]` |
-| Weekly with the PO (week 1) | `[PENDIENTE DE CONFIRMAR]` | `[PENDIENTE DE CONFIRMAR]` | Team + PO | `[AGREGAR EVIDENCIA]` |
-| Weekly with the PO (week 2) | `[PENDIENTE DE CONFIRMAR]` | `[PENDIENTE DE CONFIRMAR]` | Team + PO | `[AGREGAR EVIDENCIA]` |
-| Daily meetings (log) | `[PENDIENTE DE CONFIRMAR]` | — | Team | `[AGREGAR EVIDENCIA]` |
-| Test design session (QA) | `[PENDIENTE DE CONFIRMAR]` | `[PENDIENTE DE CONFIRMAR]` | QA + team | `[AGREGAR EVIDENCIA]` |
-| Usability protocol planning | `[PENDIENTE DE CONFIRMAR]` | `[PENDIENTE DE CONFIRMAR]` | UX + QA | `[AGREGAR EVIDENCIA]` |
-| Sprint 2 Review (with the client) | `[PENDIENTE DE CONFIRMAR]` | `[PENDIENTE DE CONFIRMAR]` | Team + PO | `[AGREGAR EVIDENCIA]` |
-| Sprint 2 Retrospective | `[PENDIENTE DE CONFIRMAR]` | `[PENDIENTE DE CONFIRMAR]` | Team | `[AGREGAR EVIDENCIA]` |
-| Sprint 3 Planning | `[PENDIENTE DE CONFIRMAR]` | `[PENDIENTE DE CONFIRMAR]` | Full team | `[AGREGAR EVIDENCIA]` |
+| Sprint 1 Review and Retrospective | Between 09/21 and 10/12/2026 (1st, reported by the team) | Not recorded | Not recorded | Minutes or recording not yet attached |
+| Sprint 2 Planning | Between 09/21 and 10/12/2026 (2nd, reported by the team) | Not recorded | Full team | Minutes or recording not yet attached |
+| Weekly with the PO (week 1) | Between 09/21 and 10/12/2026 (3rd, reported by the team) | Not recorded | Team + PO | ![Teams weekly capture, 10/20/2026](evidencias/weekly-2026-10-20-captura-1.png) |
+| Weekly with the PO (week 2) | Between 09/21 and 10/12/2026 (4th, reported by the team) | Not recorded | Team + PO | ![Teams weekly capture, 10/20/2026](evidencias/weekly-2026-10-20-captura-2.png) |
+| Daily meetings (log) | Between 09/21 and 10/12/2026 (reported by the team) | — | Team | Log not yet attached |
+| Test design session (QA) | Between 09/21 and 10/12/2026 (reported by the team) | Not recorded | QA + team | Minutes or recording not yet attached |
+| Usability protocol planning | Between 09/21 and 10/12/2026 (reported by the team) | Not recorded | UX + QA | Minutes or recording not yet attached |
+| **Weekly "PROYECTO 2 GRUPO 7 WEEKLY" (Microsoft Teams)** | **10/20/2026** (visible in the capture) | At least 53 min 49 s (call timer in the capture) | Adyuer Ojeda Badel, Samuel Serpa Zapa, Tomás Gañán Rivera, Samuel Echeverri Castrillón (the PO and the other members are not visible in the captures) | ![Screenshot 1](evidencias/weekly-2026-10-20-captura-1.png)<br>![Screenshot 2](evidencias/weekly-2026-10-20-captura-2.png)<br>![Screenshot 3](evidencias/weekly-2026-10-20-captura-3.png) |
+| Sprint 2 Review (with the client) | Not recorded | Not recorded | Team + PO | No evidence yet |
+| Sprint 2 Retrospective | Not recorded | Not recorded | Team | No evidence yet |
+| Sprint 3 Planning | Not recorded | Not recorded | Full team | No evidence yet |
+
+### Evidence: weekly meeting of 10/20/2026
+
+Screenshots of the Microsoft Teams call "PROYECTO 2 GRUPO 7 WEEKLY" (Universidad EAFIT), taken on 10/20/2026. To display them in the GitHub wiki, upload the three files from the `evidencias/` folder and keep these relative paths.
+
+![Weekly 10/20/2026 - capture 1: call timer at 53:49 and the date in the taskbar](evidencias/weekly-2026-10-20-captura-1.png)
+
+![Weekly 10/20/2026 - capture 2](evidencias/weekly-2026-10-20-captura-2.png)
+
+![Weekly 10/20/2026 - capture 3](evidencias/weekly-2026-10-20-captura-3.png)
+
+The dates of the first seven rows are a window reported by the team (09/21/2026 to 10/12/2026, in the order shown); the exact day of each meeting is not recorded and must not be presented as a precise date.
 
 **Evidence pending from Sprint 0 and Sprint 1:** signed minutes of agreements A1–A7, story mapping session, public Miro/Canva link, elicitation evidence and prototype acceptance minutes. See [Sprint 1, section 1.4](Sprint-1#14-pending-evidence-carried-over-from-sprint-0).
 
