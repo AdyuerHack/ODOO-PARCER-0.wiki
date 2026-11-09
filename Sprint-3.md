@@ -547,113 +547,158 @@ The project is **technically and operationally viable** for the scope defined wi
 
 ---
 
-# 5. Usability Test Results
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>5. Usability Test Results</h1>
+<p><strong>Owner:</strong> Tomás Gañán (UX/UI) · <strong>Facilitator (moderator):</strong> Tomás Gañán · <strong>Observer:</strong> Samuel Serpa
+<strong>Protocol reference (Sprint 2):</strong> <a href="https://github.com/AdyuerHack/ODOO-PARCER-0/wiki/Sprint-2">Sprint 2 wiki, section 7 — Usability testing protocol</a></p>
+<blockquote>
+<p><strong>Scope of this round:</strong> 3 users (systems engineering students, none had used Odoo before), moderated sessions held on 2026-11-05 covering the <strong>first part of the flow</strong> (enter the module → create a session → upload the file → analyze the file). The preview, mapping correction, load confirmation, progress and failed-rows tasks (T2–T8 of the protocol) were <strong>not executed</strong> in this round; see 5.1 and 5.9.</p>
+</blockquote>
+<h2>5.1 Protocol Applied</h2>
+<p>The protocol was drafted in Sprint 2 (<a href="https://github.com/AdyuerHack/ODOO-PARCER-0/wiki/Sprint-2">Sprint 2 wiki, section 7</a>) and was executed in Sprint 3 with the scope described below.</p>
 
-**Owner:** Tomás Gañán (UX/UI) · **Facilitator:** <!-- TODO --> · **Observers:** <!-- TODO -->
-**Protocol reference (Sprint 2):** [Sprint 2 wiki, section 7 — Usability testing protocol](https://github.com/AdyuerHack/ODOO-PARCER-0/wiki/Sprint-2)
+Item | Definition
+-- | --
+Objective | Check whether an analyst can complete a guided import and understand the origin and confidence of each mapping without help (NFR-11, NFR-12).
+Evaluated in this round | Entering the module, creating a session, uploading the file and analyzing it (the first four steps of the flow), plus the participants' overall impression of the module. One participant also commented on the mapped-columns table.
+Not evaluated in this round | Preview check, correcting or ignoring a column, load confirmation, progress and ETA, failed-rows report (T2–T8), performance and LLM configuration.
+Environment | Application deployed at its public URL (section 7). Each participant uploaded the same file, prueba_res_partner_odoo.csv (22 fictitious contacts with res.partner columns). The AI analysis was not enabled in the environment.
+Method | Moderated, one participant at a time. The moderator gave context about the module and the order of the steps, then observed while the participant completed each task. The level of confusion was recorded while the task was being completed.
+Procedure | (1) Context about the module and its flow · (2) the participant performs the four tasks with a file they upload · (3) the observer records the confusion, detours and errors on each task · (4) closing questions: confusion rating (1 = very clear, 5 = very confused) and open suggestions.
+Task completion condition | Each task has a completion condition (see 5.3).
+Materials | Observation notes (usability report, Spanish original), the file to upload. <!-- TODO: attach consent form and screen recordings if they exist -->
+Data collected | Task completion, observed confusion and errors, rating of confusion (1–5) and open feedback. Not collected: time per task, SUS questionnaire.
+Deviations from the protocol | (1) Only 4 of the 8 planned tasks were run, as T2–T8 depend on screens and features that were not yet part of this round (see the dependency warning below). (2) A 1–5 confusion scale was used instead of the 10-item SUS. (3) Times per task were not recorded; the moderator estimated each participant's total time at 5–10 minutes for the four tasks, so NFR-11 (< 10 min for the full flow) cannot be verified from this round. (4) The profile questionnaire is not documented in the notes. (5) The participants were systems engineering students with medium Excel experience, not data analysts or administrative assistants as the protocol planned, so the results show first-contact usability of the flow, not that of the target user. (6) The post-test questions about trust in the mapping and about replacing the native importer were not asked. (7) The AI analysis was not enabled during the sessions.
+
+</body></html><!--EndFragment-->
+</body>
+</html># 5. Usability Test Results
+
+**Owner:** Tomás Gañán (UX/UI) · **Facilitator (moderator):** Tomás Gañán · **Observer:** Samuel Serpa
+**Protocol reference (Sprint 2):** [[Sprint 2 wiki, section 7 — Usability testing protocol](https://github.com/AdyuerHack/ODOO-PARCER-0/wiki/Sprint-2)](https://github.com/AdyuerHack/ODOO-PARCER-0/wiki/Sprint-2)
+
+> **Scope of this round:** 3 users (systems engineering students, none had used Odoo before), moderated sessions held on 2026-11-05 covering the **first part of the flow** (enter the module → create a session → upload the file → analyze the file). The preview, mapping correction, load confirmation, progress and failed-rows tasks (T2–T8 of the protocol) were **not executed** in this round; see 5.1 and 5.9.
 
 ## 5.1 Protocol Applied
 
-The protocol was drafted in Sprint 2 ([Sprint 2 wiki, section 7](https://github.com/AdyuerHack/ODOO-PARCER-0/wiki/Sprint-2)) and is executed in this sprint.
+The protocol was drafted in Sprint 2 ([[Sprint 2 wiki, section 7](https://github.com/AdyuerHack/ODOO-PARCER-0/wiki/Sprint-2)](https://github.com/AdyuerHack/ODOO-PARCER-0/wiki/Sprint-2)) and was executed in Sprint 3 with the scope described below.
 
 | Item | Definition |
 |---|---|
 | Objective | Check whether an analyst can complete a guided import and understand the origin and confidence of each mapping without help (NFR-11, NFR-12). |
-| Evaluated | Upload, preview, mapping review, load confirmation, progress and error report. |
-| Not evaluated | Performance and LLM configuration. |
-| Environment | Application deployed in the public cloud ([section 7](#7-application-deployment)) or an Odoo 19 instance with the module; 3 anonymized files from the PO (agreement A2) plus one file with ambiguous columns and invalid rows. |
-| Method | Moderated, think-aloud, one participant at a time; the facilitator does not help and records observations. |
-| Procedure | (1) Welcome, consent, "the system is evaluated, not the person" · (2) initial profile questionnaire (Odoo and Excel experience) · (3) tasks T1–T8 · (4) post-test questionnaire and short interview · (5) findings recorded with severity and adjustment action. |
-| Materials | Consent form, facilitator script, observation sheet, screen recording. Data anonymized; consent before recording; Colombian Law 1581 of 2012. |
-| Data collected | Task completion (Y / H = with help / N), time per task, errors, observations, satisfaction questionnaire (e.g., 10-item SUS) and interview. |
-| Deviations from the protocol | <!-- TODO: write "None" if all tasks were applied as planned --> |
+| Evaluated in this round | Entering the module, creating a session, uploading the file and analyzing it (the first four steps of the flow), plus the participants' overall impression of the module. One participant also commented on the mapped-columns table. |
+| Not evaluated in this round | Preview check, correcting or ignoring a column, load confirmation, progress and ETA, failed-rows report (T2–T8), performance and LLM configuration. |
+| Environment | Application deployed at its public URL ([[section 7](https://claude.ai/chat/6855364d-1f40-48b9-9a77-543a69ef9cb9#7-application-deployment)](#7-application-deployment)). Each participant uploaded the same file, `prueba_res_partner_odoo.csv` (22 fictitious contacts with `res.partner` columns). The AI analysis was **not enabled** in the environment. |
+| Method | Moderated, one participant at a time. The moderator gave context about the module and the order of the steps, then observed while the participant completed each task. The level of confusion was recorded while the task was being completed. |
+| Procedure | (1) Context about the module and its flow · (2) the participant performs the four tasks with a file they upload · (3) the observer records the confusion, detours and errors on each task · (4) closing questions: confusion rating (1 = very clear, 5 = very confused) and open suggestions. |
+| Task completion condition | Each task has a completion condition (see 5.3). |
+| Materials | Observation notes (usability report, Spanish original), the file to upload. <!-- TODO: attach consent form and screen recordings if they exist --> |
+| Data collected | Task completion, observed confusion and errors, rating of confusion (1–5) and open feedback. **Not collected:** time per task, SUS questionnaire. |
+| Deviations from the protocol | (1) Only 4 of the 8 planned tasks were run, as T2–T8 depend on screens and features that were not yet part of this round (see the dependency warning below). (2) A 1–5 *confusion* scale was used instead of the 10-item SUS. (3) Times per task were not recorded; the moderator estimated each participant's total time at 5–10 minutes for the four tasks, so NFR-11 (< 10 min for the full flow) cannot be verified from this round. (4) The profile questionnaire is not documented in the notes. (5) The participants were systems engineering students with medium Excel experience, not data analysts or administrative assistants as the protocol planned, so the results show first-contact usability of the flow, not that of the target user. (6) The post-test questions about trust in the mapping and about replacing the native importer were not asked. (7) The AI analysis was not enabled during the sessions. |
 
-> **Dependency warning (from the Sprint 2 review):** T7 (progress and ETA) and T8 (failed rows) depend on features that were partial or missing at the end of Sprint 2 (no Odoo Bus, no ETA, no failed-rows download). Run them only if Sprint 3 delivered those features; otherwise record them as "not testable" and exclude them from the success rate.
+> **Dependency warning (from the Sprint 2 review):** T7 (progress and ETA) and T8 (failed rows) depend on features that were partial or missing at the end of Sprint 2 (no Odoo Bus, no ETA, no failed-rows download). They were not run and are excluded from the success rate.
 
 ## 5.2 Participants
 
-> Primary: 3 data analysts / administrative assistants. A consultant and an IT administrator are optional <!-- TODO: confirm -->.
+> Three participants completed the round. P4 (consultant / administrator) was not run.
 
 | ID | Profile (user type) | Odoo experience | Excel level | Date | Evidence |
 |---|---|---|---|---|---|
-| P1 | <!-- TODO: Data analyst / administrative assistant --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO: recording / notes + consent --> |
-| P2 | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
-| P3 | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
-| P4 (optional) | <!-- TODO: Odoo consultant or administrator --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
+| P1 | Systems engineering student | None | Medium | 2026-11-05 | Observer notes (usability report) · <!-- TODO: recording and consent, to be attached --> |
+| P2 | Systems engineering student | None | Medium | 2026-11-05 | Observer notes (usability report) · <!-- TODO: to be attached --> |
+| P3 | Systems engineering student | None | Medium | 2026-11-05 | Observer notes (usability report) · <!-- TODO: to be attached --> |
+| P4 (optional) | Not run | — | — | — | — |
 
 ## 5.3 Tasks
 
-| Task | Description | Hypothesis |
+**Tasks executed in this round** (each with its completion condition):
+
+| Task | Description | Completion condition | Protocol task |
+|---|---|---|---|
+| A1 | Enter the module | Click on "importador inteligente" | Start of T1 |
+| A2 | Create a session | Click on "New" | Start of T1 |
+| A3 | Upload the file | Select the file and click the "subir archivo" button | T1 |
+| A4 | Analyze the file | Click the "analizar local (cache)" button | Before T2 / T3 |
+
+**Tasks of the protocol not executed in this round:**
+
+| Task | Description | Hypothesis | Status |
+|---|---|---|---|
+| T2 | Verify the file is the right one (preview) | H1 | Not executed |
+| T3 | Identify the low-confidence columns | H2, H3 | Not executed (P1 only commented on the mapped table) |
+| T4 | Fix a wrongly mapped column (e.g., *City*) | H4 | Not executed |
+| T5 | Exclude a column (e.g., *Internal notes*) | H4 | Not executed |
+| T6 | Confirm the load and read how many records are created vs. existing | H5 | Not executed |
+| T7 | Monitor progress and ETA | H6 | Not testable (see warning in 5.1) |
+| T8 | Find and understand the failed rows | PI4 | Not testable (see warning in 5.1) |
+| **Total** | Complete flow T1–T8 | H7 | Not measured |
+
+**Hypotheses**
+
+| ID | Hypothesis | Evaluated in this round? |
 |---|---|---|
-| T1 | Start a new import and upload the file | H7 |
-| T2 | Verify the file is the right one (preview) | H1 |
-| T3 | Identify the low-confidence columns | H2, H3 |
-| T4 | Fix a wrongly mapped column (e.g., *City*) | H4 |
-| T5 | Exclude a column (e.g., *Internal notes*) | H4 |
-| T6 | Confirm the load and read how many records are created vs. existing | H5 |
-| T7 | Monitor progress and ETA | H6 |
-| T8 | Find and understand the failed rows | PI4 |
-| **Total** | Complete flow T1–T8 | H7 |
+| H1 | The user recognizes their data in the preview and confirms it is the right file. | No |
+| H2 | The user understands what the source badge (deterministic / fuzzy / AI / manual) means. | No |
+| H3 | The user finds the doubtful columns in under 30 seconds using the confidence colors. | No |
+| H4 | The user corrects or ignores a column without instructions. | No |
+| H5 | The user understands the load confirmation (created vs. existing, irreversible action). | No |
+| H6 | The user knows the load continues if they close the tab. | No |
+| H7 | An analyst completes the full flow in under 10 minutes. | No (time not recorded, partial flow) |
 
-**Hypotheses** <!-- TODO: confirm exact wording against Sprint 2 §7.4 -->
-
-| ID | Hypothesis |
-|---|---|
-| H1 | The user recognizes their data in the preview and confirms it is the right file. |
-| H2 | The user understands what the source badge (deterministic / fuzzy / AI / manual) means. |
-| H3 | The user finds the doubtful columns in under 30 seconds using the confidence colors. |
-| H4 | The user corrects or ignores a column without instructions. |
-| H5 | The user understands the load confirmation (created vs. existing, irreversible action). |
-| H6 | The user knows the load continues if they close the tab. |
-| H7 | An analyst completes the full flow in under 10 minutes. |
-
-**Research questions:** PI1 — which part of the mapping causes the most doubts or errors (H2–H4) · PI2 — are the interface texts (states, badges, warnings) interpreted as designed (H2, H5, H6) · PI3 — is the total time compatible with NFR-11 (H7) · PI4 — does the user know what to do after a load with errors (T8).
+**Research questions answered:** PI1 and PI3 were not answered. PI2 (are the interface texts interpreted as designed?) was partially answered: participants asked for more messages about what is happening and what to do next (see F4, F5).
 
 ## 5.4 Results per Participant
 
-Cell format: *completed (Y / H = with help / N) · time in seconds · errors*.
+Cell format: *completed without moderator help (Y / H = with help / N) · time in seconds · errors*. Times were not recorded (n/r).
 
-| Task | P1 | P2 | P3 | P4 | Success rate |
-|---|---|---|---|---|---|
-| T1 | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
-| T2 | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
-| T3 | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
-| T4 | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
-| T5 | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
-| T6 | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
-| T7 | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
-| T8 | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
-| **Total time** | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | — |
-| **Satisfaction (SUS)** | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> | — |
+| Task | P1 | P2 | P3 | Success rate |
+|---|---|---|---|---|
+| A1 Enter the module | Y · n/r · 0 (module slow to respond) | Y · n/r · 0 (2–3 s to respond) | Y · n/r · 0 (loaded faster) | 3/3 |
+| A2 Create a session | Y · n/r · 0 | Y · n/r · 0 | Y · n/r · 0 | 3/3 |
+| A3 Upload the file | Y · n/r · 1 (could not find the upload button, left the flow to the extended models section, came back and found the file already uploaded) | Y · n/r · 0 (took a while to find the upload button) | Y · n/r · 0 (explored the whole view before finding it) | 3/3 completed; 1/3 without detour or delay |
+| A4 Analyze the file | Y · n/r · 0 recorded (said the AI button placed before the local one causes doubt about which to press) | Y · n/r · 1 (clicked "analizar con IA", got an error, searched the view, then used the local option) | Y · n/r · 1 (chose the AI option for being more prominent, it failed, then used the local option) | 3/3 completed; 1/3 on the first attempt |
+| Mapped table (comment only) | Liked the design of the mapped tables | — | — | — |
+| **Total time (4 tasks, estimated by the moderator)** | ≈ 5–10 min | ≈ 5–10 min | ≈ 5–10 min | — |
+| **Confusion rating (1 clear – 5 confused)** | Start 4 → end 2 | 4 | 3.5 | Average at the end: 3.2 |
+| **Satisfaction (SUS)** | Not applied | Not applied | Not applied | — |
+
+> Success is counted as completing the task without moderator help. The team confirmed that no help was given in any session.
 
 ## 5.5 Aggregated Metrics vs. Targets
 
 | Metric | How it is measured | Target | Origin | Result | Met? |
 |---|---|---|---|---|---|
-| Success rate per task | Completed without facilitator help | ≥ 80 % | NFR-11 | <!-- TODO --> | <!-- TODO --> |
-| Total flow time (T1–T8) | Stopwatch | < 10 min | NFR-11, TC-13 | <!-- TODO --> | <!-- TODO --> |
-| Time to locate low-confidence columns | Stopwatch in T3 | < 30 s | TC-07 | <!-- TODO --> | <!-- TODO --> |
-| Understanding of the origin badge | Correct answer to the TC-04 question | 3 of 3 participants | Derived from TC-04 | <!-- TODO --> | <!-- TODO --> |
-| Errors per task | Count of incorrect actions | <!-- TODO: define --> | — | <!-- TODO --> | <!-- TODO --> |
-| Satisfaction | 10-item SUS | <!-- TODO: define; 68 is the usual average benchmark --> | Team proposal | <!-- TODO --> | <!-- TODO --> |
+| Success rate per task | Completed without facilitator help | ≥ 80 % | NFR-11 | A1–A4: 100 % (12 of 12 task attempts completed) on the 4 tasks run. First-attempt success: A3 33 %, A4 33 % | Completed: yes, on the 4 tasks run. Without detour or delay: no. T2–T8 not measured |
+| Total flow time (T1–T8) | Stopwatch | < 10 min | NFR-11, TC-13 | Estimated 5–10 min per participant for the first 4 tasks only (not stopwatch-timed) | Not verifiable for the full T1–T8 flow |
+| Time to locate low-confidence columns | Stopwatch in T3 | < 30 s | TC-07 | Not measured | Not verifiable |
+| Understanding of the origin badge | Correct answer to the TC-04 question | 3 of 3 participants | Derived from TC-04 | Not evaluated | Not verifiable |
+| Errors per task | Count of incorrect actions | <!-- TODO: define --> | — | 3 errors in total: A3 ×1 (left the flow), A4 ×2 (clicked AI first, which failed) | — |
+| Satisfaction | Self-reported confusion, 1–5 (1 = very clear) | <!-- TODO: define; the team used this scale instead of SUS --> | Team proposal | Average 3.2 at the end of the session (P1: 2, P2: 4, P3: 3.5). P1 started at 4 | — |
 
 ## 5.6 Post-test Interview
 
 | Question | Summary of answers |
 |---|---|
-| What was the most confusing step? | <!-- TODO --> |
-| Did you trust the automatic mapping? Why? | <!-- TODO --> |
-| Was it clear where each suggestion came from? | <!-- TODO --> |
-| Would you use this instead of the native importer? | <!-- TODO --> |
-| What would you change first? | <!-- TODO --> |
+| What was the most confusing step? | **Uploading and analyzing the file.** P1 and P2 could not find the upload button easily; P2 and P3 clicked the AI analysis first and it failed. |
+| Did you trust the automatic mapping? Why? | Not asked directly. P1 liked how the mapped tables looked. |
+| Was it clear where each suggestion came from? | Not asked directly. P1, P2 and P3 said the AI and local options doing the same function in the same place was confusing. |
+| Would you use this instead of the native importer? | Not asked. |
+| What would you change first? | **P1:** a tutorial or more messages about what is happening and what to do next; buttons (except "New") at the bottom right; AI option before the local one causes confusion. **P2:** move the buttons to a more accessible area; add small messages such as "cargando…" and "subiendo…"; the local button should not be gray, it should be purple, and the AI option should move to the next section. **P3:** explain why the steps and the confirmation at each one matter, or remove them if they are not needed; offer only the local option on the analyze step and the AI one on the next, so the same function is not given twice. |
 
 ## 5.7 Findings
 
+Severity is the team's proposal and should be confirmed in the review.
+
 | # | Finding | Severity | Participants affected | Evidence |
 |---|---|---|---|---|
-| F1 | <!-- TODO --> | <!-- High / Medium / Low --> | <!-- TODO --> | <!-- TODO --> |
-| F2 | <!-- TODO --> | | | |
-| F3 | <!-- TODO --> | | | |
+| F1 | **The main action buttons are hard to find.** The "subir archivo" button was not visible or took time to find. P1 left the flow and ended up in the extended models section. Participants asked for the buttons at the bottom right. | High | P1, P2, P3 | Observer notes; P1's detour |
+| F2 | **The AI analysis is offered before and next to the local analysis, and it failed.** P2 and P3 clicked it first and got an error; P1 said the order creates doubt about which one to press. Two buttons for the same function confuse the user. The AI analysis was not enabled in the test environment, yet the button was still shown as a main, clickable option and returned an error: a feature that is not available should not be offered, and a failure should explain what to do. | High | P1, P2, P3 | Observer notes; errors in A4 |
+| F3 | **The local analysis button is gray, so it does not look like the main action.** | Medium | P2 (P3 chose the AI button because it was more prominent) | Observer notes |
+| F4 | **The module gives little feedback while it works.** It takes 2–3 s to respond when entering and there are no messages such as "cargando…", "subiendo…" or "analizando…" between actions. | Medium | P1, P2 | Observer notes |
+| F5 | **Lack of guidance on the steps.** There is no tutorial, and it is not clear why each step and confirmation matters or what to do next. | Medium | P1, P3 | Observer notes |
+| F6 | **The interface mixes Spanish and English.** | Low | Reported in the summary of changes | Observer summary |
+| F7 | **What worked:** entering the module and creating a session were easy for all three participants; P1 liked the design of the mapped tables; P1's confusion dropped from 4 to 2 as the flow progressed. | Positive | P1, P2, P3 | Observer notes |
 
 ## 5.8 Decisions: Adjustments to the Interface
 
@@ -661,14 +706,29 @@ Cell format: *completed (Y / H = with help / N) · time in seconds · errors*.
 
 | Finding | Complexity | Decision | Story / PR | Status |
 |---|---|---|---|---|
-| F1 | <!-- Simple / Complex --> | <!-- Applied now / Sprint 4 --> | <!-- PR link or US-29 --> | <!-- TODO --> |
-| F2 | | | | |
+| F1 — Move the buttons to the empty space at the bottom right | Simple | Apply before the final delivery | <!-- TODO: PR link --> | Pending (no changes made yet) |
+| F2 / F3 — Make the local analysis the primary action (purple, first), and move the AI analysis to the next section so the same function is not offered twice | Simple | Apply before the final delivery | <!-- TODO: PR link --> | Pending |
+| F2 — Hide or disable the AI option when it is not configured, and show a clear message if it fails (no provider, timeout); also covers NFR-04 and R1 | Simple | Apply before the final delivery | <!-- TODO: PR link --> | Pending |
+| F4 — Add status messages or an overlay during actions ("cargando archivo…", "subiendo…", "analizando…") | Simple | Apply before the final delivery | <!-- TODO: PR link --> | Pending |
+| F5 — Explain in the module why each step and confirmation matter, or remove steps that are not needed; add a short guide or tutorial | Complex | Sprint 4 | <!-- TODO: US-29 --> | Planned |
+| F6 — Use a single language across the whole application | Simple | Apply before the final delivery | <!-- TODO: PR link --> | Pending |
+| Run T2–T8 of the protocol with the target user profile (after the changes above) | Complex | Next round of sessions | <!-- TODO: US-30 --> | Planned |
 
 ## 5.9 Conclusions
 
-<!-- TODO: 3–5 lines. Were the NFR-11 and NFR-12 targets met? Which design decisions did the tests confirm, and which did they change? -->
+This round tested only the first four steps of the import flow with three users. **All of them completed the four tasks without help**, but with detours and mistakes: only one of three found the upload button without hesitation, and only one of three picked the right analysis option on the first attempt. The average confusion at the end was 3.2 out of 5 (1 = very clear), a neutral to confused rating. The moderator estimated 5–10 minutes per participant for these four tasks. NFR-11 (< 10 min for the full flow, ≥ 80 % success) **cannot be confirmed** because times were not stopwatch-timed and the later tasks were not run. A limitation: the three participants were systems engineering students with no Odoo experience, not data analysts, so the results show how a newcomer copes with the flow and should be repeated with the target profile. NFR-12 (source and confidence always visible) **was not evaluated** in this round.
+
+The tests **changed** the design in three ways: the buttons move to the bottom right, the local analysis becomes the primary action and the AI one moves to the next section, and the module shows status messages while it works. They **confirmed** that creating a session is easy and that the mapped-tables design is liked. The first two adjustments address the problems that appeared in all three sessions, and are quick to apply.
+
+Pending to close this section: no interface change has been applied yet, so the adjustments in 5.8 are still planned; and a second round that covers T2–T8 (preview, correcting and ignoring a column, load confirmation, progress and failed rows) once those features are final, with times per task, the SUS questionnaire and the post-test questions on trust.
 
 ---
+
+### Suggested row for the change log (section 2.1, CH-17)
+
+| # | Type | Affected item | Change | Reason / Source | Date | Approved by |
+|---|---|---|---|---|---|---|
+| CH-17 | Changed | Upload and analyze screens | Action buttons moved to the bottom right; local analysis becomes the primary (purple) action; AI analysis moved to the next step; status messages added during actions; single interface language. | Usability test findings F1–F4, F6 (section 5.7) | <!-- TODO --> | <!-- TODO --> |
 
 # 6. User Manual
 
